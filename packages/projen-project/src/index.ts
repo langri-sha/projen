@@ -998,7 +998,7 @@ export class Project extends BaseProject {
     }
 
     if (!this.parent) {
-      this.#addDefaultDevDeps('@babel/core@8.1.3')
+      this.#addDefaultDevDeps('@babel/core@8.1.4')
 
       if (this.name !== '@langri-sha/babel-preset') {
         this.#addDefaultDevDeps('@langri-sha/babel-preset@0.6.11')
