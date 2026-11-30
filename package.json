@@ -41,7 +41,7 @@
     "@swc/core": "1.16.2",
     "@types/node": "24.19.4",
     "beachball": "2.66.0",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "husky": "9.1.7",
     "jsii-diff": "1.143.0",
     "jsii-docgen": "10.13.6",
