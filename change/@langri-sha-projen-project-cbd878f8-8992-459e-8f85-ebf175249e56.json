@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Update langri-sha Dagger modules to v2.5.0",
+  "packageName": "@langri-sha/projen-project",
+  "email": "email not defined",
+  "dependentChangeType": "patch"
+}
