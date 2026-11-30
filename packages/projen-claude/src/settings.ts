@@ -666,6 +666,10 @@ export interface ClaudeCodeSettingsPermissions {
    */
   readonly disableAutoMode?: "disable";
   /**
+   * When true, the Write, Edit, and NotebookEdit tools refuse paths outside the working directories in every permission mode, including bypassPermissions, apart from some of Claude Code's own files. Does not limit shell commands, MCP tools, or the programs hooks run; use sandboxing for those. A true in any settings file applies; false is the same as unset. Requires Claude Code v2.1.314 or later. See https://code.claude.com/docs/en/settings-reference#permissions-blockwritesoutsideworkingdirectories
+   */
+  readonly blockWritesOutsideWorkingDirectories?: boolean;
+  /**
    * Additional directories to include in the permission scope
    */
   readonly additionalDirectories?: string[];
@@ -896,6 +900,10 @@ export interface HookCommandOption1 {
    */
   readonly timeout?: number;
   /**
+   * Whether the action that triggered the hook goes ahead when the hook fails: it can't start, exits with a code other than 0 or 2, times out, or prints invalid JSON. "block" does what exit code 2 does on that event, and denies the request on PermissionRequest. Leaving it unset isn't always the same as "continue". No effect on Stop, SubagentStop, TaskCompleted, and TeammateIdle hooks, or when async or asyncRewake is set. Requires Claude Code v2.1.295 or later. See https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+   */
+  readonly onFailure?: "continue" | "block";
+  /**
    * Run this hook asynchronously without blocking Claude Code
    */
   readonly async?: boolean;
@@ -1009,6 +1017,10 @@ export interface HookCommandOption4 {
    */
   readonly timeout?: number;
   /**
+   * Whether the action that triggered the hook goes ahead when the hook fails: the connection fails, the response status isn't 2xx, it times out, or the response body is invalid. "block" does what exit code 2 does on that event, and denies the request on PermissionRequest. No effect on Stop, SubagentStop, TaskCompleted, and TeammateIdle hooks. Requires Claude Code v2.1.295 or later. See https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+   */
+  readonly onFailure?: "continue" | "block";
+  /**
    * Optional permission-rule-syntax filter. Evaluated only on tool-related events (PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied); on other events a hook with `if` set never runs. See https://code.claude.com/docs/en/hooks-guide#filter-hooks-with-matchers
    */
   readonly if?: string;
@@ -1043,6 +1055,10 @@ export interface HookCommandOption5 {
    * Optional timeout in seconds (default: 600; lowered to 30 on UserPromptSubmit and 10 on MessageDisplay)
    */
   readonly timeout?: number;
+  /**
+   * Whether the action that triggered the hook goes ahead when the hook fails: the server isn't connected, the tool returns an error, it times out, or the output is invalid. "block" does what exit code 2 does on that event, and denies the request on PermissionRequest. No effect on Stop, SubagentStop, TaskCompleted, and TeammateIdle hooks. Requires Claude Code v2.1.328 or later. See https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+   */
+  readonly onFailure?: "continue" | "block";
   /**
    * Optional permission-rule-syntax filter. Evaluated only on tool-related events (PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied); on other events a hook with `if` set never runs. See https://code.claude.com/docs/en/hooks-guide#filter-hooks-with-matchers
    */
