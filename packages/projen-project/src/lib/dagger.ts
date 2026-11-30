@@ -11,13 +11,13 @@ import type {
  * the refs, and a project gets them through the next release of the preset.
  */
 export const DAGGER_MODULES = {
-  actionlint: 'github.com/langri-sha/dagger/actionlint@v2.4.1',
-  beachball: 'github.com/langri-sha/dagger/beachball@v2.4.1',
-  changesets: 'github.com/langri-sha/dagger/changesets@v2.4.1',
-  ci: 'github.com/langri-sha/dagger/ci@v2.4.1',
-  projen: 'github.com/langri-sha/dagger/projen@v2.4.1',
-  typescript: 'github.com/langri-sha/dagger/typescript@v2.4.1',
-  vitest: 'github.com/langri-sha/dagger/vitest@v2.4.1',
+  actionlint: 'github.com/langri-sha/dagger/actionlint@v2.5.0',
+  beachball: 'github.com/langri-sha/dagger/beachball@v2.5.0',
+  changesets: 'github.com/langri-sha/dagger/changesets@v2.5.0',
+  ci: 'github.com/langri-sha/dagger/ci@v2.5.0',
+  projen: 'github.com/langri-sha/dagger/projen@v2.5.0',
+  typescript: 'github.com/langri-sha/dagger/typescript@v2.5.0',
+  vitest: 'github.com/langri-sha/dagger/vitest@v2.5.0',
 } as const
 
 /**
