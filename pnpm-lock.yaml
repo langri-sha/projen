@@ -993,8 +993,8 @@ importers:
   packages/projen-typescript-config:
     dependencies:
       '@schemastore/tsconfig':
-        specifier: 1.0.11
-        version: 1.0.11
+        specifier: 1.0.13
+        version: 1.0.13
       constructs:
         specifier: ^10.5.0
         version: 10.8.1
@@ -2953,8 +2953,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@schemastore/tsconfig@1.0.11':
-    resolution: {integrity: sha512-cWpXSUji7Nz/Mhv4e8r6gEolN3d4jnta9HYQdEfl8AyAsFaTTucHrOA0OmQ9mTGsr9ZaXJHyh6YCK4MA7gaGAA==}
+  '@schemastore/tsconfig@1.0.13':
+    resolution: {integrity: sha512-/MUJvF7u3qH9ZGFAJrPmZyyj+Wl/Wyh2nRSk6O8o3NUxPhCDNmZDQHx3rfH8+iO74QMZafDC5tioTB0fTIJ3qw==}
 
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
@@ -9165,7 +9165,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@schemastore/tsconfig@1.0.11': {}
+  '@schemastore/tsconfig@1.0.13': {}
 
   '@sec-ant/readable-stream@0.4.1': {}
 
