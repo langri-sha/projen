@@ -1811,7 +1811,7 @@ describe('with skills options', () => {
       }),
     )
 
-    expect(pkg.devDependencies.skills).toMatchInlineSnapshot(`"1.10.0"`)
+    expect(pkg.devDependencies.skills).toMatchInlineSnapshot(`"1.10.1"`)
   })
 
   test('leaves skills-lock.json to the CLI', () => {
