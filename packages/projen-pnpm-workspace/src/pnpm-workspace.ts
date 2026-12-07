@@ -33,11 +33,13 @@ export interface PnpmWorkspaceSchema {
    * Define dependency version ranges as reusable constants,
    * for later reference in package.json files.
    * This (singular) field creates a catalog named default.
-   *
+   * The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package.
    */
-  readonly catalog?: {
-    [k: string]: string;
-  };
+  readonly catalog?:
+    | {
+        [k: string]: string;
+      }
+    | PnpmWorkspaceSchemaCatalog;
   /**
    * Define arbitrarily named catalogs
    */
@@ -53,7 +55,7 @@ export interface PnpmWorkspaceSchema {
     };
   };
   /**
-   * Controlling if and how dependencies are added to the default catalog
+   * Controlling if and how dependencies are added to the default catalog. When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
    */
   readonly catalogMode?: "strict" | "prefer" | "manual";
   /**
@@ -61,7 +63,7 @@ export interface PnpmWorkspaceSchema {
    */
   readonly cleanupUnusedCatalogs?: boolean;
   /**
-   * When set to true, pnpm will remove unused catalog entries during installation. `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins.
+   * When set to true, pnpm will remove unused catalog entries during installation. `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
    */
   readonly catalogPrune?: boolean;
   /**
@@ -75,10 +77,20 @@ export interface PnpmWorkspaceSchema {
     [k: string]: unknown;
   };
   /**
+   * When true, an install that resolves the whole dependency graph warns about every entry in overrides that matched no dependency. Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0.
+   */
+  readonly warnUnusedOverrides?: boolean;
+  /**
    * Used to extend the existing package definitions with additional information.
    */
   readonly packageExtensions?: {
     [k: string]: PnpmWorkspaceSchemaPackageExtensionsValue;
+  };
+  /**
+   * Describes the releases of a repository that a gh-release: tool is installed from. Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.
+   */
+  readonly ghReleaseTools?: {
+    [k: string]: PnpmWorkspaceSchemaGhReleaseToolsValue;
   };
   /**
    * Per-workspace-project pnpm settings that replace project-specific .npmrc files.
@@ -151,7 +163,7 @@ export interface PnpmWorkspaceSchema {
    */
   readonly requiredScripts?: string[];
   /**
-   * Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.
+   * Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.
    */
   readonly supportedArchitectures?: PnpmWorkspaceSchemaSupportedArchitectures | string[];
   /**
@@ -188,9 +200,15 @@ export interface PnpmWorkspaceSchema {
    */
   readonly modulesDir?: string;
   /**
-   * Defines what linker should be used for installing Node packages. loaded is an experimental linker that loads packages directly from the content-addressable store, without placing them in node_modules; it also accepts an object with type: loaded and an optional excluded list. Configuration sources replace the whole nodeLinker value: a higher-priority scalar, or an object without excluded, clears exclusions from lower-priority sources. The environment variable PNPM_CONFIG_NODE_LINKER and --config.node-linker accept the object as JSON.
+   * Defines what linker should be used for installing Node packages. Scalar values remain supported. The object form selects a linker with type and groups linker-specific options with it: isolated accepts hoist, hoisted accepts hoistingLimits, and loaded accepts excluded. Configuration sources replace the selected linker; options from a higher-priority object override the same options from lower-priority sources. PNPM_CONFIG_NODE_LINKER and --config.node-linker accept the object as JSON.
    */
-  readonly nodeLinker?: ("isolated" | "hoisted" | "pnp" | "loaded") | PnpmWorkspaceSchemaNodeLinker;
+  readonly nodeLinker?:
+    | ("isolated" | "hoisted" | "pnp" | "loaded")
+    | (
+        | PnpmWorkspaceSchemaNodeLinkerOption1
+        | PnpmWorkspaceSchemaNodeLinkerOption2
+        | PnpmWorkspaceSchemaNodeLinkerOption3
+      );
   /**
    * When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place.
    */
@@ -345,9 +363,9 @@ export interface PnpmWorkspaceSchema {
    */
   readonly maxsockets?: number;
   /**
-   * A comma-separated string of domain extensions that a proxy should not be used for.
+   * A comma-separated string of domain extensions that a proxy should not be used for, or a boolean. A null value leaves the setting unset. Since pnpm v12.23.0, any other type fails validation.
    */
-  readonly noProxy?: string;
+  readonly noProxy?: string | boolean;
   /**
    * Whether or not to do SSL key validation when making requests to the registry via HTTPS.
    */
@@ -600,7 +618,7 @@ export interface PnpmWorkspaceSchema {
    */
   readonly saveTypes?: boolean;
   /**
-   * If you pnpm add a package and you don't provide a specific version, then it will install the package at the version registered under the tag from this setting.
+   * If you pnpm add a package and you don't provide a specific version, then it will install the package at the version registered under the tag from this setting. Since pnpm v12.23.0, pnpm publish also reads it from pnpm-workspace.yaml, the global config.yaml, or PNPM_CONFIG_TAG when --tag is not passed.
    */
   readonly tag?: string;
   /**
@@ -689,13 +707,17 @@ export interface PnpmWorkspaceSchema {
    */
   readonly embedReadme?: boolean;
   /**
-   * The primary branch of the repository which is used for publishing the latest changes.
+   * The primary branch of the repository which is used for publishing the latest changes. Since pnpm v12.23.0, an empty value allows both master and main.
    */
   readonly publishBranch?: string;
   /**
    * After uploading a package, wait up to this many milliseconds for the published version and its tarball to become available from the registry. If they are not available in time, the command fails. 0 disables the check. When publishing recursively, pnpm confirms that a package is available before it publishes the packages that depend on it. Added in pnpm v12.7.0.
    */
   readonly publishWaitTimeout?: number;
+  /**
+   * Sets the default for pnpm publish --access. When set, it takes precedence over publishConfig.access. Configure it in pnpm-workspace.yaml or the global config.yaml, or with PNPM_CONFIG_ACCESS. Read from configuration since pnpm v12.23.0.
+   */
+  readonly access?: "public" | "restricted";
   readonly versioning?: PnpmWorkspaceSchemaVersioning;
   /**
    * When publishing from a supported cloud CI/CD system, the package will be publicly linked to where it was built and published from.
@@ -734,13 +756,17 @@ export interface PnpmWorkspaceSchema {
    */
   readonly saveExact?: boolean;
   /**
-   * minimumReleaseAge defines the minimum number of minutes that must pass after a version is published before pnpm will install it. This applies to all dependencies, including transitive ones.
+   * minimumReleaseAge defines the minimum number of minutes that must pass after a version is published before pnpm will install it. This applies to all dependencies, including transitive ones. The age is counted back from referenceTime when that setting is set.
    */
   readonly minimumReleaseAge?: number;
   /**
-   * If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. The exclusion works by `package name` and applies to all versions of that package.
+   * If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
    */
   readonly minimumReleaseAgeExclude?: string[];
+  /**
+   * The reference time, as an RFC 3339 timestamp, used to evaluate time-dependent settings. minimumReleaseAge and trustPolicyIgnoreAfter count back from this time during resolution and lockfile verification. When unset, pnpm uses the current time. Set it in pnpm-workspace.yaml or with PNPM_CONFIG_REFERENCE_TIME; the global config.yaml does not apply it. A value that is not a timestamp, or is more than 10 minutes in the future, fails the command. Added in pnpm v12.23.0.
+   */
+  readonly referenceTime?: string;
   /**
    * Controls how pnpm behaves when no version of a dependency satisfies the minimumReleaseAge constraint within the requested range.
    * https://pnpm.io/settings#minimumreleaseagestrict
@@ -759,7 +785,7 @@ export interface PnpmWorkspaceSchema {
    */
   readonly trustPolicy?: "off" | "no-downgrade";
   /**
-   * You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.
+   * You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement. Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
    */
   readonly trustPolicyExclude?: string[];
   /**
@@ -777,7 +803,7 @@ export interface PnpmWorkspaceSchema {
    */
   readonly blockExoticSubdeps?: boolean;
   /**
-   * Allows ignoring the trust policy check for packages published more than the specified number of minutes ago. This is useful when enabling strict trust policies, as it allows older versions of packages (which may lack a process for publishing with signatures or provenance) to be installed without manual exclusion, assuming they are safe due to their age.
+   * Allows ignoring the trust policy check for packages published more than the specified number of minutes ago. This is useful when enabling strict trust policies, as it allows older versions of packages (which may lack a process for publishing with signatures or provenance) to be installed without manual exclusion, assuming they are safe due to their age. The age is counted back from referenceTime when that setting is set.
    */
   readonly trustPolicyIgnoreAfter?: number;
   /**
@@ -878,6 +904,26 @@ export interface PnpmWorkspaceSchemaBootConfig {
   /** @jsii ignore */
   [k: string]: unknown;
 }
+export interface PnpmWorkspaceSchemaCatalog {
+  /**
+   * The packages of the default catalog, mapping package names to version ranges. May be an empty map.
+   */
+  readonly entries: {
+    [k: string]: string;
+  };
+  /**
+   * Controls if and how dependencies are added to the default catalog, when running pnpm add. strict - only allows dependency versions from the catalog; adding a dependency outside the catalog's version range causes an error. prefer - prefers catalog versions, but falls back to direct dependencies if no compatible version is found. manual (default) - does not automatically add dependencies to the catalog. When a file sets both catalog.mode and the top-level catalogMode setting, catalog.mode wins.
+   */
+  readonly mode?: "strict" | "prefer" | "manual";
+  /**
+   * Chooses where pnpm add saves a dependency: default for the default catalog, or the name of a named catalog under catalogs. The command-line flags --save-catalog and --save-catalog-name take precedence. When a file sets both catalog.defaultSaveTarget and the top-level saveCatalogName setting, catalog.defaultSaveTarget wins.
+   */
+  readonly defaultSaveTarget?: string;
+  /**
+   * ignore (the default) or prune. Pruning removes unused catalog entries during installation and covers the default catalog and all named catalogs in catalogs. When a file sets both catalog.unused and catalogPrune, catalog.unused wins.
+   */
+  readonly unused?: "ignore" | "prune";
+}
 export interface PnpmWorkspaceSchemaPackageExtensionsValue {
   /**
    * Dependencies are specified with a simple hash of package name to version range.
@@ -908,6 +954,88 @@ export interface PnpmWorkspaceSchemaPackageExtensionsValue {
       [k: string]: unknown;
     };
   };
+}
+export interface PnpmWorkspaceSchemaGhReleaseToolsValue {
+  /**
+   * The template of the asset's file name. Without it, pnpm picks the asset by its name.
+   */
+  readonly asset?: string;
+  /**
+   * The archive format. Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+   */
+  readonly format?: "tar.gz" | "tar.xz" | "zip" | "gz" | "raw";
+  /**
+   * false keeps asset as written. Otherwise, when format is set, pnpm appends it to an asset name that has no archive extension.
+   * @jsii ignore
+   */
+  readonly append_ext?: boolean;
+  /**
+   * false keeps the names of a Windows asset and its programs as written. Otherwise pnpm appends .exe to one that has no extension.
+   * @jsii ignore
+   */
+  readonly complete_windows_ext?: boolean;
+  /**
+   * The tool's commands. Each has a name, and a src template when its program is not at the top of the archive under that name. Without files, the command is the dependency's alias, and pnpm downloads each archive to find its program.
+   */
+  readonly files?: PnpmWorkspaceSchemaGhReleaseToolsValueFilesItem[];
+  /**
+   * What {{.OS}} and {{.Arch}} render in place of linux, darwin, windows, amd64, and arm64.
+   */
+  readonly replacements?: {
+    [k: string]: string;
+  };
+  /**
+   * The other fields for single platforms. An item applies to the platforms its goos and goarch name. The first item that applies is used.
+   */
+  readonly overrides?: PnpmWorkspaceSchemaGhReleaseToolsValueOverridesItem[];
+  /**
+   * The platforms the tool is installed on: operating systems, architectures, <system>/<architecture> pairs, or all.
+   * @jsii ignore
+   */
+  readonly supported_envs?: string[];
+  /**
+   * What a release tag has before its version, such as widget- for widget-1.2.3. pnpm skips the tags without it.
+   * @jsii ignore
+   */
+  readonly version_prefix?: string;
+}
+export interface PnpmWorkspaceSchemaGhReleaseToolsValueFilesItem {
+  /**
+   * The command's name.
+   */
+  readonly name: string;
+  /**
+   * The template of the program's path inside the archive.
+   */
+  readonly src?: string;
+}
+export interface PnpmWorkspaceSchemaGhReleaseToolsValueOverridesItem {
+  /**
+   * The operating system the override applies to.
+   */
+  readonly goos?: "linux" | "darwin" | "windows";
+  /**
+   * The architecture the override applies to.
+   */
+  readonly goarch?: "amd64" | "arm64";
+  readonly asset?: string;
+  readonly format?: "tar.gz" | "tar.xz" | "zip" | "gz" | "raw";
+  /** @jsii ignore */
+  readonly append_ext?: boolean;
+  /** @jsii ignore */
+  readonly complete_windows_ext?: boolean;
+  readonly files?: PnpmWorkspaceSchemaGhReleaseToolsValueOverridesItemFilesItem[];
+  readonly replacements?: {
+    [k: string]: string;
+  };
+  /** @jsii ignore */
+  readonly supported_envs?: string[];
+  /** @jsii ignore */
+  readonly version_prefix?: string;
+}
+export interface PnpmWorkspaceSchemaGhReleaseToolsValueOverridesItemFilesItem {
+  readonly name: string;
+  readonly src?: string;
 }
 export interface PnpmWorkspaceSchemaPeerDependencyRules {
   /**
@@ -977,6 +1105,18 @@ export interface PnpmWorkspaceSchemaSupportedArchitectures {
   readonly os?: string[];
   readonly cpu?: string[];
   readonly libc?: string[];
+  /**
+   * Limits lockfile coverage to these platform tags, for optional dependencies, runtimes, aqua tools, and the optional dependencies of config dependencies. A resolve entry of current records the host in the lockfile. Added in pnpm v12.26.0.
+   */
+  readonly resolve?: string[];
+  /**
+   * Selects which optional dependencies to install and which aqua tool binaries to cache locally, as platform tags. Defaults to [current]. Changing only fetch works with a frozen lockfile. Added in pnpm v12.26.0.
+   */
+  readonly fetch?: string[];
+  /**
+   * Makes resolution fail when an aqua tool lacks a download for one of these platform tags. Each listed platform must also appear in resolve when resolve is set. Optional dependencies stay optional. Added in pnpm v12.26.0.
+   */
+  readonly required?: string[];
 }
 export interface PnpmWorkspaceSchemaExecutionEnv {
   /**
@@ -984,10 +1124,25 @@ export interface PnpmWorkspaceSchemaExecutionEnv {
    */
   readonly nodeVersion?: string;
 }
-export interface PnpmWorkspaceSchemaNodeLinker {
+export interface PnpmWorkspaceSchemaNodeLinkerOption1 {
+  readonly type: "isolated";
   /**
-   * The linker type. Only the experimental loaded linker accepts the object form; other linker object forms are not supported yet.
+   * true selects the defaults: public: [] and private: ['*']. false disables both. An object sets the public and private pattern lists; public patterns take precedence when both match.
    */
+  readonly hoist?: boolean | PnpmWorkspaceSchemaNodeLinkerOption1Hoist;
+}
+export interface PnpmWorkspaceSchemaNodeLinkerOption1Hoist {
+  readonly public?: string[];
+  readonly private?: string[];
+}
+export interface PnpmWorkspaceSchemaNodeLinkerOption2 {
+  readonly type: "hoisted";
+  /**
+   * none hoists as far as possible, workspaces only as far as each workspace package, dependencies only up to each workspace package's direct dependencies.
+   */
+  readonly hoistingLimits?: "none" | "workspaces" | "dependencies";
+}
+export interface PnpmWorkspaceSchemaNodeLinkerOption3 {
   readonly type: "loaded";
   /**
    * With nodeLinker.type: loaded, materialize these package names and their complete dependency trees in the global virtual store. Names match all installed versions and peer contexts. Packages outside these trees load directly from the store. Build approval settings still apply.
@@ -1031,10 +1186,11 @@ export interface PnpmWorkspaceSchemaSideEffectsCache {
    */
   readonly write?: boolean;
   /**
-   * Packages whose build depends on something pnpm cannot include in the cache key, such as the system libraries a native addon links against. pnpm builds the listed packages in every project and never restores or saves their builds through the side-effects cache, locally or on a remoteCache server. Entries use the same name, @scope/*, and name@version patterns as minimumReleaseAgeExclude. Added in pnpm v12.14.0.
+   * Packages whose build depends on something pnpm cannot include in the cache key, such as the system libraries a native addon links against. pnpm builds the listed packages in every project and never restores or saves their builds through the side-effects cache, locally or on a remoteCache server. Entries use the same name, @scope/*, and name@version patterns as minimumReleaseAgeExclude, including the scoped name pattern with exact version (@myorg/tool-*@1.2.3) added in pnpm v12.26.0. Added in pnpm v12.14.0.
    */
   readonly exclude?: string[];
   readonly remote?: PnpmWorkspaceSchemaSideEffectsCacheRemote;
+  readonly key?: PnpmWorkspaceSchemaSideEffectsCacheKey;
 }
 /**
  * Reuse builds across machines by restoring signed, organization-scoped artifacts instead of running the package's lifecycle scripts locally. The artifacts live on the server remoteCache names: a pnpr server, or, since pnpm v12.12.0, a server that speaks the Turborepo Remote Cache API. Added in pnpm v11.25.0 and v12.0.0. The organization and the trust material are set under remoteCache since pnpm v12.12.0 and can still be set here, where they lived before; remoteCache wins where both set a field. Fields describing the act of signing (publish, keyId, builderId, imageDigest, architectureBaseline, buildEnv, trustedKeys, privateKey) are refused in pnpm-workspace.yaml and read from the global configuration file or the environment instead.
@@ -1048,6 +1204,19 @@ export interface PnpmWorkspaceSchemaSideEffectsCacheRemote {
    * An eligibility list of packages that may be restored from the remote cache. A package is only a candidate when it also passes allowBuilds, has requiresBuild: true, and has a verified source integrity.
    */
   readonly packages?: string[];
+}
+/**
+ * Tells pnpm what the dependency builds of the project depend on, so builds made for different targets get their own side-effects cache entries in one store. pnpm saves a build under a key that names the platform, the CPU architecture, and the Node.js major that run the install, for example linux;x64;node22. Added in pnpm v12.26.0.
+ */
+export interface PnpmWorkspaceSchemaSideEffectsCacheKey {
+  /**
+   * Environment variables whose values the builds depend on, such as the npm_config_runtime that Electron projects set. pnpm hashes their names and values into the key of every build; it stores only the hash, never the values.
+   */
+  readonly env?: string[];
+  /**
+   * true leaves the Node.js major out of the key, for a project whose builds target a runtime other than the Node.js that runs pnpm. The platform and the architecture stay in the key.
+   */
+  readonly excludeNodeVersion?: boolean;
 }
 /**
  * The server that shares task results and dependency builds between machines, and the keys every shared artifact is signed and verified with. Read by both sideEffectsCache.remote and the task cache of pnpm pipeline. Only org may be set in pnpm-workspace.yaml; the fields naming the server and its trust material (url, team, trustedKeys, publish, privateKey, keyId, builderId, imageDigest, architectureBaseline, buildEnv) are read from the global configuration file or the PNPM_REMOTE_CACHE_* environment variables instead, and setting them here fails with ERR_PNPM_WORKSPACE_REMOTE_CACHE_TRUST. Added in pnpm v12.12.0.
@@ -1131,6 +1300,10 @@ export interface PnpmWorkspaceSchemaVersioning {
    */
   readonly ignore?: string[];
   /**
+   * When false, pnpm change leaves private packages out of the packages it offers, and naming one on the command line fails. A private package can still be bumped as a dependent. Added in pnpm v12.23.0.
+   */
+  readonly includePrivatePackages?: boolean;
+  /**
    * Caps the bump that a release from the current checkout may apply, after dependent propagation and fixed-group resolution.
    */
   readonly maxBump?: "patch" | "minor" | "major";
@@ -1197,9 +1370,9 @@ export interface PnpmWorkspaceSchemaPermissionsValue {
    */
   readonly build?: boolean | string;
   /**
-   * pnpm may link the agent skills the package ships into the project's agent skill directories.
+   * pnpm may link the agent skills the package ships into the project's agent skill directories. true links every skill the package ships, false links none, and a list of skill names links exactly those. A skill outside the list is not offered for approval again. The list form was added in pnpm v12.18.0.
    */
-  readonly skills?: boolean | string;
+  readonly skills?: boolean | string | string[];
 }
 /**
  * Agent skills that approved dependencies ship. Added in pnpm v12.11.0.

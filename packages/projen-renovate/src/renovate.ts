@@ -649,6 +649,11 @@ export type JvmMemory = number;
  */
 export type NodeMaxMemory = number;
 /**
+ * Whether security updates add their versions to the `minimumReleaseAgeExclude` setting of the `pnpm-workspace.yaml`. Repo configuration can change this value, unless the global configuration sets it to `false`.
+ * See also: https://docs.renovatebot.com/configuration-options/#toolsettingspnpmminimumreleaseageexcludesecurityupdates
+ */
+export type PnpmMinimumReleaseAgeExcludeSecurityUpdates = boolean;
+/**
  * Whether to update branches when not scheduled. Renovate will not create branches outside of the schedule.
  * See also: https://docs.renovatebot.com/configuration-options/#updatenotscheduled
  */
@@ -876,6 +881,7 @@ export type MatchDatasources =
           | "java-version"
           | "jenkins-plugins"
           | "jsr"
+          | "julia"
           | "julia-general-metadata"
           | "kubernetes-api"
           | "maven"
@@ -966,6 +972,7 @@ export type MatchDatasources =
           | "java-version"
           | "jenkins-plugins"
           | "jsr"
+          | "julia"
           | "julia-general-metadata"
           | "kubernetes-api"
           | "maven"
@@ -1865,11 +1872,6 @@ export type AuthType = string;
  */
 export type ConcurrentRequestLimit = number | null;
 /**
- * Enable got DNS cache.
- * See also: https://docs.renovatebot.com/configuration-options/#hostrulesdnscache
- */
-export type DnsCache = boolean;
-/**
  * Enable got HTTP/2 support.
  * See also: https://docs.renovatebot.com/configuration-options/#hostrulesenablehttp2
  */
@@ -1945,6 +1947,7 @@ export type HostType =
       | "java-version"
       | "jenkins-plugins"
       | "jsr"
+      | "julia"
       | "julia-general-metadata"
       | "kubernetes-api"
       | "maven"
@@ -2824,6 +2827,10 @@ export interface Constraints {
    */
   readonly python?: string;
   /**
+   * A constraint for the `renovate` Containerbase tool
+   */
+  readonly renovate?: string;
+  /**
    * A constraint for the `ruby` Containerbase tool. Also used in the `rubygems` Datasource
    */
   readonly ruby?: string;
@@ -3347,6 +3354,7 @@ export interface InstallTools {
   readonly pixi?: InstallToolsPixi;
   readonly poetry?: InstallToolsPoetry;
   readonly python?: InstallToolsPython;
+  readonly renovate?: InstallToolsRenovate;
   readonly ruby?: InstallToolsRuby;
   readonly rust?: InstallToolsRust;
   readonly uv?: InstallToolsUv;
@@ -3514,6 +3522,10 @@ export interface InstallToolsPoetry {}
  */
 export interface InstallToolsPython {}
 /**
+ * Install the `renovate` Containerbase tool
+ */
+export interface InstallToolsRenovate {}
+/**
  * Install the `ruby` Containerbase tool. Also used in the `rubygems` Datasource
  */
 export interface InstallToolsRuby {}
@@ -3578,6 +3590,7 @@ export interface ToolSettings {
   readonly jvmMemory?: JvmMemory;
   readonly nodeMaxMemory?: NodeMaxMemory;
   readonly overrideDescription?: OverrideDescription;
+  readonly pnpmMinimumReleaseAgeExcludeSecurityUpdates?: PnpmMinimumReleaseAgeExcludeSecurityUpdates;
 }
 export interface PackageRulesItem {
   readonly abandonmentThreshold?: AbandonmentThreshold;
@@ -17533,7 +17546,6 @@ export interface HostRulesItem {
   readonly authType?: AuthType;
   readonly concurrentRequestLimit?: ConcurrentRequestLimit;
   readonly description?: Description;
-  readonly dnsCache?: DnsCache;
   readonly enableHttp2?: EnableHttp2;
   readonly enabled?: Enabled;
   readonly encrypted?: Encrypted;
