@@ -267,8 +267,8 @@ importers:
         specifier: ^10.5.0
         version: 10.8.1
       serialize-javascript:
-        specifier: 7.1.4
-        version: 7.1.4
+        specifier: 7.1.5
+        version: 7.1.5
     devDependencies:
       '@babel/core':
         specifier: 8.1.5
@@ -446,8 +446,8 @@ importers:
         specifier: ^10.5.0
         version: 10.8.1
       serialize-javascript:
-        specifier: 7.1.4
-        version: 7.1.4
+        specifier: 7.1.5
+        version: 7.1.5
     devDependencies:
       '@langri-sha/tsconfig':
         specifier: 3.0.0
@@ -521,8 +521,8 @@ importers:
         specifier: ^10.5.0
         version: 10.8.1
       serialize-javascript:
-        specifier: 7.1.4
-        version: 7.1.4
+        specifier: 7.1.5
+        version: 7.1.5
     devDependencies:
       '@langri-sha/tsconfig':
         specifier: 3.0.0
@@ -571,8 +571,8 @@ importers:
         specifier: ^10.5.0
         version: 10.8.1
       serialize-javascript:
-        specifier: 7.1.4
-        version: 7.1.4
+        specifier: 7.1.5
+        version: 7.1.5
     devDependencies:
       '@langri-sha/tsconfig':
         specifier: 3.0.0
@@ -658,8 +658,8 @@ importers:
         specifier: ^10.5.0
         version: 10.8.1
       serialize-javascript:
-        specifier: 7.1.4
-        version: 7.1.4
+        specifier: 7.1.5
+        version: 7.1.5
     devDependencies:
       '@langri-sha/tsconfig':
         specifier: 3.0.0
@@ -6297,8 +6297,8 @@ packages:
     resolution: {integrity: sha512-1gnZf7DFcoIcajTjTwjwuDjzuz4PPcY2StKPlsGAQ1+YH20IRVrBaXSWmdjowTJ6u8Rc01PoYOGHXfP1mYcZNQ==}
     engines: {node: '>= 18'}
 
-  serialize-javascript@7.1.4:
-    resolution: {integrity: sha512-FqlEuoTq/zRmA4Lg6aOqyH3lCHbUtCB0bmHCeFniX2GBdDqMJM3FwdvEhlE5Pim1dlt2FfBdVPmUNNiGhhKqpw==}
+  serialize-javascript@7.1.5:
+    resolution: {integrity: sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==}
     engines: {node: '>=20.0.0'}
 
   serve-index@1.9.2:
@@ -10234,7 +10234,7 @@ snapshots:
       glob-parent: 6.0.2
       normalize-path: 3.0.0
       schema-utils: 4.8.6(webpack@5.113.0(@swc/core@1.16.2)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34))
-      serialize-javascript: 7.1.4
+      serialize-javascript: 7.1.5
       tinyglobby: 0.2.17
       webpack: 5.113.0(@swc/core@1.16.2)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)
 
@@ -12988,7 +12988,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  serialize-javascript@7.1.4: {}
+  serialize-javascript@7.1.5: {}
 
   serve-index@1.9.2(supports-color@8.1.1):
     dependencies:
