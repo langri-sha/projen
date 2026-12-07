@@ -1315,7 +1315,7 @@ project.addSubproject(
       description:
         'A projen component for declaring and installing the agent skills a repository uses.',
       type: 'module',
-      devDeps: ['@types/node@24.19.4', 'jsii@6.0.20', 'skills@1.10.0'],
+      devDeps: ['@types/node@24.19.4', 'jsii@6.0.20', 'skills@1.10.1'],
       peerDeps: [...projenPeer.peerDeps],
     },
   },
