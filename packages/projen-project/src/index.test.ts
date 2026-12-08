@@ -668,6 +668,52 @@ describe('Beachball ignore patterns', () => {
   })
 })
 
+describe('.npmignore component files', () => {
+  const npmIgnoreLines = (options: Record<string, unknown> = {}) =>
+    (
+      synthSnapshot(
+        new Project({
+          name: 'test-project',
+          package: {},
+          npmIgnore: {},
+          ...options,
+        }),
+      )['.npmignore'] as string
+    ).split('\n')
+
+  describe.each([
+    ['/eslint.config.mjs', 'eslint'],
+    ['/prettier.config.mjs', 'prettier'],
+    ['/lint-staged.config.mjs', 'lintStaged'],
+    ['/beachball.config.js', 'beachball'],
+    ['/renovate.json5', 'renovate'],
+    ['/CODEOWNERS', 'codeowners'],
+    ['/pnpm-workspace.yaml', 'pnpmWorkspace'],
+    ['/dagger.toml', 'dagger'],
+    ['/dagger.lock', 'dagger'],
+    ['/babel.config.mjs', 'babel'],
+  ])('%s', (line, option) => {
+    test('is excluded when its component is enabled', () => {
+      expect(npmIgnoreLines({ [option]: {} })).toContain(line)
+    })
+
+    test('stays out when its component is not enabled', () => {
+      expect(npmIgnoreLines({ [option]: undefined })).not.toContain(line)
+    })
+  })
+
+  test('lets a later negation re-include a component file', () => {
+    const lines = npmIgnoreLines({
+      prettier: {},
+      npmIgnore: { ignorePatterns: ['!/prettier.config.mjs'] },
+    })
+
+    expect(lines.indexOf('!/prettier.config.mjs')).toBeGreaterThan(
+      lines.indexOf('/prettier.config.mjs'),
+    )
+  })
+})
+
 describe('with Changesets configuration', () => {
   test('defaults', () => {
     const project = new Project({
