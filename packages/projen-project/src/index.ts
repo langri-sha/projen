@@ -78,6 +78,11 @@ export * from 'projen-typescript-config'
 const DEFAULT_PACKAGE_MANAGER = javascript.NodePackageManager.PNPM
 
 /**
+ * The file `projen-renovate` writes, which no option sets.
+ */
+const RENOVATE_CONFIG_FILE = 'renovate.json5'
+
+/**
  * The shell command used to run the projen CLI, per package manager. Projen
  * itself defaults to `npx projen` regardless of the manager in use; generated
  * files should name the one the project is actually installed with.
@@ -1010,19 +1015,37 @@ export class Project extends BaseProject {
     this.typeScriptConfig?.addFile(this.babel.path)
   }
 
-  #configureBeachball({
-    beachball,
-    editorConfig,
-    npmIgnore,
-    package: pkg,
-  }: ProjectOptions) {
+  /**
+   * The config files of the components enabled so far, named from their own
+   * paths. Call it after those components, and name `renovate.json5` here
+   * alone, since `#configureRenovate` runs after and its component hard-codes
+   * the filename.
+   */
+  #componentConfigFiles({ renovate }: ProjectOptions): string[] {
+    return [
+      this.eslint?.path,
+      this.prettier?.path,
+      this.lintStaged?.path,
+      renovate && !this.parent ? RENOVATE_CONFIG_FILE : undefined,
+      this.tryFindFile('CODEOWNERS')?.path,
+      this.pnpmWorkspace?.path,
+      this.dagger?.workspace?.path,
+      ...(this.dagger ? ['dagger.lock'] : []),
+    ].filter((file): file is string => Boolean(file))
+  }
+
+  #configureBeachball(options: ProjectOptions) {
+    const { beachball, editorConfig, npmIgnore, package: pkg } = options
+
     if (!beachball || this.parent) {
       return
     }
 
+    const filename =
+      pkg?.type === 'module' ? 'beachball.config.cjs' : 'beachball.config.js'
+
     const defaults: BeachballOptions = {
-      filename:
-        pkg?.type === 'module' ? 'beachball.config.cjs' : 'beachball.config.js',
+      filename,
       config: {
         branch: 'origin/main',
         gitTags: false,
@@ -1038,6 +1061,8 @@ export class Project extends BaseProject {
             ? ['.gitignore']
             : []),
           ...(this.prettier ? ['.prettierignore'] : []),
+          filename,
+          ...this.#componentConfigFiles(options),
         ],
       },
     }
