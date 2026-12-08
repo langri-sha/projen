@@ -11,6 +11,7 @@ module.exports = {
     '.editorconfig',
     '.gitattributes',
     '.prettierignore',
+    '**/.projen/**',
     'beachball.config.cjs',
     'eslint.config.js',
     'prettier.config.js',
@@ -24,6 +25,5 @@ module.exports = {
     'tsconfig.json',
     'pnpm-lock.yaml',
     '.gitignore',
-    '**/.projen/**',
   ],
 }

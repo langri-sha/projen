@@ -653,6 +653,10 @@ describe('Beachball ignore patterns', () => {
     expect(ignorePatterns({ package: { type } })).toContain(file)
   })
 
+  test('ignores nested .projen directories', () => {
+    expect(ignorePatterns()).toContain('**/.projen/**')
+  })
+
   test('lists a pattern once when the project passes it too', () => {
     const patterns = ignorePatterns({
       beachball: { config: { ignorePatterns: ['.gitignore'] } },

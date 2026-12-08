@@ -1061,6 +1061,7 @@ export class Project extends BaseProject {
             ? ['.gitignore']
             : []),
           ...(this.prettier ? ['.prettierignore'] : []),
+          '**/.projen/**',
           filename,
           ...this.#componentConfigFiles(options),
           ...[
