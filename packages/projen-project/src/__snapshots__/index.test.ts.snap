@@ -1175,7 +1175,9 @@ module.exports = {
     ".gitattributes",
     ".prettierignore",
     "beachball.config.js",
-    "prettier.config.mjs"
+    "prettier.config.mjs",
+    "tsconfig.json",
+    "pnpm-lock.yaml"
   ]
 }",
   "package.json": {
@@ -1398,7 +1400,9 @@ module.exports = {
     ".gitattributes",
     ".prettierignore",
     "beachball.config.cjs",
-    "prettier.config.js"
+    "prettier.config.js",
+    "tsconfig.json",
+    "pnpm-lock.yaml"
   ]
 }",
   "package.json": {
