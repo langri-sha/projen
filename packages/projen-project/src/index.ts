@@ -83,6 +83,11 @@ const DEFAULT_PACKAGE_MANAGER = javascript.NodePackageManager.PNPM
 const RENOVATE_CONFIG_FILE = 'renovate.json5'
 
 /**
+ * The lock file the `skills` CLI writes at the root, which projen doesn't own.
+ */
+const SKILLS_LOCK_FILE = 'skills-lock.json'
+
+/**
  * The shell command used to run the projen CLI, per package manager. Projen
  * itself defaults to `npx projen` regardless of the manager in use; generated
  * files should name the one the project is actually installed with.
@@ -1504,6 +1509,7 @@ export class Project extends BaseProject {
           this.beachball?.path,
           ...this.#componentConfigFiles(options),
           this.babel?.path,
+          this.skills ? SKILLS_LOCK_FILE : undefined,
         ]
           .filter((file): file is string => Boolean(file))
           .map((file) => `/${file}`),
