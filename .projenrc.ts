@@ -125,7 +125,6 @@ const project = new Project({
   lintSynthesized: {},
   prettier: {
     ignorePatterns: [
-      '*.frag',
       'API.md',
       'cargo.ts',
       'dagger-module.ts',
