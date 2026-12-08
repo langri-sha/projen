@@ -2,6 +2,21 @@
   "name": "@langri-sha/projen-project",
   "entries": [
     {
+      "date": "Tue, 08 Dec 2026 07:58:33 GMT",
+      "version": "0.57.0",
+      "tag": "@langri-sha/projen-project_v0.57.0",
+      "comments": {
+        "minor": [
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "b36e0d17ec6349f307736d0a5260ed1799bc3ec6",
+            "comment": "Exclude skills-lock.json from the package and from Beachball when skills are set"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 08 Dec 2026 03:32:17 GMT",
       "version": "0.56.0",
       "tag": "@langri-sha/projen-project_v0.56.0",

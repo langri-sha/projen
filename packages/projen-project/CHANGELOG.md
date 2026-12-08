@@ -1,8 +1,16 @@
 # Change Log - @langri-sha/projen-project
 
-<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 08 Dec 2026 07:58:33 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.57.0
+
+Tue, 08 Dec 2026 07:58:33 GMT
+
+### Minor changes
+
+- Exclude skills-lock.json from the package and from Beachball when skills are set
 
 ## 0.56.0
 

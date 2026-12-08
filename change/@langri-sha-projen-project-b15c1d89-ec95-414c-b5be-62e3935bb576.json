@@ -1,7 +1,0 @@
-{
-  "type": "minor",
-  "comment": "Exclude skills-lock.json from the package and from Beachball when skills are set",
-  "packageName": "@langri-sha/projen-project",
-  "email": "email not defined",
-  "dependentChangeType": "patch"
-}
