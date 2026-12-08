@@ -54,7 +54,7 @@ const project = new Project({
   },
   beachball: {
     config: {
-      ignorePatterns: ['.gitignore', 'tsconfig.json', '**/.projen/**'],
+      ignorePatterns: ['.gitignore'],
     },
   },
   claude: {
