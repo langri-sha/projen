@@ -20,5 +20,5 @@ ty.ts
 uv.ts
 !.projenrc.ts
 pnpm-lock.yaml
-CHANGELOG.md
 !.editorconfig
+CHANGELOG.md
