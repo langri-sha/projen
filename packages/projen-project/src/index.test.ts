@@ -646,6 +646,13 @@ describe('Beachball ignore patterns', () => {
     },
   )
 
+  test.each([
+    ['CommonJS', undefined, '.projenrc.mts'],
+    ['ESM', 'module' as const, '.projenrc.ts'],
+  ])('ignores the projenrc under a %s package', (_type, type, file) => {
+    expect(ignorePatterns({ package: { type } })).toContain(file)
+  })
+
   test('lists a pattern once when the project passes it too', () => {
     const patterns = ignorePatterns({
       beachball: { config: { ignorePatterns: ['.gitignore'] } },

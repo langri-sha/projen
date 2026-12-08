@@ -1176,6 +1176,7 @@ module.exports = {
     ".prettierignore",
     "beachball.config.js",
     "prettier.config.mjs",
+    ".projenrc.mts",
     "tsconfig.json",
     "pnpm-lock.yaml"
   ]
@@ -1401,6 +1402,7 @@ module.exports = {
     ".prettierignore",
     "beachball.config.cjs",
     "prettier.config.js",
+    ".projenrc.ts",
     "tsconfig.json",
     "pnpm-lock.yaml"
   ]
