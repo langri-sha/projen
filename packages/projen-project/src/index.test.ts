@@ -703,6 +703,16 @@ describe('.npmignore component files', () => {
     })
   })
 
+  test('excludes skills-lock.json when skills are set', () => {
+    expect(npmIgnoreLines({ skills: skillsOptions })).toContain(
+      '/skills-lock.json',
+    )
+  })
+
+  test('keeps skills-lock.json out when skills are not set', () => {
+    expect(npmIgnoreLines()).not.toContain('/skills-lock.json')
+  })
+
   test('lets a later negation re-include a component file', () => {
     const lines = npmIgnoreLines({
       prettier: {},
