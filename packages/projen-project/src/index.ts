@@ -1507,6 +1507,7 @@ export class Project extends BaseProject {
         ]
           .filter((file): file is string => Boolean(file))
           .map((file) => `/${file}`),
+        ...(this.beachball ? ['/change/'] : []),
       ],
     }
 
