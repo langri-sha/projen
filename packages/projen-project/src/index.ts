@@ -716,7 +716,6 @@ export class Project extends BaseProject {
     this.#configurePrettier(options)
 
     this.#configureBabel(options)
-    this.#configureBeachball(options)
     this.#configureCargo(options)
     this.#configureChangesets(options)
     this.#configureClaude(options)
@@ -729,8 +728,6 @@ export class Project extends BaseProject {
     this.#configureLicense(options)
     this.#configureLintStaged(options)
     this.#configureLintSynthesized(options)
-    this.#configureNpmIgnore(options)
-    this.#configureJsii(options)
     this.#configurePnpmWorkspace(options)
     this.#configureReadme(options)
     this.#configureRuff(options)
@@ -739,6 +736,9 @@ export class Project extends BaseProject {
     this.#configureUv(options)
     this.#configureVitest(options)
     this.#configureWorktrunk(options)
+    this.#configureBeachball(options)
+    this.#configureNpmIgnore(options)
+    this.#configureJsii(options)
     this.#configureRenovate(options)
   }
 

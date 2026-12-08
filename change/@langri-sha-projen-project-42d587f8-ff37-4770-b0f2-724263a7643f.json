@@ -1,0 +1,7 @@
+{
+  "type": "minor",
+  "comment": "Ignore the files that components generate in Beachball and .npmignore",
+  "packageName": "@langri-sha/projen-project",
+  "email": "email not defined",
+  "dependentChangeType": "patch"
+}
