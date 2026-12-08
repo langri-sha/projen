@@ -608,6 +608,44 @@ describe('Beachball ignore patterns', () => {
     })
   })
 
+  describe.each([
+    ['tsconfig.json', 'typeScriptConfig'],
+    ['babel.config.mjs', 'babel'],
+  ])('build file %s', (file, option) => {
+    test('is ignored when its component is enabled', () => {
+      expect(ignorePatterns({ [option]: {} })).toContain(file)
+    })
+
+    test('stays out when its component is not enabled', () => {
+      expect(ignorePatterns({ [option]: undefined })).not.toContain(file)
+    })
+  })
+
+  test('names the Babel config under a module package', () => {
+    expect(
+      ignorePatterns({ package: { type: 'module' }, babel: {} }),
+    ).toContain('babel.config.js')
+  })
+
+  test('ignores the pnpm lockfile under pnpm', () => {
+    expect(ignorePatterns()).toContain('pnpm-lock.yaml')
+  })
+
+  test.each([
+    [javascript.NodePackageManager.NPM, 'package-lock.json'],
+    [javascript.NodePackageManager.YARN, 'yarn.lock'],
+  ])(
+    'keeps the %s lockfile in change detection',
+    (packageManager, lockFile) => {
+      const patterns = ignorePatterns({
+        package: { packageManager },
+      })
+
+      expect(patterns).not.toContain(lockFile)
+      expect(patterns).not.toContain('pnpm-lock.yaml')
+    },
+  )
+
   test('lists a pattern once when the project passes it too', () => {
     const patterns = ignorePatterns({
       beachball: { config: { ignorePatterns: ['.gitignore'] } },

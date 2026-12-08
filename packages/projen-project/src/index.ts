@@ -1063,6 +1063,13 @@ export class Project extends BaseProject {
           ...(this.prettier ? ['.prettierignore'] : []),
           filename,
           ...this.#componentConfigFiles(options),
+          ...[
+            this.typeScriptConfig?.path,
+            this.babel?.path,
+            this.package?.packageManager === javascript.NodePackageManager.PNPM
+              ? this.package.lockFile
+              : undefined,
+          ].filter((file): file is string => Boolean(file)),
         ],
       },
     }
