@@ -1,8 +1,17 @@
 # Change Log - projen-husky
 
-<!-- This log was last generated on Mon, 09 Nov 2026 08:29:08 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.30
+
+Tue, 08 Dec 2026 03:32:17 GMT
+
+### Patches
+
+- Update dependency @types/node to v24.19.3
+- Update dependency @types/node to v24.19.4
 
 ## 0.3.29
 

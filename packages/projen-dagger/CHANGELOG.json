@@ -2,6 +2,29 @@
   "name": "projen-dagger",
   "entries": [
     {
+      "date": "Tue, 08 Dec 2026 03:32:17 GMT",
+      "version": "0.5.4",
+      "tag": "projen-dagger_v0.5.4",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-dagger",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency dagger/dagger to v1.0.0-beta.31"
+          }
+        ],
+        "none": [
+          {
+            "author": "email not defined",
+            "package": "projen-dagger",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update the Dagger smoke fixture to beta.30"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 28 Nov 2026 04:33:32 GMT",
       "version": "0.5.3",
       "tag": "projen-dagger_v0.5.3",

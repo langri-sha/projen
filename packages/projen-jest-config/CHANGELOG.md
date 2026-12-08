@@ -1,8 +1,16 @@
 # Change Log - projen-jest-config
 
-<!-- This log was last generated on Mon, 09 Nov 2026 08:29:08 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.4.26
+
+Tue, 08 Dec 2026 03:32:17 GMT
+
+### Patches
+
+- Update dependency serialize-javascript to v7.1.5
 
 ## 0.4.25
 

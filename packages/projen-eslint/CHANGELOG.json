@@ -2,6 +2,27 @@
   "name": "projen-eslint",
   "entries": [
     {
+      "date": "Tue, 08 Dec 2026 03:32:17 GMT",
+      "version": "0.3.26",
+      "tag": "projen-eslint_v0.3.26",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-eslint",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency serialize-javascript to v7.1.5"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-eslint",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency eslint to v10.16.0"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 28 Nov 2026 04:33:32 GMT",
       "version": "0.3.25",
       "tag": "projen-eslint_v0.3.25",

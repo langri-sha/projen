@@ -1,8 +1,16 @@
 # Change Log - projen-dagger
 
-<!-- This log was last generated on Sat, 28 Nov 2026 04:33:32 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.5.4
+
+Tue, 08 Dec 2026 03:32:17 GMT
+
+### Patches
+
+- Update dependency dagger/dagger to v1.0.0-beta.31
 
 ## 0.5.3
 

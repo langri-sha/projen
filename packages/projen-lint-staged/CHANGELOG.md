@@ -1,8 +1,17 @@
 # Change Log - projen-lint-staged
 
-<!-- This log was last generated on Sat, 28 Nov 2026 04:33:32 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.26
+
+Tue, 08 Dec 2026 03:32:17 GMT
+
+### Patches
+
+- Update dependency serialize-javascript to v7.1.5
+- Update dependency lint-staged to v17.6.3
 
 ## 0.3.25
 

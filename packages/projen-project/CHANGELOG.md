@@ -1,8 +1,38 @@
 # Change Log - @langri-sha/projen-project
 
-<!-- This log was last generated on Sat, 28 Nov 2026 04:33:32 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.56.0
+
+Tue, 08 Dec 2026 03:32:17 GMT
+
+### Minor changes
+
+- Ignore the files that components generate in Beachball and .npmignore
+- Bump projen-babel-config to v0.5.25
+- Bump projen-dagger to v0.5.4
+- Bump projen-eslint to v0.3.26
+- Bump projen-husky to v0.3.30
+- Bump projen-jest-config to v0.4.26
+- Bump projen-lint-staged to v0.3.26
+- Bump projen-prettier to v0.4.25
+- Bump projen-skills to v0.3.7
+- Bump projen-typescript-config to v0.5.28
+
+### Patches
+
+- Update dependency @changesets/cli to v3.1.0
+- Update dependency skills to v1.9.1
+- Update dependency skills to v1.10.0
+- Update dependency vitest to v5.1.2
+- Update dependency eslint to v10.16.0
+- Update dependency @babel/core to v8.1.4
+- Update dependency @babel/core to v8.1.5
+- Update langri-sha Dagger modules to v2.5.0
+- Update dependency lint-staged to v17.6.3
+- Update dependency skills to v1.10.1
 
 ## 0.55.0
 

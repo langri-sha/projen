@@ -2,6 +2,63 @@
   "name": "projen-skills",
   "entries": [
     {
+      "date": "Tue, 08 Dec 2026 03:32:17 GMT",
+      "version": "0.3.7",
+      "tag": "projen-skills_v0.3.7",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency @types/node to v24.19.4"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency @types/node to v24.19.3"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency skills to v1.9.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency skills to v1.10.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency vercel-labs/skills to v1.9.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency vercel-labs/skills to v1.10.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency skills to v1.10.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency vercel-labs/skills to v1.10.1"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 28 Nov 2026 04:33:32 GMT",
       "version": "0.3.6",
       "tag": "projen-skills_v0.3.6",

@@ -2,6 +2,27 @@
   "name": "projen-husky",
   "entries": [
     {
+      "date": "Tue, 08 Dec 2026 03:32:17 GMT",
+      "version": "0.3.30",
+      "tag": "projen-husky_v0.3.30",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-husky",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency @types/node to v24.19.3"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-husky",
+            "commit": "7bd3e759bd016ca26eee7a3bd4e351b850807e2c",
+            "comment": "Update dependency @types/node to v24.19.4"
+          }
+        ]
+      }
+    },
+    {
       "date": "Mon, 09 Nov 2026 08:29:08 GMT",
       "version": "0.3.29",
       "tag": "projen-husky_v0.3.29",
