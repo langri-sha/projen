@@ -1173,7 +1173,9 @@ module.exports = {
     "dist/",
     "node_modules/",
     ".gitattributes",
-    ".prettierignore"
+    ".prettierignore",
+    "beachball.config.js",
+    "prettier.config.mjs"
   ]
 }",
   "package.json": {
@@ -1394,7 +1396,9 @@ module.exports = {
     "dist/",
     "node_modules/",
     ".gitattributes",
-    ".prettierignore"
+    ".prettierignore",
+    "beachball.config.cjs",
+    "prettier.config.js"
   ]
 }",
   "package.json": {

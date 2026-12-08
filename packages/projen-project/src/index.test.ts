@@ -486,7 +486,11 @@ describe('Beachball ignore patterns', () => {
         prettier: {},
         ...options,
       }),
-    )['beachball.config.js'] as string
+    )[
+      (options.package as { type?: string } | undefined)?.type === 'module'
+        ? 'beachball.config.cjs'
+        : 'beachball.config.js'
+    ] as string
 
     return JSON.parse(
       source.slice(
@@ -538,6 +542,70 @@ describe('Beachball ignore patterns', () => {
     ).toEqual(
       expect.arrayContaining(['*.test.*', '.*/**', 'dist/', 'CODEOWNERS']),
     )
+  })
+
+  describe.each([
+    ['ESLint', 'eslint', 'eslint.config'],
+    ['Prettier', 'prettier', 'prettier.config'],
+    ['lint-staged', 'lintStaged', 'lint-staged.config'],
+  ])('%s config', (_name, option, stem) => {
+    test.each([
+      ['CommonJS', undefined, `${stem}.mjs`],
+      ['ESM', 'module' as const, `${stem}.js`],
+    ])('is ignored under a %s package', (_type, type, file) => {
+      expect(ignorePatterns({ package: { type }, [option]: {} })).toContain(
+        file,
+      )
+    })
+
+    test('stays out when the component is not enabled', () => {
+      expect(ignorePatterns({ [option]: undefined })).not.toContain(
+        `${stem}.mjs`,
+      )
+    })
+  })
+
+  test.each([
+    ['CommonJS', undefined, 'beachball.config.js'],
+    ['ESM', 'module' as const, 'beachball.config.cjs'],
+  ])('ignores its own config under a %s package', (_type, type, file) => {
+    expect(ignorePatterns({ package: { type } })).toContain(file)
+  })
+
+  describe.each([
+    ['CODEOWNERS', 'codeowners'],
+    ['pnpm-workspace.yaml', 'pnpmWorkspace'],
+    ['dagger.toml', 'dagger'],
+    ['dagger.lock', 'dagger'],
+  ])('component file %s', (file, option) => {
+    test('is ignored when its component is enabled', () => {
+      expect(ignorePatterns({ [option]: {} })).toContain(file)
+    })
+
+    test('stays out when the component is not enabled', () => {
+      expect(ignorePatterns({ [option]: undefined })).not.toContain(file)
+    })
+  })
+
+  describe('renovate.json5', () => {
+    const synthesize = (options: Record<string, unknown>) =>
+      synthSnapshot(
+        new Project({ name: 'test-project', package: {}, ...options }),
+      )
+
+    test('is ignored along with the file the component writes', () => {
+      expect(Object.keys(synthesize({ renovate: {} }))).toContain(
+        'renovate.json5',
+      )
+      expect(ignorePatterns({ renovate: {} })).toContain('renovate.json5')
+    })
+
+    test('stays out when the component is not enabled', () => {
+      expect(Object.keys(synthesize({}))).not.toContain('renovate.json5')
+      expect(ignorePatterns({ renovate: undefined })).not.toContain(
+        'renovate.json5',
+      )
+    })
   })
 
   test('lists a pattern once when the project passes it too', () => {
