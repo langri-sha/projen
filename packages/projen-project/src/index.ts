@@ -1069,6 +1069,7 @@ export class Project extends BaseProject {
           '**/.projen/**',
           filename,
           ...this.#componentConfigFiles(options),
+          ...(this.skills ? [SKILLS_LOCK_FILE] : []),
           ...[
             this.projenrc?.filePath,
             this.typeScriptConfig?.path,

@@ -544,6 +544,16 @@ describe('Beachball ignore patterns', () => {
     )
   })
 
+  test('ignores skills-lock.json when skills are set', () => {
+    expect(ignorePatterns({ skills: skillsOptions })).toContain(
+      'skills-lock.json',
+    )
+  })
+
+  test('keeps skills-lock.json out when skills are not set', () => {
+    expect(ignorePatterns()).not.toContain('skills-lock.json')
+  })
+
   describe.each([
     ['ESLint', 'eslint', 'eslint.config'],
     ['Prettier', 'prettier', 'prettier.config'],
