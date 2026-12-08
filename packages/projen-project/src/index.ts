@@ -1488,12 +1488,9 @@ export class Project extends BaseProject {
     new LintSynthesized(this, deepMerge(defaults, lintSynthesized))
   }
 
-  #configureNpmIgnore({
-    typeScriptConfig,
-    jestConfig,
-    npmIgnore,
-    vitest,
-  }: ProjectOptions) {
+  #configureNpmIgnore(options: ProjectOptions) {
+    const { typeScriptConfig, jestConfig, npmIgnore, vitest } = options
+
     if (!npmIgnore) {
       return
     }
@@ -1503,6 +1500,13 @@ export class Project extends BaseProject {
         '.*',
         ...(jestConfig || vitest ? ['*.test.*', '__snapshots__/'] : []),
         ...(typeScriptConfig ? ['tsconfig*.json'] : []),
+        ...[
+          this.beachball?.path,
+          ...this.#componentConfigFiles(options),
+          this.babel?.path,
+        ]
+          .filter((file): file is string => Boolean(file))
+          .map((file) => `/${file}`),
       ],
     }
 
