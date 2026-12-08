@@ -692,6 +692,7 @@ describe('.npmignore component files', () => {
     ['/dagger.toml', 'dagger'],
     ['/dagger.lock', 'dagger'],
     ['/babel.config.mjs', 'babel'],
+    ['/change/', 'beachball'],
   ])('%s', (line, option) => {
     test('is excluded when its component is enabled', () => {
       expect(npmIgnoreLines({ [option]: {} })).toContain(line)
