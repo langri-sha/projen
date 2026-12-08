@@ -1064,6 +1064,7 @@ export class Project extends BaseProject {
           filename,
           ...this.#componentConfigFiles(options),
           ...[
+            this.projenrc?.filePath,
             this.typeScriptConfig?.path,
             this.babel?.path,
             this.package?.packageManager === javascript.NodePackageManager.PNPM

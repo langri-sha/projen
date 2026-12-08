@@ -20,6 +20,7 @@ module.exports = {
     'pnpm-workspace.yaml',
     'dagger.toml',
     'dagger.lock',
+    '.projenrc.ts',
     'tsconfig.json',
     'pnpm-lock.yaml',
     '.gitignore',
