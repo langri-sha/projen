@@ -1,8 +1,16 @@
 # Change Log - projen-skills
 
-<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
+<!-- This log was last generated on Wed, 09 Dec 2026 19:27:40 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.8
+
+Wed, 09 Dec 2026 19:27:40 GMT
+
+### Patches
+
+- Sync only the skills the project declares, not those its dependencies publish (filip.dupanovic@gmail.com)
 
 ## 0.3.7
 

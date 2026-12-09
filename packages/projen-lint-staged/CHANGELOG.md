@@ -1,8 +1,16 @@
 # Change Log - projen-lint-staged
 
-<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
+<!-- This log was last generated on Wed, 09 Dec 2026 19:27:40 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.27
+
+Wed, 09 Dec 2026 19:27:40 GMT
+
+### Patches
+
+- Update dependency lint-staged to v17.7.0
 
 ## 0.3.26
 

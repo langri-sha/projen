@@ -2,6 +2,33 @@
   "name": "@langri-sha/projen-project",
   "entries": [
     {
+      "date": "Wed, 09 Dec 2026 19:27:40 GMT",
+      "version": "0.57.1",
+      "tag": "@langri-sha/projen-project_v0.57.1",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "dfe6ae15188b2e398935b69b02b4ce8d949d4dac",
+            "comment": "Update dependency lint-staged to v17.7.0"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-lint-staged to v0.3.27",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-skills to v0.3.8",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 08 Dec 2026 07:58:33 GMT",
       "version": "0.57.0",
       "tag": "@langri-sha/projen-project_v0.57.0",

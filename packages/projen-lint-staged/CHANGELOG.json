@@ -2,6 +2,21 @@
   "name": "projen-lint-staged",
   "entries": [
     {
+      "date": "Wed, 09 Dec 2026 19:27:40 GMT",
+      "version": "0.3.27",
+      "tag": "projen-lint-staged_v0.3.27",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-lint-staged",
+            "commit": "dfe6ae15188b2e398935b69b02b4ce8d949d4dac",
+            "comment": "Update dependency lint-staged to v17.7.0"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 08 Dec 2026 03:32:17 GMT",
       "version": "0.3.26",
       "tag": "projen-lint-staged_v0.3.26",

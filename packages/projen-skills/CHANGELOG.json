@@ -2,6 +2,21 @@
   "name": "projen-skills",
   "entries": [
     {
+      "date": "Wed, 09 Dec 2026 19:27:40 GMT",
+      "version": "0.3.8",
+      "tag": "projen-skills_v0.3.8",
+      "comments": {
+        "patch": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-skills",
+            "commit": "dfe6ae15188b2e398935b69b02b4ce8d949d4dac",
+            "comment": "Sync only the skills the project declares, not those its dependencies publish"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 08 Dec 2026 03:32:17 GMT",
       "version": "0.3.7",
       "tag": "projen-skills_v0.3.7",

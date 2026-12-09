@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Sync only the skills the project declares, not those its dependencies publish",
-  "packageName": "projen-skills",
-  "email": "filip.dupanovic@gmail.com",
-  "dependentChangeType": "patch"
-}

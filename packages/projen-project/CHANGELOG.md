@@ -1,8 +1,18 @@
 # Change Log - @langri-sha/projen-project
 
-<!-- This log was last generated on Tue, 08 Dec 2026 07:58:33 GMT and should not be manually modified. -->
+<!-- This log was last generated on Wed, 09 Dec 2026 19:27:40 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.57.1
+
+Wed, 09 Dec 2026 19:27:40 GMT
+
+### Patches
+
+- Update dependency lint-staged to v17.7.0
+- Bump projen-lint-staged to v0.3.27
+- Bump projen-skills to v0.3.8
 
 ## 0.57.0
 
