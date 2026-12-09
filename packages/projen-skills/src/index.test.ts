@@ -206,7 +206,11 @@ describe('skills task', () => {
     expect(tasks.skills).toMatchObject({
       name: 'skills',
       env: { DISABLE_TELEMETRY: '1', LC_ALL: 'C' },
-      steps: [{ exec: 'skills experimental_sync -a claude-code cursor -y' }],
+      steps: [
+        {
+          exec: 'skills experimental_sync -a claude-code cursor -y --include .',
+        },
+      ],
     })
   })
 })

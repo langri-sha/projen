@@ -45,9 +45,14 @@ project.synth()
 ```
 
 This writes the `skills` field of `package.json` and, after synthesis, runs
-`skills experimental_sync -a claude-code -y`. That clones each entry at its
-`ref` into `.agents/skills/<name>/`, links it into each agent's folder
+`skills experimental_sync -a claude-code -y --include .`. That clones each entry
+at its `ref` into `.agents/skills/<name>/`, links it into each agent's folder
 (`.claude/skills/<name>`), and writes `skills-lock.json`.
+
+The sync is limited to the project's own entries. A dependency that publishes
+its own `skills` field, as projects using this component do, would otherwise
+compete for the same skills at its own ref, and skills a dependency packages are
+no longer installed.
 
 ### Sources
 
