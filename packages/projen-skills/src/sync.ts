@@ -31,12 +31,20 @@ export type SyncRunner = (invocation: SyncInvocation) => SyncResult
  * Never `experimental_install`: it strips `via` from the entries the `skills`
  * field manages, after which sync skips them as installed with `skills add`,
  * installs nothing on a fresh clone and still exits 0. It ignores `-a` too.
+ *
+ * `--include .` limits the sync to the project's own declaration. The CLI also
+ * installs what direct dependencies declare in their `skills` field, which this
+ * component publishes. Two declarations of one skill at different refs then
+ * compete, and the lock decides which wins, so a ref cannot move ahead of the
+ * packages the project depends on.
  */
 export const syncArgs = (agents: string[]): string[] => [
   'experimental_sync',
   '-a',
   ...agents,
   '-y',
+  '--include',
+  '.',
 ]
 
 /**

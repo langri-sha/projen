@@ -88,6 +88,8 @@ test('runs sync non-interactively for the named agents', () => {
       'claude-code',
       'cursor',
       '-y',
+      '--include',
+      '.',
       '--no-frozen-lockfile',
     ],
     cwd,
@@ -103,6 +105,10 @@ test('leaves the lock unfrozen for synthesis only', () => {
   expect(synthesisArgs(['claude-code'])).toContain('--no-frozen-lockfile')
   expect(syncArgs(['claude-code'])).not.toContain('--no-frozen-lockfile')
   expect(syncArgs(['claude-code'])).not.toContain('--frozen-lockfile')
+})
+
+test('syncs only the project, so dependencies declaring skills are ignored', () => {
+  expect(syncArgs(['claude-code']).slice(-2)).toEqual(['--include', '.'])
 })
 
 test('accepts a sync that installed everything', () => {
