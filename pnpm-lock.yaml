@@ -193,7 +193,7 @@ importers:
         version: 0.13.0(@typescript-eslint/utils@8.74.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.9.9)(supports-color@8.1.1)(typescript@6.0.3)
       '@langri-sha/lint-staged':
         specifier: 0.9.11
-        version: 0.9.11(eslint@10.16.0(supports-color@8.1.1))(lint-staged@17.6.3)(prettier@3.9.9)
+        version: 0.9.11(eslint@10.16.0(supports-color@8.1.1))(lint-staged@17.7.0)(prettier@3.9.9)
       '@langri-sha/prettier':
         specifier: 0.4.11
         version: 0.4.11(prettier@3.9.9)
@@ -234,8 +234,8 @@ importers:
         specifier: 6.0.28
         version: 6.0.28(supports-color@8.1.1)
       lint-staged:
-        specifier: 17.6.3
-        version: 17.6.3
+        specifier: 17.7.0
+        version: 17.7.0
       prettier:
         specifier: 3.9.9
         version: 3.9.9
@@ -587,8 +587,8 @@ importers:
         specifier: 6.0.20
         version: 6.0.20(patch_hash=8fa12d1287ecfffb2452352ad1104c033d7586cdc73383c38163757b713b09fe)(supports-color@8.1.1)
       lint-staged:
-        specifier: 17.6.3
-        version: 17.6.3
+        specifier: 17.7.0
+        version: 17.7.0
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -696,7 +696,7 @@ importers:
         version: 0.13.0(@typescript-eslint/utils@8.74.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.9.9)(supports-color@8.1.1)(typescript@6.0.3)
       '@langri-sha/lint-staged':
         specifier: ^0.9.0
-        version: 0.9.11(eslint@10.16.0(supports-color@8.1.1))(lint-staged@17.6.3)(prettier@3.9.9)
+        version: 0.9.11(eslint@10.16.0(supports-color@8.1.1))(lint-staged@17.7.0)(prettier@3.9.9)
       '@langri-sha/prettier':
         specifier: ^0.4.0
         version: 0.4.11(prettier@3.9.9)
@@ -726,7 +726,7 @@ importers:
         version: 30.5.2(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)
       lint-staged:
         specifier: ^17.0.0
-        version: 17.6.3
+        version: 17.7.0
       prettier:
         specifier: ^3.0.0
         version: 3.9.9
@@ -5410,8 +5410,8 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  lint-staged@17.6.3:
-    resolution: {integrity: sha512-MuBskhLFmGK37UlEVMRS5GrMEE3lDZsnCuI9jF0zlxJ+sTSeNiTKaPcx3ewVmAHYXQmrQZapeVuC1RMpDARWsQ==}
+  lint-staged@17.7.0:
+    resolution: {integrity: sha512-Sd6NxkMgy7tSRicpCTSUWxnE6gIdAdaZvHGqo/AVlhkosx5YbN+TGAY5Vz8qMn/4KKTceXRQidrkYd6paMybRw==}
     engines: {node: '>=22.22.1'}
     hasBin: true
 
@@ -8723,9 +8723,9 @@ snapshots:
       - supports-color
       - typescript
 
-  '@langri-sha/lint-staged@0.9.11(eslint@10.16.0(supports-color@8.1.1))(lint-staged@17.6.3)(prettier@3.9.9)':
+  '@langri-sha/lint-staged@0.9.11(eslint@10.16.0(supports-color@8.1.1))(lint-staged@17.7.0)(prettier@3.9.9)':
     dependencies:
-      lint-staged: 17.6.3
+      lint-staged: 17.7.0
     optionalDependencies:
       eslint: 10.16.0(supports-color@8.1.1)
       prettier: 3.9.9
@@ -12062,7 +12062,7 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  lint-staged@17.6.3:
+  lint-staged@17.7.0:
     dependencies:
       picomatch: 4.0.7
       string-argv: 0.4.0
