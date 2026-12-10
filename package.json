@@ -45,7 +45,7 @@
     "husky": "9.1.7",
     "jsii-diff": "1.143.0",
     "jsii-docgen": "10.13.6",
-    "jsii-rosetta": "6.0.28",
+    "jsii-rosetta": "6.0.29",
     "lint-staged": "17.7.0",
     "prettier": "3.9.9",
     "projen": "0.104.1",
