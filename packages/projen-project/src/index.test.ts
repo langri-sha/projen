@@ -2383,7 +2383,7 @@ describe('with jsii', () => {
 
     const manifest = synthSnapshot(project)['package.json']
 
-    expect(manifest.devDependencies.jsii).toMatchInlineSnapshot(`"5.9.63"`)
+    expect(manifest.devDependencies.jsii).toMatchInlineSnapshot(`"5.9.64"`)
   })
 
   test('runs jsii before publishing', () => {
