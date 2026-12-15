@@ -711,7 +711,7 @@ project.addSubproject(
       deps: ['serialize-javascript@7.1.5'],
       devDeps: [
         '@types/serialize-javascript@5.0.4',
-        'eslint@10.16.0',
+        'eslint@10.17.0',
         'jsii@6.0.20',
       ],
       peerDeps: [...projenPeer.peerDeps],
