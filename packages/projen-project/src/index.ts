@@ -1172,7 +1172,7 @@ export class Project extends BaseProject {
     this.changesets = new Changesets(this, changesets)
 
     this.prettier?.ignore.addPatterns('CHANGELOG.md')
-    this.#addDefaultDevDeps('@changesets/cli@3.1.0')
+    this.#addDefaultDevDeps('@changesets/cli@3.2.0')
   }
 
   #configureClaude({ claude }: ProjectOptions) {
