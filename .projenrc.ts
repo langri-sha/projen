@@ -477,7 +477,7 @@ project.addSubproject(
       type: 'module',
       deps: ['serialize-javascript@7.1.5'],
       devDeps: [
-        '@babel/core@8.1.7',
+        '@babel/core@8.1.8',
         '@types/serialize-javascript@5.0.4',
         'jsii@6.0.20',
       ],
