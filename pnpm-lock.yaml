@@ -225,8 +225,8 @@ importers:
         specifier: 9.1.7
         version: 9.1.7
       jsii-diff:
-        specifier: 1.143.0
-        version: 1.143.0(supports-color@8.1.1)
+        specifier: 1.500.0
+        version: 1.500.0(supports-color@8.1.1)
       jsii-docgen:
         specifier: 10.13.8
         version: 10.13.8(jsii-rosetta@6.0.30(supports-color@8.1.1))
@@ -2274,17 +2274,15 @@ packages:
     resolution: {integrity: sha512-viMnVpg4vfa22vYawtQqjkuOsLa5eYRpKfs1aTxBE7/WsXLCfvqCX0XNgi27NmIHUtUzXUpzzS+gmY1731h1tQ==}
     engines: {node: '>= 14.17.0'}
 
-  '@jsii/check-node@1.143.0':
-    resolution: {integrity: sha512-4BawLEyDtjSteM7PRamldWBpLv6yJ1hW6JTBSFMN1Z2fcE2UbN19r+UQ6IvpIRlYapiI1ILYUGhIK39YvqE04Q==}
-    engines: {node: '>= 14.17.0'}
+  '@jsii/check-node@1.500.0':
+    resolution: {integrity: sha512-eyNwOuiwZuiocTud8/z54bG5Abj51Tt5KJURW2Y9BJBjGc48+kxiNd+JaVK2A/9biuLNdoKW3j0quL+sm/ktqg==}
 
   '@jsii/spec@1.142.0':
     resolution: {integrity: sha512-6AX6EpAMn7YNWwKr0c19LShxFnSXokhMaOZedkHxAEkoY12Rs1XkZLFgHoag7HdFQ3k8EPsQ4b2iyX24LEXtZg==}
     engines: {node: '>= 14.17.0'}
 
-  '@jsii/spec@1.143.0':
-    resolution: {integrity: sha512-37FQ1/6yzFBYVMSFkeDajUNjf/9OVgyi1zRh6aMGFjKfgiagVDoI83Pn2h5i3WgJzDXx556+BFevYtfYoS1dqg==}
-    engines: {node: '>= 14.17.0'}
+  '@jsii/spec@1.500.0':
+    resolution: {integrity: sha512-S1Gzplu4lPQiBIPo3xrye7F4HT6Bus47B4U3vJ5kQL98jcszkdUXQnRe+woV5AEBEe7EqqH56xow1+seIoy+wg==}
 
   '@jsonjoy.com/base64@1.1.2':
     resolution: {integrity: sha512-q6XAnWQDIMA3+FTiOYajoYqySkO+JSat0ytXGSuRdq9uXE7o92gzuQwQM14xaCRlBLGq3v5miDGC4vkVTn54xA==}
@@ -5229,9 +5227,8 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  jsii-diff@1.143.0:
-    resolution: {integrity: sha512-GrmdqKGB07qAetBeuojVKwj4tNZdYS9pWDVRQryKAvmgTOycjtrBpwKRsZAv8LOUbr/AmuGzFm4Q4IXC6g7lzw==}
-    engines: {node: '>= 14.17.0'}
+  jsii-diff@1.500.0:
+    resolution: {integrity: sha512-TMsUJOusUlM2E2CqEYTA1TKRLWZqIx3MP8bLTFTLpQKcYINtDgP4tujBwXfta1Z1j8wAaoa1jKC2TlwI//bdHQ==}
     hasBin: true
 
   jsii-docgen@10.13.8:
@@ -5240,9 +5237,8 @@ packages:
     peerDependencies:
       jsii-rosetta: ^1.85.0 || ~5.0.14 || ~5.1.2 || ~5.2.0 || ~5.3.0 || ~5.4.0 || ~5.5.0 || ~5.6.0 || ~5.7.0 || ~5.8.0 || ~5.9.1 || ~6.0.0
 
-  jsii-reflect@1.143.0:
-    resolution: {integrity: sha512-lN+m5cRFzxF4TYJp2XS6qHRtDal6PMO/+aEojcg2y97Q128ynbNQfri/zO9CWFp/m0sm+XkRqQbTsdZVPBiMNg==}
-    engines: {node: '>= 14.17.0'}
+  jsii-reflect@1.500.0:
+    resolution: {integrity: sha512-TXXOmfHwn8VPwObvLTOgmnGZgR6+SDAxZ8nmam08gCKq8CxDpmIb5kKbcfANuJWYOGalWHHSylJeWFyFO3zrsw==}
     hasBin: true
 
   jsii-rosetta@6.0.30:
@@ -5808,9 +5804,8 @@ packages:
     resolution: {integrity: sha512-kbpaSSGJTWdAY5KPVeMOKXSrPtr8C8C7wodJbcsd51jRnmD+GZu8Y0VoU6Dm5Z4vWr0Ig/1NKuWRKf7j5aaYSg==}
     engines: {node: '>=6'}
 
-  oo-ascii-tree@1.143.0:
-    resolution: {integrity: sha512-tMgHaPcFgtJbfStU9qNgvch8DjYs5+V7gO0VGrtwRZPpaQe7l/wd87rGBXjm3+gEEQ5mT24aVAdvKyQg/IjWdQ==}
-    engines: {node: '>= 14.17.0'}
+  oo-ascii-tree@1.500.0:
+    resolution: {integrity: sha512-Ir9pSXy2vTSMHziQy7vfbbZxKWQSR1Nd6/0MISKuGO61g+dGpDsQaVi7h0fOdGn65cxkB6mCtizcluKYdyyUqQ==}
 
   open@11.0.4:
     resolution: {integrity: sha512-++Zlftm0kVLPmzC06t6epuWmcRMDbI4z5P3NNX979WA/k23+NtSOynEGzsVfZwguKw2mi5umVgnBlJQMwRz4Pg==}
@@ -8532,14 +8527,14 @@ snapshots:
       chalk: 4.1.2
       semver: 7.8.6
 
-  '@jsii/check-node@1.143.0':
+  '@jsii/check-node@1.500.0':
     dependencies:
       chalk: 4.1.2
       semver: 7.8.6
 
   '@jsii/spec@1.142.0': {}
 
-  '@jsii/spec@1.143.0': {}
+  '@jsii/spec@1.500.0': {}
 
   '@jsonjoy.com/base64@1.1.2(tslib@2.9.1)':
     dependencies:
@@ -11852,12 +11847,12 @@ snapshots:
 
   jsesc@3.1.0: {}
 
-  jsii-diff@1.143.0(supports-color@8.1.1):
+  jsii-diff@1.500.0(supports-color@8.1.1):
     dependencies:
-      '@jsii/check-node': 1.143.0
-      '@jsii/spec': 1.143.0
+      '@jsii/check-node': 1.500.0
+      '@jsii/spec': 1.500.0
       fs-extra: 10.1.0
-      jsii-reflect: 1.143.0
+      jsii-reflect: 1.500.0
       log4js: 6.9.1(supports-color@8.1.1)
       yargs: 17.7.3
     transitivePeerDependencies:
@@ -11865,29 +11860,29 @@ snapshots:
 
   jsii-docgen@10.13.8(jsii-rosetta@6.0.30(supports-color@8.1.1)):
     dependencies:
-      '@jsii/spec': 1.143.0
+      '@jsii/spec': 1.500.0
       case: 1.6.3
       fast-glob: 3.3.3
       fs-extra: 10.1.0
-      jsii-reflect: 1.143.0
+      jsii-reflect: 1.500.0
       jsii-rosetta: 6.0.30(supports-color@8.1.1)
       json-stream-stringify: 3.1.7
       semver: 7.8.6
       yargs: 16.2.2
 
-  jsii-reflect@1.143.0:
+  jsii-reflect@1.500.0:
     dependencies:
-      '@jsii/check-node': 1.143.0
-      '@jsii/spec': 1.143.0
+      '@jsii/check-node': 1.500.0
+      '@jsii/spec': 1.500.0
       chalk: 4.1.2
       fs-extra: 10.1.0
-      oo-ascii-tree: 1.143.0
+      oo-ascii-tree: 1.500.0
       yargs: 17.7.3
 
   jsii-rosetta@6.0.30(supports-color@8.1.1):
     dependencies:
-      '@jsii/check-node': 1.143.0
-      '@jsii/spec': 1.143.0
+      '@jsii/check-node': 1.500.0
+      '@jsii/spec': 1.500.0
       '@xmldom/xmldom': 0.9.12
       chalk: 4.1.2
       commonmark: 0.31.2
@@ -12463,7 +12458,7 @@ snapshots:
     dependencies:
       mimic-fn: 2.1.0
 
-  oo-ascii-tree@1.143.0: {}
+  oo-ascii-tree@1.500.0: {}
 
   open@11.0.4:
     dependencies:
