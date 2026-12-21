@@ -1645,7 +1645,7 @@ export class Project extends BaseProject {
       this.typeScriptConfig?.addFile(this.projenrc.filePath)
 
       if (this.package && this.projenrc.runner === 'tsx') {
-        this.#addDefaultDevDeps('tsx@4.23.15')
+        this.#addDefaultDevDeps('tsx@4.23.16')
       }
     }
   }
