@@ -49,7 +49,7 @@ const project = new Project({
       'jsii-docgen@10.13.9',
       'jsii-rosetta@6.0.30',
       'schemastore-to-typescript@1.5.0',
-      'webpack@5.114.0',
+      'webpack@5.114.1',
     ],
   },
   beachball: {
