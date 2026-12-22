@@ -47,7 +47,7 @@ const project = new Project({
       '@types/node@24.19.5',
       'jsii-diff@1.500.0',
       'jsii-docgen@10.13.9',
-      'jsii-rosetta@6.0.30',
+      'jsii-rosetta@7.1.0',
       'schemastore-to-typescript@1.5.0',
       'webpack@5.114.1',
     ],
