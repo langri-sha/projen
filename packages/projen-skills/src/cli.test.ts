@@ -1,9 +1,10 @@
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -12,7 +13,7 @@ import * as path from 'node:path'
 
 import { afterEach, beforeEach, expect, test } from '@langri-sha/vitest'
 
-import { syncArgs } from './sync'
+import { LOCK_FILE, syncArgs, syncSkills } from './sync'
 
 const require = createRequire(import.meta.url)
 
@@ -73,4 +74,65 @@ test('the skills CLI plans what a dependency declares without the include', () =
 
 test('the skills CLI plans nothing from a dependency with the include', () => {
   expect(dryRun(syncArgs(['claude-code']))).toContain('Nothing to sync')
+})
+
+const createSource = (...refs: string[]) => {
+  const source = path.join(cwd, 'source')
+  const git = (...args: string[]) =>
+    execFileSync(
+      'git',
+      [
+        '-c',
+        'user.name=fixture',
+        '-c',
+        'user.email=fixture@localhost',
+        ...args,
+      ],
+      { cwd: source, env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' } },
+    )
+
+  mkdirSync(path.join(source, 'skills/greet'), { recursive: true })
+  git('init', '--quiet')
+
+  for (const ref of refs) {
+    writeFileSync(
+      path.join(source, 'skills/greet/SKILL.md'),
+      `---\nname: greet\ndescription: Greets.\n---\n\n${ref}\n`,
+    )
+    git('add', '--all')
+    git('commit', '--quiet', '--message', ref)
+    git('tag', ref)
+  }
+
+  return `file://${source}`
+}
+
+const declareSkills = (manifest: string, source: string, ref: string) => {
+  const file = path.join(cwd, manifest)
+  const skills = [{ source, ref, skills: ['greet'] }]
+
+  writeFileSync(
+    file,
+    JSON.stringify({ ...JSON.parse(readFileSync(file, 'utf8')), skills }),
+  )
+
+  return skills
+}
+
+test('synthesizing again keeps the declared ref when a dependency declares an older one', () => {
+  const source = createSource('v1.1.0', 'v1.2.0')
+  const entries = declareSkills('package.json', source, 'v1.2.0')
+  declareSkills('node_modules/dependency/package.json', source, 'v1.1.0')
+  symlinkSync(
+    path.dirname(require.resolve('skills/package.json')),
+    path.join(cwd, 'node_modules/skills'),
+  )
+
+  const synthesize = () => {
+    syncSkills({ cwd, agents: ['claude-code'], entries })
+
+    return readFileSync(path.join(cwd, LOCK_FILE), 'utf8')
+  }
+
+  expect(synthesize()).toBe(synthesize())
 })

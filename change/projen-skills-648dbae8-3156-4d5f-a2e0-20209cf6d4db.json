@@ -1,0 +1,7 @@
+{
+  "type": "none",
+  "comment": "Test that syncing skills again keeps the declared ref",
+  "packageName": "projen-skills",
+  "email": "email not defined",
+  "dependentChangeType": "none"
+}
