@@ -51,7 +51,7 @@
     "projen-typescript-config": "workspace:*",
     "projen-uv": "workspace:*",
     "projen-worktrunk": "workspace:*",
-    "ramda": "0.32.0",
+    "ramda": "0.33.0",
     "semver": "7.8.6"
   },
   "devDependencies": {
