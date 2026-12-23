@@ -884,7 +884,7 @@ project.addSubproject(
       devDeps: [
         '@types/serialize-javascript@5.0.4',
         'jsii@6.0.28',
-        'lint-staged@17.7.0',
+        'lint-staged@17.7.1',
       ],
       peerDeps: [...projenPeer.peerDeps],
     },
