@@ -46,10 +46,10 @@ const project = new Project({
       '@langri-sha/webpack@0.8.2',
       '@types/node@24.19.5',
       'jsii-diff@1.500.0',
-      'jsii-docgen@10.13.8',
+      'jsii-docgen@10.13.9',
       'jsii-rosetta@6.0.30',
       'schemastore-to-typescript@1.5.0',
-      'webpack@5.114.0',
+      'webpack@5.114.1',
     ],
   },
   beachball: {
@@ -192,7 +192,7 @@ const project = new Project({
     skills: [
       {
         source: 'langri-sha/skills',
-        ref: 'v1.1.0',
+        ref: 'v1.2.0',
         skills: ['create-commit', 'create-pr'],
       },
     ],
@@ -477,7 +477,7 @@ project.addSubproject(
       type: 'module',
       deps: ['serialize-javascript@7.1.5'],
       devDeps: [
-        '@babel/core@8.1.8',
+        '@babel/core@8.1.9',
         '@types/serialize-javascript@5.0.4',
         'jsii@6.0.28',
       ],
@@ -1314,7 +1314,7 @@ project.addSubproject(
       description:
         'A projen component for declaring and installing the agent skills a repository uses.',
       type: 'module',
-      devDeps: ['@types/node@24.19.5', 'jsii@6.0.28', 'skills@1.10.1'],
+      devDeps: ['@types/node@24.19.5', 'jsii@6.0.28', 'skills@1.11.0'],
       peerDeps: [...projenPeer.peerDeps],
     },
   },

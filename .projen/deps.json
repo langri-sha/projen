@@ -67,7 +67,7 @@
     },
     {
       "name": "jsii-docgen",
-      "version": "10.13.8",
+      "version": "10.13.9",
       "type": "build"
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "name": "skills",
-      "version": "1.10.1",
+      "version": "1.11.0",
       "type": "build"
     },
     {
@@ -117,7 +117,7 @@
     },
     {
       "name": "webpack",
-      "version": "5.114.0",
+      "version": "5.114.1",
       "type": "build"
     }
   ],

@@ -50,3 +50,10 @@ node_modules/
 !/beachball.config.cjs
 !/renovate.json5
 !/.projenrc.ts
+
+# skills:start
+/.agents/skills/create-commit
+/.agents/skills/create-pr
+/.claude/skills/create-commit
+/.claude/skills/create-pr
+# skills:end

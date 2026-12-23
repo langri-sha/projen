@@ -1008,7 +1008,7 @@ export class Project extends BaseProject {
     }
 
     if (!this.parent) {
-      this.#addDefaultDevDeps('@babel/core@8.1.8')
+      this.#addDefaultDevDeps('@babel/core@8.1.9')
 
       if (this.name !== '@langri-sha/babel-preset') {
         this.#addDefaultDevDeps('@langri-sha/babel-preset@0.6.11')
@@ -2149,7 +2149,7 @@ export class Project extends BaseProject {
     }
 
     this.skills = new Skills(this, skills)
-    this.#addDefaultDevDeps('skills@1.10.1')
+    this.#addDefaultDevDeps('skills@1.11.0')
   }
 
   #configureSWC({ swcrc, typeScriptConfig }: ProjectOptions) {
