@@ -1059,7 +1059,7 @@ project.addSubproject(
         'projen-uv@workspace:*',
         'projen-worktrunk@workspace:*',
         'hosted-git-info@10.1.1',
-        'ramda@0.32.0',
+        'ramda@0.33.0',
         'semver@7.8.6',
       ],
       devDeps: [
