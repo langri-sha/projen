@@ -46,7 +46,7 @@ const project = new Project({
       '@langri-sha/webpack@0.8.2',
       '@types/node@24.19.5',
       'jsii-diff@1.500.0',
-      'jsii-docgen@10.13.9',
+      'jsii-docgen@10.14.0',
       'jsii-rosetta@6.0.30',
       'schemastore-to-typescript@1.5.0',
       'webpack@5.114.1',
