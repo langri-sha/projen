@@ -145,7 +145,7 @@ const project = new Project({
   },
   pnpmWorkspace: {
     packages: ['packages/*'],
-    patchedDependencies: { 'jsii@6.0.20': 'patches/jsii@6.0.20.patch' },
+    patchedDependencies: { 'jsii@6.0.28': 'patches/jsii@6.0.28.patch' },
     minimumReleaseAgeExclude: ['@langri-sha/*', 'schemastore-to-typescript'],
     allowBuilds: {
       '@swc/core': true,
