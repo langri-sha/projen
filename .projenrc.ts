@@ -203,6 +203,15 @@ const project = new Project({
           "Change the preset's change file to `minor` before merging: CI writes it as `patch`.",
         ],
       },
+      {
+        description:
+          'A newer floor within a major raises engines in every project that follows the preset, so wait to be asked',
+        groupName: 'Node.js floor',
+        groupSlug: 'node-floor',
+        matchDatasources: ['node-version'],
+        matchUpdateTypes: ['minor', 'patch'],
+        dependencyDashboardApproval: true,
+      },
     ],
   },
   skills: {
