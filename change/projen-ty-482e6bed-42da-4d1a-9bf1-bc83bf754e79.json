@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Add the project-manager settings",
+  "packageName": "projen-ty",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
