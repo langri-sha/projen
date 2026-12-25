@@ -1063,7 +1063,7 @@ project.addSubproject(
       ],
       devDeps: [
         'jsii@6.0.29',
-        '@types/hosted-git-info@3.0.5',
+        '@types/hosted-git-info@10.1.0',
         '@types/ramda@0.32.0',
         '@types/semver@7.8.0',
       ],
