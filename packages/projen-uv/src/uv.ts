@@ -14,39 +14,11 @@ export type AddBoundsKind = "lower" | "major" | "minor" | "exact";
  */
 export type TrustedHost = string;
 /**
- * A [`Url`] wrapper that redacts credentials and sensitive query parameters when displaying the URL.
- *
- * `DisplaySafeUrl` wraps the standard [`url::Url`] type, providing functionality to mask
- * secrets by default when the URL is displayed or logged. This helps prevent accidental
- * exposure of sensitive information in logs and debug output.
- *
- * # Examples
- *
- * ```
- * use uv_redacted::DisplaySafeUrl;
- * use std::str::FromStr;
- *
- * // Create a `DisplaySafeUrl` from a `&str`
- * let mut url = DisplaySafeUrl::parse("https://user:password@example.com").unwrap();
- *
- * // Display will mask secrets
- * assert_eq!(url.to_string(), "https://user:****@example.com/");
- *
- * // You can still access the username and password
- * assert_eq!(url.username(), "user");
- * assert_eq!(url.password(), Some("password"));
- *
- * // And you can still update the username and password
- * let _ = url.set_username("new_user");
- * let _ = url.set_password(Some("new_password"));
- * assert_eq!(url.username(), "new_user");
- * assert_eq!(url.password(), Some("new_password"));
- *
- * // It is also possible to remove the credentials entirely
- * url.remove_credentials();
- * assert_eq!(url.username(), "");
- * assert_eq!(url.password(), None);
- * ```
+ * When to generate a PEP 740 publish attestation for each distribution.
+ */
+export type Attestations = "automatic" | "always" | "never";
+/**
+ * A URL.
  */
 export type DisplaySafeUrl = string;
 /**
@@ -263,6 +235,7 @@ export type TargetTriple =
   | "x86_64-linux-android"
   | "wasm32-pyodide2024"
   | "wasm32-pyodide2025"
+  | "wasm32-pyemscripten_2026_0"
   | "arm64-apple-ios"
   | "arm64-apple-ios-simulator"
   | "x86_64-apple-ios-simulator";
@@ -372,6 +345,7 @@ export type PreviewFeature =
       | "lockfile-format-check"
       | "lockfile-normalization"
       | "lock-without-metadata"
+      | "reject-dynamic-version-exact"
       | "index-by-name"
       | "artifact-hash-filtering"
       | "content-addressed-cache"
@@ -383,6 +357,10 @@ export type PreviewFeature =
       | "build-dependency-check"
       | "build-lazy-imports"
       | "build-dependency-hashes"
+      | "wheel-variants"
+      | "http2-keep-alive"
+      | "proxy-index"
+      | "pypi-attestations"
     )
   | {
       [k: string]: unknown;
@@ -404,6 +382,11 @@ export type Source = SourceOption1 | SourceOption2 | SourceOption3 | SourceOptio
  */
 export type MarkerTree = string;
 export type PortablePathBuf = string;
+export type TlsCaStoreOption = TlsCaStore | TlsCaStore[];
+/**
+ * A CA store used to verify TLS certificates.
+ */
+export type TlsCaStore = "system" | "bundled";
 export type TrustedPublishing = ("always" | "never") | "automatic";
 export type SerdePattern = string;
 
@@ -437,6 +420,17 @@ export interface Uv {
    * @jsii ignore
    */
   readonly "allow-insecure-host"?: TrustedHost[];
+  /**
+   * Control when to generate PEP 740 publish attestations.
+   *
+   * With the `pypi-attestations` preview feature enabled, uv signs distributions by default
+   * when using trusted publishing on PyPI or TestPyPI. Use `always` to require signing, even
+   * on other indexes, or `never` to upload only attestations that already exist.
+   *
+   * Signing sends the filename and digest to Sigstore's public instance and records the
+   * signing identity and signature in its public transparency log.
+   */
+  readonly attestations?: Attestations;
   readonly audit?: AuditOptions;
   /**
    * Configuration for the uv build backend.
@@ -498,7 +492,7 @@ export interface Uv {
    * determine whether any files have changed.
    *
    * Cache keys can also include version control information. For example, if a project uses
-   * `setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true }, { file = "pyproject.toml" }]`
+   * `setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true } }, { file = "pyproject.toml" }]`
    * to include the current Git commit hash in the cache key (in addition to the
    * `pyproject.toml`). Git tags are also supported via `cache-keys = [{ git = { commit = true, tags = true } }]`.
    *
@@ -899,10 +893,8 @@ export interface Uv {
    * @deprecated Deprecated by the schema.
    * Whether to load TLS certificates from the platform's native certificate store.
    *
-   * By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-   * certificates from the platform's native certificate store instead.
-   *
-   * (Deprecated: use `system-certs` instead.)
+   * Set [`tls-ca-store`](#tls-ca-store) to `"system"` in place of `native-tls = true`
+   * or `"bundled"` in place of `native-tls = false`.
    * @jsii ignore
    */
   readonly "native-tls"?: boolean;
@@ -1064,6 +1056,17 @@ export interface Uv {
    */
   readonly "preview-features"?: PreviewFeaturesOption;
   /**
+   * The proxy indexes to use when resolving and downloading packages.
+   *
+   * `proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages
+   * at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+   *
+   * In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces
+   * the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
+   * @jsii ignore
+   */
+  readonly "proxy-index"?: ProxyIndex[];
+  /**
    * The URL for publishing packages to the Python package index (by default:
    * <https://upload.pypi.org/legacy/>).
    * @jsii ignore
@@ -1182,11 +1185,31 @@ export interface Uv {
   /**
    * Whether to load TLS certificates from the platform's native certificate store.
    *
-   * By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-   * certificates from the platform's native certificate store instead.
+   * Enabling this setting selects the same roots as setting [`tls-ca-store`](#tls-ca-store)
+   * to `"system"`. When disabled, uv uses the bundled Mozilla roots (`"bundled"`).
    * @jsii ignore
    */
   readonly "system-certs"?: boolean;
+  /**
+   * The certificate authority (CA) stores to trust when verifying TLS certificates.
+   *
+   * Use `"system"` for the operating system's certificate store or `"bundled"` for
+   * the Mozilla roots bundled with uv. To trust both, specify a list. Including
+   * `"bundled"` can restore trust in roots removed from the system store.
+   *
+   * Within a single file, uv prefers `tls-ca-store` over [`system-certs`](#system-certs)
+   * and `system-certs` over the deprecated [`native-tls`](#native-tls).
+   *
+   * If any file sets `tls-ca-store`, the highest-priority file that sets any of these
+   * three options determines the entire selection. For example, `system-certs = true`
+   * or `native-tls = true` in the project's `uv.toml` overrides `tls-ca-store = "bundled"`
+   * in the user's `uv.toml`.
+   *
+   * If no file sets `tls-ca-store`, `system-certs` takes precedence over `native-tls`
+   * even when `system-certs` comes from a lower-priority file.
+   * @jsii ignore
+   */
+  readonly "tls-ca-store"?: TlsCaStoreOption;
   /**
    * The backend to use when fetching packages in the PyTorch ecosystem.
    *
@@ -1514,6 +1537,17 @@ export interface ExtraBuildDependencyOption2 {
 }
 export interface Index {
   /**
+   * The URL prefix from which this index serves package files.
+   *
+   * When this index is proxied, uv uses its `artifact-base-url` and the proxy's
+   * `artifact-base-url` to download packages without changing the URLs recorded in the
+   * lockfile.
+   *
+   * PyPI defaults to `https://files.pythonhosted.org/packages/`.
+   * @jsii ignore
+   */
+  readonly "artifact-base-url"?: DisplaySafeUrl;
+  /**
    * When uv should use authentication for requests to the index.
    *
    * ```toml
@@ -1575,6 +1609,30 @@ export interface Index {
    * @jsii ignore
    */
   readonly "exclude-newer"?: false | ExcludeNewerValue;
+  /**
+   * Package-specific cutoffs for distributions resolved from this index.
+   *
+   * For each package, accepts the same date, timestamp, and duration values as the global
+   * `exclude-newer` setting. Set a package's value to `false` to disable `exclude-newer` for that
+   * package on this index.
+   *
+   * These override the index's `exclude-newer` value and the global cutoff. Top-level
+   * `exclude-newer-package` settings take precedence over these overrides.
+   *
+   * This option is in preview and may change in any future release.
+   *
+   * ```toml
+   * [[tool.uv.index]]
+   * name = "internal"
+   * url = "https://internal.example.com/simple"
+   * exclude-newer = "7 days"
+   * exclude-newer-package = { example = false }
+   * ```
+   * @jsii ignore
+   */
+  readonly "exclude-newer-package"?: {
+    [k: string]: ExcludeNewerOverride;
+  };
   /**
    * Mark the index as explicit.
    *
@@ -2291,6 +2349,43 @@ export interface PipGroupName {
   [k: string]: unknown;
 }
 /**
+ * A proxy for a package index.
+ */
+export interface ProxyIndex {
+  /**
+   * A URL.
+   * @jsii ignore
+   */
+  readonly "artifact-base-url": string;
+  /**
+   * When to authenticate requests to the proxy's Simple API.
+   */
+  readonly authenticate?: "auto" | "always" | "never";
+  /**
+   * Cache control headers for the proxy's Simple API and package files.
+   * @jsii ignore
+   */
+  readonly "cache-control"?: IndexCacheControl;
+  /**
+   * HTTP status codes to ignore when querying the proxy.
+   * @jsii ignore
+   */
+  readonly "ignore-error-codes"?: StatusCode[];
+  /**
+   * The proxy's name, used for credential lookup.
+   */
+  readonly name?: IndexName;
+  /**
+   * The upstream index's name or Simple API URL.
+   * @jsii ignore
+   */
+  readonly "proxy-for": string;
+  /**
+   * The URL of an index to use for fetching packages (e.g., `https://pypi.org/simple`), or a local path.
+   */
+  readonly url: string;
+}
+/**
  * A remote Git repository, available over HTTPS or SSH.
  *
  * Example:
@@ -2302,39 +2397,7 @@ export interface SourceOption1 {
   readonly branch?: string;
   readonly extra?: ExtraName;
   /**
-   * A [`Url`] wrapper that redacts credentials and sensitive query parameters when displaying the URL.
-   *
-   * `DisplaySafeUrl` wraps the standard [`url::Url`] type, providing functionality to mask
-   * secrets by default when the URL is displayed or logged. This helps prevent accidental
-   * exposure of sensitive information in logs and debug output.
-   *
-   * # Examples
-   *
-   * ```
-   * use uv_redacted::DisplaySafeUrl;
-   * use std::str::FromStr;
-   *
-   * // Create a `DisplaySafeUrl` from a `&str`
-   * let mut url = DisplaySafeUrl::parse("https://user:password@example.com").unwrap();
-   *
-   * // Display will mask secrets
-   * assert_eq!(url.to_string(), "https://user:****@example.com/");
-   *
-   * // You can still access the username and password
-   * assert_eq!(url.username(), "user");
-   * assert_eq!(url.password(), Some("password"));
-   *
-   * // And you can still update the username and password
-   * let _ = url.set_username("new_user");
-   * let _ = url.set_password(Some("new_password"));
-   * assert_eq!(url.username(), "new_user");
-   * assert_eq!(url.password(), Some("new_password"));
-   *
-   * // It is also possible to remove the credentials entirely
-   * url.remove_credentials();
-   * assert_eq!(url.username(), "");
-   * assert_eq!(url.password(), None);
-   * ```
+   * A URL.
    */
   readonly git: string;
   readonly group?: GroupName;
