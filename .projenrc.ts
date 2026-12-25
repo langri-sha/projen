@@ -194,6 +194,15 @@ const project = new Project({
         matchPackageNames: ['schemastore-to-typescript'],
         minimumReleaseAge: null,
       },
+      {
+        description:
+          'A new Node.js major is more than a patch to projects on the preset',
+        matchDatasources: ['node-version'],
+        matchUpdateTypes: ['major'],
+        prBodyNotes: [
+          "Change the preset's change file to `minor` before merging: CI writes it as `patch`.",
+        ],
+      },
     ],
   },
   skills: {
