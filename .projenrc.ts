@@ -255,6 +255,9 @@ const schemas = (subproject: Project, ...commands: string[]) => {
   }
 }
 
+const renameType = (file: string, from: string, to: string) =>
+  String.raw`node -e "const f='${file}',fs=require('node:fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\b${from}\b/g,'${to}'))"`
+
 const publish = (
   project: Project,
   build = 'tsc --project tsconfig.build.json',
@@ -1285,7 +1288,7 @@ project.addSubproject(
     schemas(
       project,
       'schemastore-to-typescript --no-cache --jsii --type-name RuffSchema Ruff src/ruff.ts',
-      String.raw`node -e "const f='src/ruff.ts',fs=require('node:fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\bRuffOptions\b/g,'LintRuffOptions'))"`,
+      renameType('src/ruff.ts', 'RuffOptions', 'LintRuffOptions'),
     )
   },
   (project) =>
