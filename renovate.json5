@@ -17,7 +17,7 @@
       enabled: true,
     },
     {
-      description: 'Keep Node.js typings on the major supported by the runtime',
+      description: 'Keep Node.js typings on the oldest major the project supports',
       matchPackageNames: ['@types/node'],
       allowedVersions: '^26',
     },

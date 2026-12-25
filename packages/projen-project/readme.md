@@ -53,6 +53,10 @@ own, or the lowest one `package.minNodeVersion` allows when that is newer.
 major, set your own `devEngines.runtime` and override the images in
 `dagger.workspace`.
 
+The `@types/node` cap follows the declared version instead, so the typings offer
+nothing your users may lack. Where you declare none, it follows the preset's
+release.
+
 projen writes `devEngines` from 0.99.30, and an older one leaves it out. pnpm's
 global `node` follows the range whatever `onFail` says, and downloads a matching
 release for commands run inside the project.

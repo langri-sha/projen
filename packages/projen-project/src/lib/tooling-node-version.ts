@@ -2,7 +2,11 @@ import { type SemVer, gt, minVersion, validRange } from 'semver'
 
 import { NODE_VERSION } from './node-version.js'
 
-const getNodeFloor = (minNodeVersion?: string): SemVer | undefined => {
+/**
+ * The lowest release `minNodeVersion` allows, unless it is an alias or has no
+ * lower bound.
+ */
+export const getNodeFloor = (minNodeVersion?: string): SemVer | undefined => {
   const floor =
     minNodeVersion && validRange(minNodeVersion)
       ? minVersion(minNodeVersion)

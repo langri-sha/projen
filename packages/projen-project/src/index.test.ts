@@ -3204,7 +3204,8 @@ test('with Renovate options and a minimum Node.js version', () => {
   })
 
   expect(synthSnapshot(project)['renovate.json5'].packageRules).toContainEqual({
-    description: 'Keep Node.js typings on the major supported by the runtime',
+    description:
+      'Keep Node.js typings on the oldest major the project supports',
     matchPackageNames: ['@types/node'],
     allowedVersions: '^24',
   })
@@ -3218,27 +3219,69 @@ describe('the Node.js version', () => {
   })
 
   test.each([
-    { declared: undefined, range: '^30.1.0' },
-    { declared: '24', range: '^30.1.0' },
-    { declared: '24.22.1', range: '^30.1.0' },
-    { declared: '30.4.0', range: '^30.4.0' },
-    { declared: '32', range: '^32.0.0' },
-    { declared: 'v32.0.0', range: '^32.0.0' },
-    { declared: '32.x', range: '^32.0.0' },
-    { declared: 'lts/*', range: '^30.1.0' },
-  ])('develops on $range for $declared', ({ declared, range }) => {
-    const project = new Project({
-      name: 'test-project',
-      package: { minNodeVersion: declared },
-    })
+    { declared: undefined, range: '^30.1.0', cap: '^30' },
+    { declared: '24', range: '^30.1.0', cap: '^24' },
+    { declared: '24.22.1', range: '^30.1.0', cap: '^24' },
+    { declared: '30.4.0', range: '^30.4.0', cap: '^30' },
+    { declared: '32', range: '^32.0.0', cap: '^32' },
+    { declared: 'v32.0.0', range: '^32.0.0', cap: '^32' },
+    { declared: '32.x', range: '^32.0.0', cap: '^32' },
+    { declared: 'lts/*', range: '^30.1.0', cap: '^30' },
+  ])(
+    'develops on $range and caps the typings at $cap for $declared',
+    ({ declared, range, cap }) => {
+      const project = new Project({
+        name: 'test-project',
+        package: { minNodeVersion: declared },
+        renovate: {},
+      })
 
-    const { devEngines, engines } = synthSnapshot(project)['package.json']
+      const files = synthSnapshot(project)
+      const { devEngines, engines } = files['package.json']
 
-    expect(devEngines).toEqual({
-      runtime: { name: 'node', version: range, onFail: 'ignore' },
-    })
-    expect(engines?.node).toBe(declared && `>= ${declared}`)
-  })
+      expect(files['renovate.json5'].packageRules).toContainEqual(
+        expect.objectContaining({
+          matchPackageNames: ['@types/node'],
+          allowedVersions: cap,
+        }),
+      )
+      expect(devEngines).toEqual({
+        runtime: { name: 'node', version: range, onFail: 'ignore' },
+      })
+      expect(engines?.node).toBe(declared && `>= ${declared}`)
+    },
+  )
+
+  test.each([
+    { declared: undefined, images: 30, cap: 30 },
+    { declared: '24.22.1', images: 30, cap: 24 },
+    { declared: '32.4.0', images: 32, cap: 32 },
+  ])(
+    'runs on $images with typings up to $cap for $declared',
+    ({ declared, images, cap }) => {
+      const project = new Project({
+        name: 'test-project',
+        dagger: {},
+        eslint: {},
+        package: { minNodeVersion: declared },
+        renovate: {},
+        typeScriptConfig: {},
+        vitest: true,
+      })
+
+      const files = synthSnapshot(project)
+
+      expect(files['package.json'].devEngines.runtime.version).toMatch(
+        new RegExp(`^\\^${images}\\.`),
+      )
+      expect(files['renovate.json5'].packageRules).toContainEqual(
+        expect.objectContaining({ allowedVersions: `^${cap}` }),
+      )
+      expect(new Set(files['dagger.toml'].match(/node:[\w-]+/g))).toEqual(
+        new Set([`node:${images}`, `node:${images}-slim`]),
+      )
+    },
+  )
 
   test('leaves a runtime the project declares as an option', () => {
     const runtime = { name: 'bun', version: '>= 1' }

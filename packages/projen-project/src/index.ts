@@ -55,7 +55,7 @@ import {
 import { type UvOptions, UvPackage, UvWorkspace } from 'projen-uv'
 import { Worktrunk, type WorktrunkOptions, pipeline } from 'projen-worktrunk'
 import * as R from 'ramda'
-import { satisfies, valid, validRange } from 'semver'
+import { major, satisfies, valid, validRange } from 'semver'
 
 import {
   type DaggerWorkspaceOverrides,
@@ -70,7 +70,10 @@ import { defaultTemplates } from './lib/github-templates.js'
 import type { NodePackageOptions } from './lib/index.js'
 import { NodePackage, ProjenrcFile } from './lib/index.js'
 import { NODE_VERSION } from './lib/node-version.js'
-import { getToolingNodeVersion } from './lib/tooling-node-version.js'
+import {
+  getNodeFloor,
+  getToolingNodeVersion,
+} from './lib/tooling-node-version.js'
 
 export * from 'projen-typescript-config'
 
@@ -1714,8 +1717,9 @@ export class Project extends BaseProject {
     // The `node` datasource below is LTS-gated, but the npm datasource that
     // manages `@types/node` is not, so the typings otherwise jump to each new
     // Node major the day DefinitelyTyped publishes it. Constrain them to the
-    // major `minNodeVersion` targets so both pins move together.
-    const nodeTypesMajor = pkg?.minNodeVersion?.match(/^(\d+)\./)?.[1]
+    // major `minNodeVersion` promises, or the preset's where it promises none.
+    const nodeTypesMajor =
+      pkg && major(getNodeFloor(pkg.minNodeVersion) ?? NODE_VERSION)
 
     const defaults: RenovateOptions = {
       configMigration: true,
@@ -1739,7 +1743,7 @@ export class Project extends BaseProject {
           ? [
               {
                 description:
-                  'Keep Node.js typings on the major supported by the runtime',
+                  'Keep Node.js typings on the oldest major the project supports',
                 matchPackageNames: ['@types/node'],
                 allowedVersions: `^${nodeTypesMajor}`,
               },

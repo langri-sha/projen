@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Cap Renovate's @types/node updates for a root project with a package and no minNodeVersion, at the major of the preset's Node.js release, and for a declaration without a minor version, which had no cap. A declared version still sets the cap.",
+  "packageName": "@langri-sha/projen-project",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
