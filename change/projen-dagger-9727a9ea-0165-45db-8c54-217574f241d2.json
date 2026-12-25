@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Describe a workspace module's main setting",
+  "packageName": "projen-dagger",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
