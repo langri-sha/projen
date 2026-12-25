@@ -45,6 +45,19 @@ the projenrc of every project itself, so you need Node 22.18 or later and no
 such as enums, extensionless imports or `.js` imports of `.ts` files, and
 declare `tsx` yourself if your tasks run it.
 
+## Node.js version
+
+`engines.node` is your promise to your users, so the preset writes it only when
+you declare `package.minNodeVersion`, as `>= <value>`; give it a plain version,
+since a range or an alias makes an invalid one. To promise the release the
+preset runs on, and follow it with each upgrade of the preset:
+
+```ts
+package: {
+  minNodeVersion: Project.nodeVersion,
+}
+```
+
 ## Changesets
 
 Given a `changesets` option, the preset writes `.changeset/config.json` through

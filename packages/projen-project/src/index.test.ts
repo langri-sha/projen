@@ -3165,6 +3165,25 @@ test('with Renovate options and a minimum Node.js version', () => {
   })
 })
 
+describe('the Node.js version', () => {
+  test('is promised to no one unless declared', () => {
+    const project = new Project({ name: 'test-project', package: {} })
+
+    expect(synthSnapshot(project)['package.json'].engines?.node).toBeUndefined()
+  })
+
+  test('is offered to a project that promises it', () => {
+    const project = new Project({
+      name: 'test-project',
+      package: { minNodeVersion: Project.nodeVersion },
+    })
+
+    expect(synthSnapshot(project)['package.json'].engines.node).toBe(
+      '>= 30.1.0',
+    )
+  })
+})
+
 test('with Renovate options and no crates to read', () => {
   const project = new Project({
     name: 'test-project',

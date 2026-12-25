@@ -69,6 +69,7 @@ import { parseGitHubRepository } from './lib/github-repository.js'
 import { defaultTemplates } from './lib/github-templates.js'
 import type { NodePackageOptions } from './lib/index.js'
 import { NodePackage, ProjenrcFile } from './lib/index.js'
+import { NODE_VERSION } from './lib/node-version.js'
 
 export * from 'projen-typescript-config'
 
@@ -624,6 +625,23 @@ export class Project extends BaseProject {
    */
   static get presetPackages(): string[] {
     return [...PRESET_PACKAGES]
+  }
+
+  /**
+   * The Node.js release the preset runs on, for a project that promises it to
+   * its users:
+   *
+   * ```ts
+   * package: {
+   *   minNodeVersion: Project.nodeVersion,
+   * }
+   * ```
+   *
+   * Never applied to `engines` by default, since what a package supports is its
+   * own promise.
+   */
+  static get nodeVersion(): string {
+    return NODE_VERSION
   }
 
   babel?: Babel
