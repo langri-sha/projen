@@ -79,6 +79,14 @@
           "cwd": "packages/projen-pnpm-workspace"
         },
         {
+          "exec": "pnpm exec node -e \"const f='src/pnpm-workspace.ts',fs=require('node:fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\bPnpmWorkspaceSchemaNodeLinkerOption3\\b/g,'PnpmWorkspaceSchemaNodeLinker'))\"",
+          "cwd": "packages/projen-pnpm-workspace"
+        },
+        {
+          "exec": "pnpm exec node -e \"const f='src/pnpm-workspace.ts',fs=require('node:fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\bPermissionRule\\b/g,'PnpmWorkspaceSchemaPermissionsValue'))\"",
+          "cwd": "packages/projen-pnpm-workspace"
+        },
+        {
           "exec": "pnpm exec schemastore-to-typescript --no-cache --jsii --keep-null --type-name RenovateSchema renovate src/renovate.ts",
           "cwd": "packages/projen-renovate"
         },
