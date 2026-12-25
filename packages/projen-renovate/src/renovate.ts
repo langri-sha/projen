@@ -644,10 +644,20 @@ export type JvmMaxMemory = number;
  */
 export type JvmMemory = number;
 /**
+ * Whether Renovate excludes the fixed versions of security updates from the minimum release age of the package manager. For pnpm, Renovate adds the versions to the `minimumReleaseAgeExclude` setting of the `pnpm-workspace.yaml`. For npm, Renovate passes the package names with `--min-release-age-exclude` while it updates the lock file. For Cargo, Renovate turns off the publish age check for the `cargo update` command of the crate. Repo configuration can change this value, unless the global configuration sets it to `false`.
+ * See also: https://docs.renovatebot.com/configuration-options/#toolsettingsminimumreleaseageexcludesecurityupdates
+ */
+export type MinimumReleaseAgeExcludeSecurityUpdates = boolean;
+/**
  * Maximum memory in MiB for Node child processes invoked by Renovate. If unset, the Node process will automagically determine the memory limit to use. Repo configuration for this value will be ignored if it exceeds the global configuration for `toolSettings.nodeMaxMemory`
  * See also: https://docs.renovatebot.com/configuration-options/#toolsettingsnodemaxmemory
  */
 export type NodeMaxMemory = number;
+/**
+ * Whether pnpm removes entries from the `minimumReleaseAgeExclude` setting of the `pnpm-workspace.yaml` which the updated lock file no longer resolves.
+ * See also: https://docs.renovatebot.com/configuration-options/#toolsettingspnpmminimumreleaseageexcludeprune
+ */
+export type PnpmMinimumReleaseAgeExcludePrune = boolean;
 /**
  * Whether to update branches when not scheduled. Renovate will not create branches outside of the schedule.
  * See also: https://docs.renovatebot.com/configuration-options/#updatenotscheduled
@@ -736,6 +746,8 @@ export type MatchCategories =
           | "docker"
           | "dotnet"
           | "elixir"
+          | "elm"
+          | "erlang"
           | "golang"
           | "haskell"
           | "helm"
@@ -769,6 +781,8 @@ export type MatchCategories =
           | "docker"
           | "dotnet"
           | "elixir"
+          | "elm"
+          | "erlang"
           | "golang"
           | "haskell"
           | "helm"
@@ -876,6 +890,7 @@ export type MatchDatasources =
           | "java-version"
           | "jenkins-plugins"
           | "jsr"
+          | "julia"
           | "julia-general-metadata"
           | "kubernetes-api"
           | "maven"
@@ -902,6 +917,7 @@ export type MatchDatasources =
           | "typst"
           | "unity3d"
           | "unity3d-packages"
+          | "unpkg"
         )
       | string
     ) &
@@ -966,6 +982,7 @@ export type MatchDatasources =
           | "java-version"
           | "jenkins-plugins"
           | "jsr"
+          | "julia"
           | "julia-general-metadata"
           | "kubernetes-api"
           | "maven"
@@ -992,6 +1009,7 @@ export type MatchDatasources =
           | "typst"
           | "unity3d"
           | "unity3d-packages"
+          | "unpkg"
         )
       | string
     ) &
@@ -1067,6 +1085,7 @@ export type MatchManagers =
           | "docker-compose"
           | "dockerfile"
           | "droneci"
+          | "elm"
           | "fleet"
           | "flux"
           | "fvm"
@@ -1125,6 +1144,7 @@ export type MatchManagers =
           | "puppet"
           | "pyenv"
           | "quadlet"
+          | "rebar"
           | "renovate-config"
           | "ruby-version"
           | "runtime-version"
@@ -1195,6 +1215,7 @@ export type MatchManagers =
           | "docker-compose"
           | "dockerfile"
           | "droneci"
+          | "elm"
           | "fleet"
           | "flux"
           | "fvm"
@@ -1253,6 +1274,7 @@ export type MatchManagers =
           | "puppet"
           | "pyenv"
           | "quadlet"
+          | "rebar"
           | "renovate-config"
           | "ruby-version"
           | "runtime-version"
@@ -1670,6 +1692,11 @@ export type Autoclose = boolean;
  */
 export type Footer = string;
 /**
+ * Set to `true` to group updates by their base branch in the Dependency Dashboard issue.
+ * See also: https://docs.renovatebot.com/configuration-options/#dependencydashboardgroupbybasebranch
+ */
+export type GroupByBaseBranch = boolean;
+/**
  * Any text added here will be placed first in the Dependency Dashboard issue body.
  * See also: https://docs.renovatebot.com/configuration-options/#dependencydashboardheader
  */
@@ -1738,6 +1765,7 @@ export type EnabledManagers = (
   | "docker-compose"
   | "dockerfile"
   | "droneci"
+  | "elm"
   | "fleet"
   | "flux"
   | "fvm"
@@ -1796,6 +1824,7 @@ export type EnabledManagers = (
   | "puppet"
   | "pyenv"
   | "quadlet"
+  | "rebar"
   | "renovate-config"
   | "ruby-version"
   | "runtime-version"
@@ -1864,11 +1893,6 @@ export type AuthType = string;
  * See also: https://docs.renovatebot.com/configuration-options/#hostrulesconcurrentrequestlimit
  */
 export type ConcurrentRequestLimit = number | null;
-/**
- * Enable got DNS cache.
- * See also: https://docs.renovatebot.com/configuration-options/#hostrulesdnscache
- */
-export type DnsCache = boolean;
 /**
  * Enable got HTTP/2 support.
  * See also: https://docs.renovatebot.com/configuration-options/#hostrulesenablehttp2
@@ -1945,6 +1969,7 @@ export type HostType =
       | "java-version"
       | "jenkins-plugins"
       | "jsr"
+      | "julia"
       | "julia-general-metadata"
       | "kubernetes-api"
       | "maven"
@@ -1971,6 +1996,7 @@ export type HostType =
       | "typst"
       | "unity3d"
       | "unity3d-packages"
+      | "unpkg"
     )
   | string;
 export type HostType1 = string;
@@ -2187,6 +2213,7 @@ export interface RenovateSchema {
   readonly dockerfile?: Dockerfile;
   readonly draftPR?: DraftPR;
   readonly droneci?: Droneci;
+  readonly elm?: Elm;
   readonly enabled?: Enabled;
   readonly enabledManagers?: EnabledManagers;
   readonly encrypted?: Encrypted;
@@ -2360,6 +2387,7 @@ export interface RenovateSchema {
   readonly pyenv?: Pyenv;
   readonly quadlet?: Quadlet;
   readonly rangeStrategy?: RangeStrategy;
+  readonly rebar?: Rebar;
   readonly rebaseLabel?: RebaseLabel;
   readonly rebaseWhen?: RebaseWhen;
   readonly recreateWhen?: RecreateWhen;
@@ -2703,6 +2731,10 @@ export interface Constraints {
    */
   readonly corepack?: string;
   /**
+   * A constraint for the `dart` Containerbase tool
+   */
+  readonly dart?: string;
+  /**
    * A constraint for the `deno` Containerbase tool
    */
   readonly deno?: string;
@@ -2715,13 +2747,17 @@ export interface Constraints {
    */
   readonly dotnet?: string;
   /**
+   * A constraint for the `elixir` Containerbase tool
+   */
+  readonly elixir?: string;
+  /**
    * A constraint for the `erlang` Containerbase tool
    */
   readonly erlang?: string;
   /**
-   * A constraint for the `elixir` Containerbase tool
+   * A constraint for the `flutter` Containerbase tool
    */
-  readonly elixir?: string;
+  readonly flutter?: string;
   /**
    * A constraint for the `flux` Containerbase tool
    */
@@ -2762,6 +2798,10 @@ export interface Constraints {
    * A constraint for the `jb` Containerbase tool
    */
   readonly jb?: string;
+  /**
+   * A constraint for the `julia` Containerbase tool
+   */
+  readonly julia?: string;
   /**
    * A constraint for the `kustomize` Containerbase tool
    */
@@ -2808,13 +2848,13 @@ export interface Constraints {
    */
   readonly pipenv?: string;
   /**
-   * A constraint for the `pnpm` Containerbase tool
-   */
-  readonly pnpm?: string;
-  /**
    * A constraint for the `pixi` Containerbase tool
    */
   readonly pixi?: string;
+  /**
+   * A constraint for the `pnpm` Containerbase tool
+   */
+  readonly pnpm?: string;
   /**
    * A constraint for the `poetry` Containerbase tool
    */
@@ -2823,6 +2863,10 @@ export interface Constraints {
    * A constraint for the `python` Containerbase tool
    */
   readonly python?: string;
+  /**
+   * A constraint for the `renovate` Containerbase tool
+   */
+  readonly renovate?: string;
   /**
    * A constraint for the `ruby` Containerbase tool. Also used in the `rubygems` Datasource
    */
@@ -2836,6 +2880,10 @@ export interface Constraints {
    */
   readonly uv?: string;
   /**
+   * A constraint for the `vendir` Containerbase tool
+   */
+  readonly vendir?: string;
+  /**
    * A constraint for the `yarn` Containerbase tool
    */
   readonly yarn?: string;
@@ -2844,18 +2892,6 @@ export interface Constraints {
    * @jsii ignore
    */
   readonly "yarn-slim"?: string;
-  /**
-   * A constraint for the `dart` Containerbase tool
-   */
-  readonly dart?: string;
-  /**
-   * A constraint for the `flutter` Containerbase tool
-   */
-  readonly flutter?: string;
-  /**
-   * A constraint for the `vendir` Containerbase tool
-   */
-  readonly vendir?: string;
   /**
    * Used in the `github-actions` manager to specify a release tag for the [`github/gh-actions-lock`](https://github.com/github/gh-actions-lock) `gh` CLI extension, which regenerates `.github/workflows/actions.lock`.
    *
@@ -3316,11 +3352,13 @@ export interface InstallTools {
   readonly conan?: InstallToolsConan;
   readonly copier?: InstallToolsCopier;
   readonly corepack?: InstallToolsCorepack;
+  readonly dart?: InstallToolsDart;
   readonly deno?: InstallToolsDeno;
   readonly devbox?: InstallToolsDevbox;
   readonly dotnet?: InstallToolsDotnet;
-  readonly erlang?: InstallToolsErlang;
   readonly elixir?: InstallToolsElixir;
+  readonly erlang?: InstallToolsErlang;
+  readonly flutter?: InstallToolsFlutter;
   readonly flux?: InstallToolsFlux;
   readonly gh?: InstallToolsGh;
   readonly gleam?: InstallToolsGleam;
@@ -3331,6 +3369,7 @@ export interface InstallTools {
   readonly helmfile?: InstallToolsHelmfile;
   readonly java?: InstallToolsJava;
   readonly jb?: InstallToolsJb;
+  readonly julia?: InstallToolsJulia;
   readonly kustomize?: InstallToolsKustomize;
   readonly maven?: InstallToolsMaven;
   readonly mise?: InstallToolsMise;
@@ -3343,19 +3382,18 @@ export interface InstallTools {
   /** @jsii ignore */
   readonly "pip-tools"?: InstallToolsPipTools;
   readonly pipenv?: InstallToolsPipenv;
-  readonly pnpm?: InstallToolsPnpm;
   readonly pixi?: InstallToolsPixi;
+  readonly pnpm?: InstallToolsPnpm;
   readonly poetry?: InstallToolsPoetry;
   readonly python?: InstallToolsPython;
+  readonly renovate?: InstallToolsRenovate;
   readonly ruby?: InstallToolsRuby;
   readonly rust?: InstallToolsRust;
   readonly uv?: InstallToolsUv;
+  readonly vendir?: InstallToolsVendir;
   readonly yarn?: InstallToolsYarn;
   /** @jsii ignore */
   readonly "yarn-slim"?: InstallToolsYarnSlim;
-  readonly dart?: InstallToolsDart;
-  readonly flutter?: InstallToolsFlutter;
-  readonly vendir?: InstallToolsVendir;
 }
 /**
  * Install the `apm` Containerbase tool
@@ -3394,6 +3432,10 @@ export interface InstallToolsCopier {}
  */
 export interface InstallToolsCorepack {}
 /**
+ * Install the `dart` Containerbase tool
+ */
+export interface InstallToolsDart {}
+/**
  * Install the `deno` Containerbase tool
  */
 export interface InstallToolsDeno {}
@@ -3406,13 +3448,17 @@ export interface InstallToolsDevbox {}
  */
 export interface InstallToolsDotnet {}
 /**
+ * Install the `elixir` Containerbase tool
+ */
+export interface InstallToolsElixir {}
+/**
  * Install the `erlang` Containerbase tool
  */
 export interface InstallToolsErlang {}
 /**
- * Install the `elixir` Containerbase tool
+ * Install the `flutter` Containerbase tool
  */
-export interface InstallToolsElixir {}
+export interface InstallToolsFlutter {}
 /**
  * Install the `flux` Containerbase tool
  */
@@ -3453,6 +3499,10 @@ export interface InstallToolsJava {}
  * Install the `jb` Containerbase tool
  */
 export interface InstallToolsJb {}
+/**
+ * Install the `julia` Containerbase tool
+ */
+export interface InstallToolsJulia {}
 /**
  * Install the `kustomize` Containerbase tool
  */
@@ -3498,13 +3548,13 @@ export interface InstallToolsPipTools {}
  */
 export interface InstallToolsPipenv {}
 /**
- * Install the `pnpm` Containerbase tool
- */
-export interface InstallToolsPnpm {}
-/**
  * Install the `pixi` Containerbase tool
  */
 export interface InstallToolsPixi {}
+/**
+ * Install the `pnpm` Containerbase tool
+ */
+export interface InstallToolsPnpm {}
 /**
  * Install the `poetry` Containerbase tool
  */
@@ -3513,6 +3563,10 @@ export interface InstallToolsPoetry {}
  * Install the `python` Containerbase tool
  */
 export interface InstallToolsPython {}
+/**
+ * Install the `renovate` Containerbase tool
+ */
+export interface InstallToolsRenovate {}
 /**
  * Install the `ruby` Containerbase tool. Also used in the `rubygems` Datasource
  */
@@ -3526,6 +3580,10 @@ export interface InstallToolsRust {}
  */
 export interface InstallToolsUv {}
 /**
+ * Install the `vendir` Containerbase tool
+ */
+export interface InstallToolsVendir {}
+/**
  * Install the `yarn` Containerbase tool
  */
 export interface InstallToolsYarn {}
@@ -3533,18 +3591,6 @@ export interface InstallToolsYarn {}
  * Install the `yarn-slim` Containerbase tool
  */
 export interface InstallToolsYarnSlim {}
-/**
- * Install the `dart` Containerbase tool
- */
-export interface InstallToolsDart {}
-/**
- * Install the `flutter` Containerbase tool
- */
-export interface InstallToolsFlutter {}
-/**
- * Install the `vendir` Containerbase tool
- */
-export interface InstallToolsVendir {}
 /**
  * Custom strings to use as status check names.
  * See also: https://docs.renovatebot.com/configuration-options/#statuschecknames
@@ -3576,8 +3622,10 @@ export interface ToolSettings {
   readonly ignorePresets?: IgnorePresets;
   readonly jvmMaxMemory?: JvmMaxMemory;
   readonly jvmMemory?: JvmMemory;
+  readonly minimumReleaseAgeExcludeSecurityUpdates?: MinimumReleaseAgeExcludeSecurityUpdates;
   readonly nodeMaxMemory?: NodeMaxMemory;
   readonly overrideDescription?: OverrideDescription;
+  readonly pnpmMinimumReleaseAgeExcludePrune?: PnpmMinimumReleaseAgeExcludePrune;
 }
 export interface PackageRulesItem {
   readonly abandonmentThreshold?: AbandonmentThreshold;
@@ -11693,6 +11741,7 @@ export interface DependencyDashboard {
   readonly encrypted?: Encrypted;
   readonly extends?: Extends;
   readonly footer?: Footer;
+  readonly groupByBaseBranch?: GroupByBaseBranch;
   readonly header?: Header;
   readonly ignorePresets?: IgnorePresets;
   readonly labels?: Labels;
@@ -12939,6 +12988,214 @@ export interface Droneci {
   [k: string]: any;
 }
 export interface DroneciCustomDatasourcesValue {
+  readonly defaultRegistryUrlTemplate?: DefaultRegistryUrlTemplate;
+  readonly description?: Description;
+  readonly encrypted?: Encrypted;
+  readonly extends?: Extends;
+  readonly format?: Format;
+  readonly ignorePresets?: IgnorePresets;
+  readonly overrideDescription?: OverrideDescription;
+  readonly transformTemplates?: TransformTemplates;
+  /** @jsii ignore */
+  [k: string]: any;
+}
+/**
+ * Configuration object for the Elm manager
+ * See also: https://docs.renovatebot.com/modules/manager/elm/
+ */
+export interface Elm {
+  readonly abandonmentThreshold?: AbandonmentThreshold;
+  readonly addLabels?: AddLabels;
+  readonly additionalBranchPrefix?: AdditionalBranchPrefix;
+  readonly additionalReviewers?: AdditionalReviewers;
+  readonly assignAutomerge?: AssignAutomerge;
+  readonly assignees?: Assignees;
+  readonly assigneesFromCodeOwners?: AssigneesFromCodeOwners;
+  readonly assigneesSampleSize?: AssigneesSampleSize;
+  readonly autoApprove?: AutoApprove;
+  readonly autoReplaceGlobalMatch?: AutoReplaceGlobalMatch;
+  readonly automerge?: Automerge;
+  readonly automergeComment?: AutomergeComment;
+  readonly automergeLabel?: AutomergeLabel;
+  readonly automergeSchedule?: AutomergeSchedule;
+  readonly automergeStrategy?: AutomergeStrategy;
+  readonly automergeType?: AutomergeType;
+  readonly azureWorkItemId?: AzureWorkItemId;
+  readonly bbAutoResolvePrTasks?: BbAutoResolvePrTasks;
+  readonly bbUseDefaultReviewers?: BbUseDefaultReviewers;
+  readonly branchConcurrentLimit?: BranchConcurrentLimit;
+  readonly branchName?: BranchName;
+  readonly branchNameStrict?: BranchNameStrict;
+  readonly branchPrefix?: BranchPrefix;
+  readonly branchPrefixOld?: BranchPrefixOld;
+  readonly branchTopic?: BranchTopic;
+  readonly bumpVersion?: BumpVersion;
+  readonly bumpVersions?: BumpVersions;
+  readonly commitBody?: CommitBody;
+  readonly commitBodyTable?: CommitBodyTable;
+  readonly commitHourlyLimit?: CommitHourlyLimit;
+  readonly commitMessage?: CommitMessage;
+  readonly commitMessageAction?: CommitMessageAction;
+  readonly commitMessageExtra?: CommitMessageExtra;
+  readonly commitMessageLowerCase?: CommitMessageLowerCase;
+  readonly commitMessagePrefix?: CommitMessagePrefix;
+  readonly commitMessageSuffix?: CommitMessageSuffix;
+  readonly commitMessageTopic?: CommitMessageTopic;
+  readonly commitTrailers?: CommitTrailers;
+  readonly composerIgnorePlatformReqs?: ComposerIgnorePlatformReqs;
+  readonly constraints?: Constraints;
+  readonly constraintsFiltering?: ConstraintsFiltering;
+  readonly constraintsVersioning?: ConstraintsVersioning;
+  /**
+   * Defines custom datasources for usage by managers.
+   * See also: https://docs.renovatebot.com/configuration-options/#customdatasources
+   */
+  readonly customDatasources?: {
+    [k: string]: ElmCustomDatasourcesValue;
+  };
+  readonly defaultRegistryUrls?: DefaultRegistryUrls;
+  readonly dependencyDashboardApproval?: DependencyDashboardApproval;
+  readonly dependencyDashboardCategory?: DependencyDashboardCategory;
+  readonly description?: Description;
+  readonly digest?: Digest;
+  readonly draftPR?: DraftPR;
+  readonly enabled?: Enabled;
+  readonly encrypted?: Encrypted;
+  readonly excludeCommitPaths?: ExcludeCommitPaths;
+  readonly expandCodeOwnersGroups?: ExpandCodeOwnersGroups;
+  readonly extends?: Extends;
+  readonly extractVersion?: ExtractVersion;
+  readonly filterUnavailableUsers?: FilterUnavailableUsers;
+  readonly followTag?: FollowTag;
+  readonly forkModeDisallowMaintainerEdits?: ForkModeDisallowMaintainerEdits;
+  readonly gitLabIgnoreApprovals?: GitLabIgnoreApprovals;
+  readonly goGetDirs?: GoGetDirs;
+  readonly group?: Group;
+  readonly groupName?: GroupName;
+  readonly groupSingleUpdates?: GroupSingleUpdates;
+  readonly groupSlug?: GroupSlug;
+  readonly hashedBranchLength?: HashedBranchLength;
+  readonly ignoreDeprecated?: IgnoreDeprecated;
+  readonly ignoreDeps?: IgnoreDeps;
+  readonly ignorePaths?: IgnorePaths;
+  readonly ignorePlugins?: IgnorePlugins;
+  readonly ignorePresets?: IgnorePresets;
+  readonly ignoreReviewers?: IgnoreReviewers;
+  readonly ignoreScripts?: IgnoreScripts;
+  readonly ignoreTests?: IgnoreTests;
+  readonly ignoreUnstable?: IgnoreUnstable;
+  readonly includePaths?: IncludePaths;
+  readonly internalChecksAsSuccess?: InternalChecksAsSuccess;
+  readonly internalChecksFilter?: InternalChecksFilter;
+  readonly keepUpdatedLabel?: KeepUpdatedLabel;
+  readonly labels?: Labels;
+  readonly lockFileMaintenance?: LockFileMaintenance;
+  readonly major?: Major;
+  readonly managerFilePatterns?: ManagerFilePatterns;
+  readonly maxMajorIncrement?: MaxMajorIncrement;
+  readonly milestone?: Milestone;
+  readonly minimumGroupSize?: MinimumGroupSize;
+  readonly minimumReleaseAge?: MinimumReleaseAge;
+  readonly minimumReleaseAgeBehaviour?: MinimumReleaseAgeBehaviour;
+  readonly minimumReleaseAgeBuffer?: MinimumReleaseAgeBuffer;
+  readonly minimumReleaseAgePackageManager?: MinimumReleaseAgePackageManager;
+  readonly minimumReleaseAgePackageManagerSync?: MinimumReleaseAgePackageManagerSync;
+  readonly minor?: Minor;
+  readonly mode?: Mode;
+  readonly npmrc?: Npmrc;
+  readonly npmrcMerge?: NpmrcMerge;
+  readonly overrideDescription?: OverrideDescription;
+  readonly packageRules?: PackageRules;
+  readonly patch?: Patch;
+  readonly pin?: Pin;
+  readonly pinDigest?: PinDigest;
+  readonly pinDigests?: PinDigests;
+  readonly platformAutomerge?: PlatformAutomerge;
+  readonly platformCommit?: PlatformCommit;
+  readonly postUpdateOptions?: PostUpdateOptions;
+  readonly postUpgradeTasks?: PostUpgradeTasks;
+  readonly prBodyColumns?: PrBodyColumns;
+  /**
+   * Table column definitions to use in PR tables.
+   * See also: https://docs.renovatebot.com/configuration-options/#prbodydefinitions
+   */
+  readonly prBodyDefinitions?: {
+    [k: string]: any;
+  };
+  /**
+   * Table header definitions to use in PR tables.
+   * See also: https://docs.renovatebot.com/configuration-options/#prbodyheadingdefinitions
+   */
+  readonly prBodyHeadingDefinitions?: {
+    [k: string]: any;
+  };
+  readonly prBodyNotes?: PrBodyNotes;
+  readonly prBodyTemplate?: PrBodyTemplate;
+  readonly prConcurrentLimit?: PrConcurrentLimit;
+  readonly prCreation?: PrCreation;
+  readonly prFooter?: PrFooter;
+  readonly prHeader?: PrHeader;
+  readonly prHourlyLimit?: PrHourlyLimit;
+  readonly prNotPendingHours?: PrNotPendingHours;
+  readonly prTitle?: PrTitle;
+  readonly prTitleStrict?: PrTitleStrict;
+  readonly pruneBranchAfterAutomerge?: PruneBranchAfterAutomerge;
+  readonly rangeStrategy?: RangeStrategy;
+  readonly rebaseLabel?: RebaseLabel;
+  readonly rebaseWhen?: RebaseWhen;
+  readonly recreateWhen?: RecreateWhen;
+  /**
+   * Aliases for registries.
+   * See also: https://docs.renovatebot.com/configuration-options/#registryaliases
+   */
+  readonly registryAliases?: {
+    [k: string]: string;
+  };
+  readonly registryUrls?: RegistryUrls;
+  readonly replacement?: Replacement;
+  readonly replacementApproach?: ReplacementApproach;
+  readonly respectLatest?: RespectLatest;
+  readonly reviewers?: Reviewers;
+  readonly reviewersFromCodeOwners?: ReviewersFromCodeOwners;
+  readonly reviewersSampleSize?: ReviewersSampleSize;
+  readonly rollback?: Rollback;
+  readonly rollbackPrs?: RollbackPrs;
+  readonly schedule?: Schedule;
+  readonly semanticCommitScope?: SemanticCommitScope;
+  readonly semanticCommitType?: SemanticCommitType;
+  readonly semanticCommits?: SemanticCommits;
+  readonly separateMajorMinor?: SeparateMajorMinor;
+  readonly separateMinorPatch?: SeparateMinorPatch;
+  readonly separateMultipleMajor?: SeparateMultipleMajor;
+  readonly separateMultipleMinor?: SeparateMultipleMinor;
+  readonly skipArtifactsUpdate?: SkipArtifactsUpdate;
+  readonly skipInstalls?: SkipInstalls;
+  readonly statusCheckNames?: StatusCheckNames;
+  readonly statusCheckWhen?: StatusCheckWhen;
+  readonly stopUpdatingLabel?: StopUpdatingLabel;
+  readonly suppressNotifications?: SuppressNotifications;
+  readonly timezone?: Timezone;
+  readonly toolSettings?: ToolSettings;
+  readonly updateInternalDeps?: UpdateInternalDeps;
+  readonly updateNotScheduled?: UpdateNotScheduled;
+  readonly updatePinnedDependencies?: UpdatePinnedDependencies;
+  /**
+   * User-facing strings for the Renovate comment when a PR is closed.
+   * See also: https://docs.renovatebot.com/configuration-options/#userstrings
+   */
+  readonly userStrings?: {
+    [k: string]: any;
+  };
+  readonly versionCompatibility?: VersionCompatibility;
+  /**
+   * Versioning to use for filtering and comparisons.
+   * See also: https://docs.renovatebot.com/configuration-options/#versioning
+   */
+  readonly versioning?: Versioning & Versioning1;
+  /** @jsii ignore */
+  [k: string]: any;
+}
+export interface ElmCustomDatasourcesValue {
   readonly defaultRegistryUrlTemplate?: DefaultRegistryUrlTemplate;
   readonly description?: Description;
   readonly encrypted?: Encrypted;
@@ -17533,7 +17790,6 @@ export interface HostRulesItem {
   readonly authType?: AuthType;
   readonly concurrentRequestLimit?: ConcurrentRequestLimit;
   readonly description?: Description;
-  readonly dnsCache?: DnsCache;
   readonly enableHttp2?: EnableHttp2;
   readonly enabled?: Enabled;
   readonly encrypted?: Encrypted;
@@ -25261,6 +25517,214 @@ export interface Quadlet {
   [k: string]: any;
 }
 export interface QuadletCustomDatasourcesValue {
+  readonly defaultRegistryUrlTemplate?: DefaultRegistryUrlTemplate;
+  readonly description?: Description;
+  readonly encrypted?: Encrypted;
+  readonly extends?: Extends;
+  readonly format?: Format;
+  readonly ignorePresets?: IgnorePresets;
+  readonly overrideDescription?: OverrideDescription;
+  readonly transformTemplates?: TransformTemplates;
+  /** @jsii ignore */
+  [k: string]: any;
+}
+/**
+ * Configuration object for the Rebar manager
+ * See also: https://docs.renovatebot.com/modules/manager/rebar/
+ */
+export interface Rebar {
+  readonly abandonmentThreshold?: AbandonmentThreshold;
+  readonly addLabels?: AddLabels;
+  readonly additionalBranchPrefix?: AdditionalBranchPrefix;
+  readonly additionalReviewers?: AdditionalReviewers;
+  readonly assignAutomerge?: AssignAutomerge;
+  readonly assignees?: Assignees;
+  readonly assigneesFromCodeOwners?: AssigneesFromCodeOwners;
+  readonly assigneesSampleSize?: AssigneesSampleSize;
+  readonly autoApprove?: AutoApprove;
+  readonly autoReplaceGlobalMatch?: AutoReplaceGlobalMatch;
+  readonly automerge?: Automerge;
+  readonly automergeComment?: AutomergeComment;
+  readonly automergeLabel?: AutomergeLabel;
+  readonly automergeSchedule?: AutomergeSchedule;
+  readonly automergeStrategy?: AutomergeStrategy;
+  readonly automergeType?: AutomergeType;
+  readonly azureWorkItemId?: AzureWorkItemId;
+  readonly bbAutoResolvePrTasks?: BbAutoResolvePrTasks;
+  readonly bbUseDefaultReviewers?: BbUseDefaultReviewers;
+  readonly branchConcurrentLimit?: BranchConcurrentLimit;
+  readonly branchName?: BranchName;
+  readonly branchNameStrict?: BranchNameStrict;
+  readonly branchPrefix?: BranchPrefix;
+  readonly branchPrefixOld?: BranchPrefixOld;
+  readonly branchTopic?: BranchTopic;
+  readonly bumpVersion?: BumpVersion;
+  readonly bumpVersions?: BumpVersions;
+  readonly commitBody?: CommitBody;
+  readonly commitBodyTable?: CommitBodyTable;
+  readonly commitHourlyLimit?: CommitHourlyLimit;
+  readonly commitMessage?: CommitMessage;
+  readonly commitMessageAction?: CommitMessageAction;
+  readonly commitMessageExtra?: CommitMessageExtra;
+  readonly commitMessageLowerCase?: CommitMessageLowerCase;
+  readonly commitMessagePrefix?: CommitMessagePrefix;
+  readonly commitMessageSuffix?: CommitMessageSuffix;
+  readonly commitMessageTopic?: CommitMessageTopic;
+  readonly commitTrailers?: CommitTrailers;
+  readonly composerIgnorePlatformReqs?: ComposerIgnorePlatformReqs;
+  readonly constraints?: Constraints;
+  readonly constraintsFiltering?: ConstraintsFiltering;
+  readonly constraintsVersioning?: ConstraintsVersioning;
+  /**
+   * Defines custom datasources for usage by managers.
+   * See also: https://docs.renovatebot.com/configuration-options/#customdatasources
+   */
+  readonly customDatasources?: {
+    [k: string]: RebarCustomDatasourcesValue;
+  };
+  readonly defaultRegistryUrls?: DefaultRegistryUrls;
+  readonly dependencyDashboardApproval?: DependencyDashboardApproval;
+  readonly dependencyDashboardCategory?: DependencyDashboardCategory;
+  readonly description?: Description;
+  readonly digest?: Digest;
+  readonly draftPR?: DraftPR;
+  readonly enabled?: Enabled;
+  readonly encrypted?: Encrypted;
+  readonly excludeCommitPaths?: ExcludeCommitPaths;
+  readonly expandCodeOwnersGroups?: ExpandCodeOwnersGroups;
+  readonly extends?: Extends;
+  readonly extractVersion?: ExtractVersion;
+  readonly filterUnavailableUsers?: FilterUnavailableUsers;
+  readonly followTag?: FollowTag;
+  readonly forkModeDisallowMaintainerEdits?: ForkModeDisallowMaintainerEdits;
+  readonly gitLabIgnoreApprovals?: GitLabIgnoreApprovals;
+  readonly goGetDirs?: GoGetDirs;
+  readonly group?: Group;
+  readonly groupName?: GroupName;
+  readonly groupSingleUpdates?: GroupSingleUpdates;
+  readonly groupSlug?: GroupSlug;
+  readonly hashedBranchLength?: HashedBranchLength;
+  readonly ignoreDeprecated?: IgnoreDeprecated;
+  readonly ignoreDeps?: IgnoreDeps;
+  readonly ignorePaths?: IgnorePaths;
+  readonly ignorePlugins?: IgnorePlugins;
+  readonly ignorePresets?: IgnorePresets;
+  readonly ignoreReviewers?: IgnoreReviewers;
+  readonly ignoreScripts?: IgnoreScripts;
+  readonly ignoreTests?: IgnoreTests;
+  readonly ignoreUnstable?: IgnoreUnstable;
+  readonly includePaths?: IncludePaths;
+  readonly internalChecksAsSuccess?: InternalChecksAsSuccess;
+  readonly internalChecksFilter?: InternalChecksFilter;
+  readonly keepUpdatedLabel?: KeepUpdatedLabel;
+  readonly labels?: Labels;
+  readonly lockFileMaintenance?: LockFileMaintenance;
+  readonly major?: Major;
+  readonly managerFilePatterns?: ManagerFilePatterns;
+  readonly maxMajorIncrement?: MaxMajorIncrement;
+  readonly milestone?: Milestone;
+  readonly minimumGroupSize?: MinimumGroupSize;
+  readonly minimumReleaseAge?: MinimumReleaseAge;
+  readonly minimumReleaseAgeBehaviour?: MinimumReleaseAgeBehaviour;
+  readonly minimumReleaseAgeBuffer?: MinimumReleaseAgeBuffer;
+  readonly minimumReleaseAgePackageManager?: MinimumReleaseAgePackageManager;
+  readonly minimumReleaseAgePackageManagerSync?: MinimumReleaseAgePackageManagerSync;
+  readonly minor?: Minor;
+  readonly mode?: Mode;
+  readonly npmrc?: Npmrc;
+  readonly npmrcMerge?: NpmrcMerge;
+  readonly overrideDescription?: OverrideDescription;
+  readonly packageRules?: PackageRules;
+  readonly patch?: Patch;
+  readonly pin?: Pin;
+  readonly pinDigest?: PinDigest;
+  readonly pinDigests?: PinDigests;
+  readonly platformAutomerge?: PlatformAutomerge;
+  readonly platformCommit?: PlatformCommit;
+  readonly postUpdateOptions?: PostUpdateOptions;
+  readonly postUpgradeTasks?: PostUpgradeTasks;
+  readonly prBodyColumns?: PrBodyColumns;
+  /**
+   * Table column definitions to use in PR tables.
+   * See also: https://docs.renovatebot.com/configuration-options/#prbodydefinitions
+   */
+  readonly prBodyDefinitions?: {
+    [k: string]: any;
+  };
+  /**
+   * Table header definitions to use in PR tables.
+   * See also: https://docs.renovatebot.com/configuration-options/#prbodyheadingdefinitions
+   */
+  readonly prBodyHeadingDefinitions?: {
+    [k: string]: any;
+  };
+  readonly prBodyNotes?: PrBodyNotes;
+  readonly prBodyTemplate?: PrBodyTemplate;
+  readonly prConcurrentLimit?: PrConcurrentLimit;
+  readonly prCreation?: PrCreation;
+  readonly prFooter?: PrFooter;
+  readonly prHeader?: PrHeader;
+  readonly prHourlyLimit?: PrHourlyLimit;
+  readonly prNotPendingHours?: PrNotPendingHours;
+  readonly prTitle?: PrTitle;
+  readonly prTitleStrict?: PrTitleStrict;
+  readonly pruneBranchAfterAutomerge?: PruneBranchAfterAutomerge;
+  readonly rangeStrategy?: RangeStrategy;
+  readonly rebaseLabel?: RebaseLabel;
+  readonly rebaseWhen?: RebaseWhen;
+  readonly recreateWhen?: RecreateWhen;
+  /**
+   * Aliases for registries.
+   * See also: https://docs.renovatebot.com/configuration-options/#registryaliases
+   */
+  readonly registryAliases?: {
+    [k: string]: string;
+  };
+  readonly registryUrls?: RegistryUrls;
+  readonly replacement?: Replacement;
+  readonly replacementApproach?: ReplacementApproach;
+  readonly respectLatest?: RespectLatest;
+  readonly reviewers?: Reviewers;
+  readonly reviewersFromCodeOwners?: ReviewersFromCodeOwners;
+  readonly reviewersSampleSize?: ReviewersSampleSize;
+  readonly rollback?: Rollback;
+  readonly rollbackPrs?: RollbackPrs;
+  readonly schedule?: Schedule;
+  readonly semanticCommitScope?: SemanticCommitScope;
+  readonly semanticCommitType?: SemanticCommitType;
+  readonly semanticCommits?: SemanticCommits;
+  readonly separateMajorMinor?: SeparateMajorMinor;
+  readonly separateMinorPatch?: SeparateMinorPatch;
+  readonly separateMultipleMajor?: SeparateMultipleMajor;
+  readonly separateMultipleMinor?: SeparateMultipleMinor;
+  readonly skipArtifactsUpdate?: SkipArtifactsUpdate;
+  readonly skipInstalls?: SkipInstalls;
+  readonly statusCheckNames?: StatusCheckNames;
+  readonly statusCheckWhen?: StatusCheckWhen;
+  readonly stopUpdatingLabel?: StopUpdatingLabel;
+  readonly suppressNotifications?: SuppressNotifications;
+  readonly timezone?: Timezone;
+  readonly toolSettings?: ToolSettings;
+  readonly updateInternalDeps?: UpdateInternalDeps;
+  readonly updateNotScheduled?: UpdateNotScheduled;
+  readonly updatePinnedDependencies?: UpdatePinnedDependencies;
+  /**
+   * User-facing strings for the Renovate comment when a PR is closed.
+   * See also: https://docs.renovatebot.com/configuration-options/#userstrings
+   */
+  readonly userStrings?: {
+    [k: string]: any;
+  };
+  readonly versionCompatibility?: VersionCompatibility;
+  /**
+   * Versioning to use for filtering and comparisons.
+   * See also: https://docs.renovatebot.com/configuration-options/#versioning
+   */
+  readonly versioning?: Versioning & Versioning1;
+  /** @jsii ignore */
+  [k: string]: any;
+}
+export interface RebarCustomDatasourcesValue {
   readonly defaultRegistryUrlTemplate?: DefaultRegistryUrlTemplate;
   readonly description?: Description;
   readonly encrypted?: Encrypted;
