@@ -66,8 +66,16 @@ fi
 mkdir -p change
 git diff --name-only HEAD~1 HEAD | cut -d/ -f1,2 | sort -u | while read -r directory; do
   name=$(jq -r .name "$directory/package.json")
-  jq -n --arg name "$name" --arg email "$email" \
-    '{type: "patch", comment: "Regenerate the types from their schemas", packageName: $name, email: $email, dependentChangeType: "patch"}' \
+  type=patch
+  comment='Regenerate the types from their schemas'
+  # Doc comments aside, a lost line can break a user in ways jsii-diff misses.
+  lost=$(git diff -U0 HEAD~1 HEAD -- "$directory" | grep '^-' | grep -vE '^(---|-[[:space:]]*(/?\*|$))' || true)
+  if [[ -n $lost ]]; then
+    type=minor
+    comment+=', which changed or removed some'
+  fi
+  jq -n --arg type "$type" --arg comment "$comment" --arg name "$name" --arg email "$email" \
+    '{type: $type, comment: $comment, packageName: $name, email: $email, dependentChangeType: $type}' \
     > "change/$(tr '/@' '--' <<< "$name")-$(cat /proc/sys/kernel/random/uuid).json"
 done
 

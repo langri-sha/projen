@@ -30,14 +30,14 @@ typings that `dagger generate smoke/generate-schemas` writes, such as
 `packages/projen-cargo/src/cargo.ts`, are committed. The generator runs the root
 `pnpm schemas` task in Dagger. The Schemas workflow calls
 `dagger call smoke refresh-schemas` weekly, which pushes the result to a
-bot-owned `schema-refresh` branch and opens a pull request with a patch change
-file for each package whose types move. Run the generator yourself when
-`schemastore-to-typescript` changes, in its own pull request. Beachball owns
-each package's `CHANGELOG.md`, `CHANGELOG.json` and `version` field. Everything
-else — `packages/*/src/`, the readmes, `.github/workflows/`, this file — is
-edited by hand. Repository settings, branch protection and the Actions secrets
-are managed by Terraform outside this repository; don't change them in the
-GitHub UI.
+bot-owned `schema-refresh` branch and opens a pull request with a change file
+for each package whose types move: `minor` when a line was lost or changed,
+`patch` otherwise. Run the generator yourself when `schemastore-to-typescript`
+changes, in its own pull request. Beachball owns each package's `CHANGELOG.md`,
+`CHANGELOG.json` and `version` field. Everything else — `packages/*/src/`, the
+readmes, `.github/workflows/`, this file — is edited by hand. Repository
+settings, branch protection and the Actions secrets are managed by Terraform
+outside this repository; don't change them in the GitHub UI.
 
 ## Common tasks
 
