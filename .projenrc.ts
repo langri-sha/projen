@@ -970,6 +970,16 @@ project.addSubproject(
     schemas(
       project,
       "schemastore-to-typescript --no-cache --jsii --type-name PnpmWorkspaceSchema 'pnpm Workspace (pnpm-workspace.yaml)' src/pnpm-workspace.ts",
+      renameType(
+        'src/pnpm-workspace.ts',
+        'PnpmWorkspaceSchemaNodeLinkerOption3',
+        'PnpmWorkspaceSchemaNodeLinker',
+      ),
+      renameType(
+        'src/pnpm-workspace.ts',
+        'PermissionRule',
+        'PnpmWorkspaceSchemaPermissionsValue',
+      ),
     )
   },
   (project) =>
