@@ -47,6 +47,14 @@ declare `tsx` yourself if your tasks run it.
 
 ## Node.js version
 
+The preset chooses the Node.js release a root project develops and tests on: its
+own, or the lowest one `package.minNodeVersion` allows when that is newer.
+`devEngines.runtime` follows it, and one you declare replaces the preset's.
+
+projen writes `devEngines` from 0.99.30, and an older one leaves it out. pnpm's
+global `node` follows the range whatever `onFail` says, and downloads a matching
+release for commands run inside the project.
+
 `engines.node` is your promise to your users, so the preset writes it only when
 you declare `package.minNodeVersion`, as `>= <value>`; give it a plain version,
 since a range or an alias makes an invalid one. To promise the release the

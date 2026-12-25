@@ -70,6 +70,7 @@ import { defaultTemplates } from './lib/github-templates.js'
 import type { NodePackageOptions } from './lib/index.js'
 import { NodePackage, ProjenrcFile } from './lib/index.js'
 import { NODE_VERSION } from './lib/node-version.js'
+import { getToolingNodeVersion } from './lib/tooling-node-version.js'
 
 export * from 'projen-typescript-config'
 
@@ -1555,7 +1556,27 @@ export class Project extends BaseProject {
       packageManager: DEFAULT_PACKAGE_MANAGER,
     }
 
-    this.package = new NodePackage(this, deepMerge(defaults, pkg))
+    const manifest = deepMerge(defaults, pkg)
+
+    this.package = new NodePackage(
+      this,
+      this.parent
+        ? manifest
+        : {
+            ...manifest,
+            // `setup-node` reads this ahead of the open-ended `engines`, so CI
+            // stays on the major. `ignore`, as npm otherwise refuses to run on
+            // any other. A runtime the project declares replaces this one.
+            devEngines: {
+              runtime: {
+                name: 'node',
+                version: `^${getToolingNodeVersion(pkg.minNodeVersion)}`,
+                onFail: 'ignore',
+              },
+              ...manifest.devEngines,
+            },
+          },
+    )
 
     // Projen 0.99.41 and later write their own default pnpm into every
     // manifest, which is not the version a project runs.
@@ -1743,6 +1764,17 @@ export class Project extends BaseProject {
                   'Versions owned by @langri-sha/projen-project. Declare the dependency in `.projenrc.ts` to manage it here instead',
                 matchManagers: ['npm'],
                 matchPackageNames: [...this.#ownedDevDeps].sort(),
+                enabled: false,
+              },
+            ]
+          : []),
+        ...(pkg
+          ? [
+              {
+                description:
+                  'Projen writes the Node.js ranges in package.json, so change them in the projenrc',
+                matchManagers: ['npm'],
+                matchDatasources: ['node-version'],
                 enabled: false,
               },
             ]

@@ -3172,6 +3172,86 @@ describe('the Node.js version', () => {
     expect(synthSnapshot(project)['package.json'].engines?.node).toBeUndefined()
   })
 
+  test.each([
+    { declared: undefined, range: '^30.1.0' },
+    { declared: '24', range: '^30.1.0' },
+    { declared: '24.22.1', range: '^30.1.0' },
+    { declared: '30.4.0', range: '^30.4.0' },
+    { declared: '32', range: '^32.0.0' },
+    { declared: 'v32.0.0', range: '^32.0.0' },
+    { declared: '32.x', range: '^32.0.0' },
+    { declared: 'lts/*', range: '^30.1.0' },
+  ])('develops on $range for $declared', ({ declared, range }) => {
+    const project = new Project({
+      name: 'test-project',
+      package: { minNodeVersion: declared },
+    })
+
+    const { devEngines, engines } = synthSnapshot(project)['package.json']
+
+    expect(devEngines).toEqual({
+      runtime: { name: 'node', version: range, onFail: 'ignore' },
+    })
+    expect(engines?.node).toBe(declared && `>= ${declared}`)
+  })
+
+  test('leaves a runtime the project declares as an option', () => {
+    const runtime = { name: 'bun', version: '>= 1' }
+    const project = new Project({
+      name: 'test-project',
+      package: { devEngines: { runtime } },
+    })
+
+    expect(synthSnapshot(project)['package.json'].devEngines).toEqual({
+      runtime,
+    })
+  })
+
+  test('leaves devEngines the project adds itself', () => {
+    const devEngines = { runtime: { name: 'node', version: '>= 24' } }
+    const project = new Project({ name: 'test-project', package: {} })
+
+    project.package?.addField('devEngines', devEngines)
+
+    expect(synthSnapshot(project)['package.json'].devEngines).toEqual(
+      devEngines,
+    )
+  })
+
+  test('is not given to a subproject', () => {
+    const project = new Project({ name: 'test-project', package: {} })
+
+    new Project({
+      name: 'sub',
+      outdir: 'packages/sub',
+      parent: project,
+      package: {},
+    })
+
+    const manifest = synthSnapshot(project)['packages/sub/package.json']
+
+    expect(manifest.engines).toBeUndefined()
+    expect(manifest).not.toHaveProperty('devEngines')
+  })
+
+  test('keeps Renovate off the ranges in package.json', () => {
+    const project = new Project({
+      name: 'test-project',
+      package: {},
+      renovate: {},
+    })
+
+    expect(
+      synthSnapshot(project)['renovate.json5'].packageRules,
+    ).toContainEqual(
+      expect.objectContaining({
+        matchManagers: ['npm'],
+        matchDatasources: ['node-version'],
+        enabled: false,
+      }),
+    )
+  })
+
   test('is offered to a project that promises it', () => {
     const project = new Project({
       name: 'test-project',
@@ -4938,10 +5018,12 @@ describe('the package manager in manifests', () => {
     )
   })
 
-  test('leaves devEngines out of the manifests', () => {
+  test('leaves the package manager out of devEngines', () => {
     const { files } = synthesize()
 
-    expect(files['package.json']).not.toHaveProperty('devEngines')
+    expect(files['package.json']).not.toHaveProperty(
+      'devEngines.packageManager',
+    )
     expect(files['packages/test/package.json']).not.toHaveProperty('devEngines')
   })
 

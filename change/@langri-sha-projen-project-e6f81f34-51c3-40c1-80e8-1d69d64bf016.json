@@ -1,0 +1,7 @@
+{
+  "type": "minor",
+  "comment": "Write devEngines.runtime on root projects with a package, with onFail ignore, so development and CI run on the preset's Node.js release, or on the lowest version minNodeVersion allows when that is newer. A runtime the project declares replaces it, engines is unchanged, and Renovate leaves both ranges alone. projen writes it from 0.99.30, and an older one leaves it out. pnpm's global node follows the range whatever onFail says, and downloads a matching release inside the project.",
+  "packageName": "@langri-sha/projen-project",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}

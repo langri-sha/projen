@@ -44,6 +44,12 @@
       enabled: false,
     },
     {
+      description: 'Projen writes the Node.js ranges in package.json, so change them in the projenrc',
+      matchManagers: ['npm'],
+      matchDatasources: ['node-version'],
+      enabled: false,
+    },
+    {
       description: 'Move every Dagger module off one engine release at a time',
       groupName: 'Dagger engine',
       groupSlug: 'dagger-engine',

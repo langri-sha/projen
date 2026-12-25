@@ -300,6 +300,13 @@ project.synth()
       "@langri-sha/projen-project": "*",
       "projen": "0.104.1",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -704,6 +711,13 @@ project.synth()
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -976,6 +990,13 @@ export default config
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -1192,6 +1213,13 @@ module.exports = {
       "prettier": "3.9.9",
       "projen": "0.104.1",
       "typescript": "6.0.3",
+    },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
     },
     "license": "Apache-2.0",
     "main": "src/index.ts",
@@ -1420,6 +1448,13 @@ module.exports = {
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -1626,6 +1661,13 @@ project.synth()
       "prettier": "3.9.9",
       "projen": "0.104.1",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -1799,6 +1841,13 @@ export default [...defaults, {"ignores":["**/.*","**/dist/","!.projenrc.mts"]}]"
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -1953,6 +2002,13 @@ export default [...defaults, {"ignores":["**/.*","**/dist/","!.projenrc.ts"]}]",
       "@langri-sha/projen-project": "*",
       "eslint": "10.17.0",
       "projen": "0.104.1",
+    },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
     },
     "license": "Apache-2.0",
     "main": "src/index.ts",
@@ -2555,6 +2611,13 @@ project.synth()
       "husky": "9.1.7",
       "projen": "0.104.1",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -3027,6 +3090,13 @@ project.synth()
       "prettier": "3.9.9",
       "projen": "0.104.1",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -3477,6 +3547,13 @@ project.synth()
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -3803,6 +3880,13 @@ project.synth()
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -3986,6 +4070,13 @@ project.synth()
       "projen": "0.104.1",
       "typescript": "6.0.3",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -4155,6 +4246,13 @@ project.synth()
       "@langri-sha/projen-project": "*",
       "projen": "0.104.1",
     },
+    "devEngines": {
+      "runtime": {
+        "name": "node",
+        "onFail": "ignore",
+        "version": "^30.1.0",
+      },
+    },
     "license": "Apache-2.0",
     "main": "src/index.ts",
     "name": "test-project",
@@ -4310,6 +4408,13 @@ exports[`with package > defaults 1`] = `
   "devDependencies": {
     "@langri-sha/projen-project": "*",
     "projen": "0.104.1",
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "onFail": "ignore",
+      "version": "^30.1.0",
+    },
   },
   "license": "Apache-2.0",
   "main": "src/index.ts",

@@ -61,6 +61,13 @@
     "node": ">= 26.15.0",
     "pnpm": ">= 11.0.0"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.15.0",
+      "onFail": "ignore"
+    }
+  },
   "publishConfig": {
     "access": "public"
   },
