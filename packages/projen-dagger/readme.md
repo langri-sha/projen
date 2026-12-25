@@ -83,10 +83,9 @@ when there is nothing to migrate.
 manifest from there. Declaring a module without one is an error — the manifests
 are generated, so there is nowhere else for the pin to live.
 
-Renovate reads it out of the projenrc rather than out of the manifests, the same
-way the preset tracks `minNodeVersion`. An upgrade is then one edit to one file,
-and the post-upgrade job that runs `projen` on dependency PRs propagates it to
-the manifests before the checks run.
+Renovate reads it out of the projenrc rather than out of the manifests. An
+upgrade is then one edit to one file, and the post-upgrade job that runs
+`projen` on dependency PRs propagates it to the manifests before the checks run.
 
 It is the engine a module requires, not the one it runs on: the CLI starts its
 own engine, and loads a module when the engine's base version is at least the
