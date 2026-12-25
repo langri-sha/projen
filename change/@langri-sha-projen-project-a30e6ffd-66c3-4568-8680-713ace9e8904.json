@@ -1,0 +1,7 @@
+{
+  "type": "minor",
+  "comment": "Run the derived ESLint and Prettier Dagger modules on node:26-slim. The next synth rewrites their baseImageAddress; overrides are kept. Node 26 ships no corepack, so dagger.lock needs the eslint module at v0.3.0 and prettier at v0.2.0 or later. Run `dagger lock update` if your lock pins older ones.",
+  "packageName": "@langri-sha/projen-project",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}

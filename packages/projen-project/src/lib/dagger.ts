@@ -45,7 +45,7 @@ export type DaggerWorkspaceOverrides = Omit<
 
 const node = () => ({
   packageManager: 'pnpm',
-  baseImageAddress: 'node:24-slim',
+  baseImageAddress: 'node:26-slim',
 })
 
 /**

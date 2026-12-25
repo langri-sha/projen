@@ -59,7 +59,7 @@ test('runs eslint and prettier with pnpm on a slim Node.js image', () => {
 
   expect(modules?.eslint).toEqual({
     source: 'dagger.io/js/eslint',
-    settings: { packageManager: 'pnpm', baseImageAddress: 'node:24-slim' },
+    settings: { packageManager: 'pnpm', baseImageAddress: 'node:26-slim' },
   })
   expect(modules?.prettier?.settings).toEqual(modules?.eslint?.settings)
 })
@@ -86,7 +86,7 @@ describe('merging overrides', () => {
       source: 'dagger.io/js/eslint',
       settings: {
         packageManager: 'pnpm',
-        baseImageAddress: 'node:24-slim',
+        baseImageAddress: 'node:26-slim',
         installFlags: ['--ignore-scripts'],
       },
     })
@@ -107,7 +107,7 @@ describe('merging overrides', () => {
 
     expect(modules?.eslint).toEqual({
       source: 'github.com/dagger/eslint@v0.3.0',
-      settings: { packageManager: 'pnpm', baseImageAddress: 'node:24-slim' },
+      settings: { packageManager: 'pnpm', baseImageAddress: 'node:26-slim' },
     })
   })
 

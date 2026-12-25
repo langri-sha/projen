@@ -1190,14 +1190,14 @@ describe('with Dagger options', () => {
 
           [modules.eslint.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:24-slim"
+          baseImageAddress = "node:26-slim"
 
         [modules.prettier]
         source = "dagger.io/js/prettier"
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:24-slim"
+          baseImageAddress = "node:26-slim"
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
@@ -1241,7 +1241,7 @@ describe('with Dagger options', () => {
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:24-slim"
+          baseImageAddress = "node:26-slim"
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
@@ -1285,7 +1285,7 @@ describe('with Dagger options', () => {
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:24-slim"
+          baseImageAddress = "node:26-slim"
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
@@ -1338,14 +1338,14 @@ describe('with Dagger options', () => {
 
           [modules.eslint.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:24-slim"
+          baseImageAddress = "node:26-slim"
 
         [modules.prettier]
         source = "dagger.io/js/prettier"
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:24-slim"
+          baseImageAddress = "node:26-slim"
           installFlags = [ "--ignore-scripts" ]
 
         [modules.ci]
