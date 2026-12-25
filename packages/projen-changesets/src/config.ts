@@ -21,7 +21,7 @@ export interface Changesets {
   /**
    * The formatter to use to format changesets and changelogs. Set `false` to disable formatting. The default value of `auto` will auto-detect the formatter based on the project's configuration files.
    */
-  format?: "auto" | "prettier" | "oxfmt" | "deno" | "dprint" | false;
+  format?: "auto" | "prettier" | "oxfmt" | "deno" | "biome" | "dprint" | false;
   /**
    * Packages that should not be released.
    */
@@ -48,6 +48,10 @@ export interface Changesets {
         [k: string]: unknown;
       }
     | boolean;
+  /**
+   * Stages packages for approval instead of publishing them immediately.
+   */
+  stagedPublishing?: boolean;
   /**
    * Determines whether Changesets should only bump dependency ranges that use workspace protocol of packages that are part of the workspace.
    */
