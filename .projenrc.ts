@@ -174,6 +174,16 @@ const project = new Project({
         packageNameTemplate: '{{{repo}}}',
         extractVersionTemplate: '^v(?<version>.+)$',
       },
+      {
+        customType: 'regex',
+        datasourceTemplate: 'node-version',
+        depNameTemplate: 'node',
+        versioningTemplate: 'node',
+        managerFilePatterns: [
+          '/^packages/projen-project/src/lib/node-version\\.ts$/',
+        ],
+        matchStrings: ["NODE_VERSION = '(?<currentValue>[^']+)'"],
+      },
     ],
     packageRules: [
       {
