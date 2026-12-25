@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  jsii@6.0.29: 033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4
+  jsii@6.0.29: 461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b
 
 importers:
 
@@ -284,7 +284,7 @@ importers:
         version: 5.0.4
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -306,7 +306,7 @@ importers:
         version: 2.66.0(typescript@6.0.3)
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -325,7 +325,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -347,7 +347,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -369,7 +369,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -391,7 +391,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -410,7 +410,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -435,7 +435,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -463,7 +463,7 @@ importers:
         version: 10.17.0(supports-color@8.1.1)
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -485,7 +485,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -510,7 +510,7 @@ importers:
         version: 9.1.7
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -538,7 +538,7 @@ importers:
         version: 30.5.2(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -560,7 +560,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -585,7 +585,7 @@ importers:
         version: 5.0.4
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       lint-staged:
         specifier: 17.7.1
         version: 17.7.1
@@ -619,7 +619,7 @@ importers:
         version: 4.1.13
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       prettier:
         specifier: 3.9.9
         version: 3.9.9
@@ -644,7 +644,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -672,7 +672,7 @@ importers:
         version: 5.0.4
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       prettier:
         specifier: 3.9.9
         version: 3.9.9
@@ -844,7 +844,7 @@ importers:
         version: 7.8.0
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -863,7 +863,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -882,7 +882,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -904,7 +904,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -932,7 +932,7 @@ importers:
         version: 26.6.12
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -957,7 +957,7 @@ importers:
         version: 1.16.2
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -979,7 +979,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -1010,7 +1010,7 @@ importers:
         version: 26.6.12
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -1032,7 +1032,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -1054,7 +1054,7 @@ importers:
         version: 0.2.3(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       jsii:
         specifier: 6.0.29
-        version: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+        version: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       projen:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
@@ -11897,7 +11897,7 @@ snapshots:
       chalk: 4.1.2
       commonmark: 0.31.2
       fast-glob: 3.3.3
-      jsii: 6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1)
+      jsii: 6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1)
       semver: 7.8.6
       semver-intersect: 1.5.0
       stream-json: 3.9.1
@@ -11907,7 +11907,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  jsii@6.0.29(patch_hash=033feeb528e01fd44c12f45fbc9ae05320546b0bf0e8396273c64e73f515eac4)(supports-color@8.1.1):
+  jsii@6.0.29(patch_hash=461d81c7f6d1eab7ba5e75b86915669004f4ab4f4889ed1c761665ff7ad0e90b)(supports-color@8.1.1):
     dependencies:
       '@jsii/check-node': 1.144.0
       '@jsii/spec': 1.144.0

@@ -1,15 +1,33 @@
 diff --git a/lib/project-info.js b/lib/project-info.js
-index 7639ee1..0cadae9 100644
+index 7639ee1..3bdcfeb 100644
 --- a/lib/project-info.js
 +++ b/lib/project-info.js
+@@ -69,7 +69,7 @@ function loadProjectInfo(projectRoot) {
+             throw new utils_1.JsiiError(`The "package.json" file has "${name}" in "bundleDependencies", and also in "peerDependencies"`);
+         }
+         bundleDependencies = bundleDependencies ?? {};
+-        bundleDependencies[name] = _resolveVersion(version, projectRoot).version;
++        bundleDependencies[name] = _resolveVersion(version, projectRoot, name).version;
+     }
+     // Check peerDependencies are also in devDependencies
+     // You need this to write tests properly. There are probably cases where
+@@ -77,7 +77,7 @@ function loadProjectInfo(projectRoot) {
+     // produces is warnings, not errors.
+     const devDependencies = pkg.devDependencies ?? {};
+     for (const [name, rng] of Object.entries(pkg.peerDependencies ?? {})) {
+-        const range = new semver.Range(_resolveVersion(rng, projectRoot).version);
++        const range = new semver.Range(_resolveVersion(rng, projectRoot, name).version);
+         const minVersion = semver.minVersion(range)?.raw;
+         if (!(name in devDependencies) || devDependencies[name] !== `${minVersion}`) {
+             diagnostics.push(jsii_diagnostic_1.JsiiDiagnostic.JSII_0006_MISSING_DEV_DEPENDENCY.createDetached(name, `${rng}`, `${minVersion}`, `${devDependencies[name]}`));
 @@ -114,8 +114,8 @@ function loadProjectInfo(projectRoot) {
          keywords: pkg.keywords,
          main: _required(pkg.main, 'The "package.json" file must specify the "main" attribute'),
          types: pkg.types,
 -        dependencies,
 -        peerDependencies,
-+        dependencies: filterDictByKey(dependencies, (name) => name in resolved),
-+        peerDependencies: filterDictByKey(peerDependencies, (name) => name in resolved),
++        dependencies: resolveDictVersions(filterDictByKey(dependencies, (name) => name in resolved), projectRoot),
++        peerDependencies: resolveDictVersions(filterDictByKey(peerDependencies, (name) => name in resolved), projectRoot),
          dependencyClosure: transitiveDependencies,
          bundleDependencies,
          targets: {
@@ -30,14 +48,42 @@ index 7639ee1..0cadae9 100644
                  throw new utils_1.JsiiError(`Declared dependency on version ${declaration} of ${name}, but version ${actualVersion} was found`);
              }
              ret[name] = resolved.resolvedFile;
-@@ -300,7 +304,9 @@ class DependencyResolver {
+@@ -300,7 +304,7 @@ class DependencyResolver {
          return Array.from(closure.values());
      }
      resolveDependency(root, name, declaration) {
 -        const { version: versionString, localPackage } = _resolveVersion(declaration, root);
-+        const { version: versionString, localPackage } = declaration.startsWith('workspace:')
-+            ? { version: `^${JSON.parse(fs.readFileSync(path.join(root, 'node_modules', name, 'package.json'), 'utf-8')).version}` }
-+            : _resolveVersion(declaration, root);
++        const { version: versionString, localPackage } = _resolveVersion(declaration, root, name);
          const version = new semver.Range(versionString);
          if (!version) {
              throw new utils_1.JsiiError(`Invalid semver expression for ${name}: ${versionString}`);
+@@ -431,7 +435,15 @@ function validateTsconfigRuleSet(ruleSet) {
+  * package references a local file, return the version that
+  * package is at.
+  */
+-function _resolveVersion(dep, searchPath) {
++function _resolveVersion(dep, searchPath, name) {
++    if (dep.startsWith('workspace:')) {
++        const range = dep.slice('workspace:'.length);
++        if (range !== '*' && range !== '^' && range !== '~') {
++            return { version: range };
++        }
++        const version = JSON.parse(fs.readFileSync(path.join(searchPath, 'node_modules', name, 'package.json'), 'utf-8')).version;
++        return { version: range === '*' ? version : `${range}${version}` };
++    }
+     const matches = /^file:(.+)$/.exec(dep);
+     if (!matches) {
+         return { version: dep };
+@@ -511,4 +523,11 @@ function filterDictByKey(xs, predicate) {
+     }
+     return ret;
+ }
++function resolveDictVersions(xs, searchPath) {
++    const ret = {};
++    for (const [key, value] of Object.entries(xs)) {
++        ret[key] = _resolveVersion(value, searchPath, key).version;
++    }
++    return ret;
++}
+ //# sourceMappingURL=project-info.js.map
+\ No newline at end of file

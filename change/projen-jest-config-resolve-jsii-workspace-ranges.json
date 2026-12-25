@@ -1,0 +1,7 @@
+{
+  "type": "none",
+  "comment": "Resolve workspace dependency ranges in local jsii assemblies",
+  "packageName": "projen-jest-config",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "none"
+}
