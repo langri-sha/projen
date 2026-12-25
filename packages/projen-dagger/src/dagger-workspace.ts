@@ -49,6 +49,9 @@ export interface ModuleEntry {
   readonly settings?: {
     [k: string]: unknown;
   };
+  /**
+   * Main selects the workspace main module. Its functions can be called without the module name.
+   */
   readonly main?: boolean;
   /** @jsii ignore */
   readonly "legacy-default-path"?: boolean;
@@ -57,7 +60,7 @@ export interface ModuleEntry {
   readonly check?: ModuleSkip;
   /**
    * @deprecated Deprecated by the schema.
-   * Deprecated alias for main.
+   * Deprecated. Use main instead.
    */
   readonly entrypoint?: boolean;
 }
