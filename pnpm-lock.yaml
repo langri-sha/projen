@@ -246,8 +246,8 @@ importers:
         specifier: 1.5.0
         version: 1.5.0(supports-color@8.1.1)
       skills:
-        specifier: 1.12.1
-        version: 1.12.1
+        specifier: 1.12.2
+        version: 1.12.2
       tsx:
         specifier: 4.23.16
         version: 4.23.16
@@ -816,7 +816,7 @@ importers:
         version: 7.8.6
       skills:
         specifier: ^1.7.2
-        version: 1.12.1
+        version: 1.12.2
       tsx:
         specifier: ^4.0.0
         version: 4.23.16
@@ -937,8 +937,8 @@ importers:
         specifier: 0.104.1
         version: 0.104.1(constructs@10.8.1)
       skills:
-        specifier: 1.12.1
-        version: 1.12.1
+        specifier: 1.12.2
+        version: 1.12.2
 
   packages/projen-swcrc:
     dependencies:
@@ -6347,8 +6347,8 @@ packages:
     resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
 
-  skills@1.12.1:
-    resolution: {integrity: sha512-m0OKHHFiRXwI5D3TpzeBT8Fvt8fVumEcyLIS05gvN5IVDQ3f2zfbfPxPeBQDRC+7jHNnPks9+1N5P5HHWG+a9Q==}
+  skills@1.12.2:
+    resolution: {integrity: sha512-pXKuBx29GnNqtZcXRmb8tyHhk+IrV62UCLWG0ADeKcsEmlybkWjyy5LG9Lk+JOHBj8g8DmJDj/pKhh/tNoRbeQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -13038,7 +13038,7 @@ snapshots:
 
   sisteransi@2.0.1: {}
 
-  skills@1.12.1:
+  skills@1.12.2:
     dependencies:
       nostics: 1.4.0
       tar: 8.1.12
