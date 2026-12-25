@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Add the doc_comment_code_block_small_heuristics option to the rustfmt types",
+  "packageName": "projen-cargo",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
