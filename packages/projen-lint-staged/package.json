@@ -25,7 +25,7 @@
     "postpublish": "node ../../scripts/inline-dependencies.mjs restore"
   },
   "dependencies": {
-    "serialize-javascript": "7.1.5"
+    "serialize-javascript": "7.1.6"
   },
   "devDependencies": {
     "@langri-sha/tsconfig": "3.0.0",
