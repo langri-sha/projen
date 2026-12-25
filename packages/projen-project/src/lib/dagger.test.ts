@@ -3,6 +3,7 @@ import * as os from 'node:os'
 import * as path from 'node:path'
 
 import { afterEach, describe, expect, test } from '@langri-sha/vitest'
+import { vi } from 'vitest'
 
 import {
   DAGGER_MODULES,
@@ -11,6 +12,8 @@ import {
   hasGitHubWorkflows,
   mergeDaggerWorkspace,
 } from './dagger'
+
+vi.mock('./node-version.js', () => ({ NODE_VERSION: '30.1.0' }))
 
 test('derives the modules every project gets', () => {
   expect(deriveDaggerWorkspace({})).toEqual({
@@ -59,7 +62,7 @@ test('runs eslint and prettier with pnpm on a slim Node.js image', () => {
 
   expect(modules?.eslint).toEqual({
     source: 'dagger.io/js/eslint',
-    settings: { packageManager: 'pnpm', baseImageAddress: 'node:26-slim' },
+    settings: { packageManager: 'pnpm', baseImageAddress: 'node:30-slim' },
   })
   expect(modules?.prettier?.settings).toEqual(modules?.eslint?.settings)
 })
@@ -86,7 +89,7 @@ describe('merging overrides', () => {
       source: 'dagger.io/js/eslint',
       settings: {
         packageManager: 'pnpm',
-        baseImageAddress: 'node:26-slim',
+        baseImageAddress: 'node:30-slim',
         installFlags: ['--ignore-scripts'],
       },
     })
@@ -107,7 +110,7 @@ describe('merging overrides', () => {
 
     expect(modules?.eslint).toEqual({
       source: 'github.com/dagger/eslint@v0.3.0',
-      settings: { packageManager: 'pnpm', baseImageAddress: 'node:26-slim' },
+      settings: { packageManager: 'pnpm', baseImageAddress: 'node:30-slim' },
     })
   })
 

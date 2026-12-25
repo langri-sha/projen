@@ -5,6 +5,9 @@ import type {
   DaggerWorkspaceConfig,
   DaggerWorkspaceModule,
 } from 'projen-dagger'
+import { major } from 'semver'
+
+import { NODE_VERSION } from './node-version.js'
 
 /**
  * The langri-sha/dagger modules the derived workspace installs. Renovate bumps
@@ -45,7 +48,7 @@ export type DaggerWorkspaceOverrides = Omit<
 
 const node = () => ({
   packageManager: 'pnpm',
-  baseImageAddress: 'node:26-slim',
+  baseImageAddress: `node:${major(NODE_VERSION)}-slim`,
 })
 
 /**

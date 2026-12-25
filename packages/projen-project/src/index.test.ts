@@ -56,6 +56,8 @@ import { GitAttributesFile } from './lib/gitattributes'
 
 import { Project, type ProjectDaggerOptions } from './index'
 
+vi.mock('./lib/node-version.js', () => ({ NODE_VERSION: '30.1.0' }))
+
 const skillsOptions = {
   skills: [
     {
@@ -1190,14 +1192,14 @@ describe('with Dagger options', () => {
 
           [modules.eslint.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:26-slim"
+          baseImageAddress = "node:30-slim"
 
         [modules.prettier]
         source = "dagger.io/js/prettier"
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:26-slim"
+          baseImageAddress = "node:30-slim"
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
@@ -1241,7 +1243,7 @@ describe('with Dagger options', () => {
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:26-slim"
+          baseImageAddress = "node:30-slim"
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
@@ -1285,7 +1287,7 @@ describe('with Dagger options', () => {
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:26-slim"
+          baseImageAddress = "node:30-slim"
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
@@ -1338,14 +1340,14 @@ describe('with Dagger options', () => {
 
           [modules.eslint.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:26-slim"
+          baseImageAddress = "node:30-slim"
 
         [modules.prettier]
         source = "dagger.io/js/prettier"
 
           [modules.prettier.settings]
           packageManager = "pnpm"
-          baseImageAddress = "node:26-slim"
+          baseImageAddress = "node:30-slim"
           installFlags = [ "--ignore-scripts" ]
 
         [modules.ci]
