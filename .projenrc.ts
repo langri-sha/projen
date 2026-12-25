@@ -1493,6 +1493,7 @@ project.addSubproject(
       project,
       'schemastore-to-typescript --no-cache --jsii PyProject src/pyproject.ts',
       'schemastore-to-typescript --no-cache --jsii uv src/uv.ts',
+      renameType('src/uv.ts', 'SafeUrl', 'DisplaySafeUrl'),
     )
   },
   (project) =>

@@ -113,6 +113,10 @@
         {
           "exec": "pnpm exec schemastore-to-typescript --no-cache --jsii uv src/uv.ts",
           "cwd": "packages/projen-uv"
+        },
+        {
+          "exec": "pnpm exec node -e \"const f='src/uv.ts',fs=require('node:fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\bSafeUrl\\b/g,'DisplaySafeUrl'))\"",
+          "cwd": "packages/projen-uv"
         }
       ]
     },
