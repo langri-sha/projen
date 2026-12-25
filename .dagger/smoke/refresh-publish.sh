@@ -16,7 +16,7 @@ fi
 
 if [[ $PULL_REQUEST == true && -z $(gh pr list --repo "$REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[].number') ]]; then
   gh pr create --repo "$REPOSITORY" --base "$BASE" --head "$BRANCH" --title 'Regenerate the schema types' --body "$(cat <<'BODY'
-The weekly regeneration of the types the packages derive from their JSON schemas. If `smoke:api-breaks` reports a break, clear it with the command it prints, for example `pnpm exec beachball change --package <name> --dependent-change-type minor`. Commits you push to this branch are kept; until you merge or close the pull request, the workflow only fails when the schemas move again.
+The weekly regeneration of the types the packages derive from their JSON schemas. A package whose types lost or changed a line releases as minor, and the others as patch; lower the change file of one that breaks nothing. Commits you push to this branch are kept; until you merge or close the pull request, the workflow only fails when the schemas move again.
 BODY
 )"
 fi
