@@ -1,0 +1,7 @@
+{
+  "type": "minor",
+  "comment": "Remove dnsCache from hostRules, as Renovate did. It had no effect, so delete it if you set it. Add the elm and rebar managers, and the groupByBaseBranch, minimumReleaseAgeExcludeSecurityUpdates and pnpmMinimumReleaseAgeExcludePrune options",
+  "packageName": "projen-renovate",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "minor"
+}
