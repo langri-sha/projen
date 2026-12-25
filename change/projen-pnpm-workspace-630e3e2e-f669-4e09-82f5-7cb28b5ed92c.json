@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Add the access, ghReleaseTools, referenceTime and warnUnusedOverrides settings, and the object forms of catalog, nodeLinker and permissions",
+  "packageName": "projen-pnpm-workspace",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
