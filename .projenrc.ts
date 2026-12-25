@@ -76,7 +76,6 @@ const project = new Project({
         eslint: { settings: { installFlags: ['--ignore-scripts'] } },
         prettier: { settings: { installFlags: ['--ignore-scripts'] } },
         typescript: { settings: { prepublish: true } },
-        vitest: { settings: { baseImageAddress: 'node:24' } },
         smoke: {
           source: '.dagger/smoke',
           check: { skip: ['generate-schemas/stale'] },

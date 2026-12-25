@@ -41,9 +41,6 @@ source = "github.com/langri-sha/dagger/typescript@v2.8.1"
 [modules.vitest]
 source = "github.com/langri-sha/dagger/vitest@v2.8.1"
 
-  [modules.vitest.settings]
-  baseImageAddress = "node:24"
-
 [modules.beachball]
 source = "github.com/langri-sha/dagger/beachball@v2.8.1"
 
