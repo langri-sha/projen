@@ -1113,11 +1113,17 @@ describe('with Dagger options', () => {
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
 
+          [modules.ci.settings]
+          baseImageAddress = "node:30"
+
           [modules.ci.generate]
           skip = [ "projen" ]
 
         [modules.projen]
         source = "github.com/langri-sha/dagger/projen@<version>"
+
+          [modules.projen.settings]
+          baseImageAddress = "node:30-slim"
 
         [modules.terraform]
         source = "terraform"
@@ -1159,11 +1165,17 @@ describe('with Dagger options', () => {
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
 
+          [modules.ci.settings]
+          baseImageAddress = "node:30"
+
           [modules.ci.generate]
           skip = [ "projen" ]
 
         [modules.projen]
         source = "github.com/langri-sha/dagger/projen@<version>"
+
+          [modules.projen.settings]
+          baseImageAddress = "node:30-slim"
         ",
         }
       `)
@@ -1204,20 +1216,35 @@ describe('with Dagger options', () => {
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
 
+          [modules.ci.settings]
+          baseImageAddress = "node:30"
+
           [modules.ci.generate]
           skip = [ "projen" ]
 
         [modules.projen]
         source = "github.com/langri-sha/dagger/projen@<version>"
 
+          [modules.projen.settings]
+          baseImageAddress = "node:30-slim"
+
         [modules.typescript]
         source = "github.com/langri-sha/dagger/typescript@<version>"
+
+          [modules.typescript.settings]
+          baseImageAddress = "node:30-slim"
 
         [modules.vitest]
         source = "github.com/langri-sha/dagger/vitest@<version>"
 
+          [modules.vitest.settings]
+          baseImageAddress = "node:30-slim"
+
         [modules.beachball]
         source = "github.com/langri-sha/dagger/beachball@<version>"
+
+          [modules.beachball.settings]
+          baseImageAddress = "node:30"
         ",
         }
       `)
@@ -1248,14 +1275,23 @@ describe('with Dagger options', () => {
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
 
+          [modules.ci.settings]
+          baseImageAddress = "node:30"
+
           [modules.ci.generate]
           skip = [ "projen" ]
 
         [modules.projen]
         source = "github.com/langri-sha/dagger/projen@<version>"
 
+          [modules.projen.settings]
+          baseImageAddress = "node:30-slim"
+
         [modules.changesets]
         source = "github.com/langri-sha/dagger/changesets@<version>"
+
+          [modules.changesets.settings]
+          baseImageAddress = "node:30"
         ",
         }
       `)
@@ -1292,11 +1328,17 @@ describe('with Dagger options', () => {
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
 
+          [modules.ci.settings]
+          baseImageAddress = "node:30"
+
           [modules.ci.generate]
           skip = [ "projen" ]
 
         [modules.projen]
         source = "github.com/langri-sha/dagger/projen@<version>"
+
+          [modules.projen.settings]
+          baseImageAddress = "node:30-slim"
 
         [modules.actionlint]
         source = "github.com/langri-sha/dagger/actionlint@<version>"
@@ -1352,6 +1394,9 @@ describe('with Dagger options', () => {
 
         [modules.ci]
         source = "github.com/langri-sha/dagger/ci@<version>"
+
+          [modules.ci.settings]
+          baseImageAddress = "node:30"
 
           [modules.ci.generate]
           skip = [ "lock" ]

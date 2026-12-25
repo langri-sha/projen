@@ -7,7 +7,7 @@ import type {
 } from 'projen-dagger'
 import { major } from 'semver'
 
-import { NODE_VERSION } from './node-version.js'
+import { getToolingNodeVersion } from './tooling-node-version.js'
 
 /**
  * The langri-sha/dagger modules the derived workspace installs. Renovate bumps
@@ -34,6 +34,14 @@ export interface DaggerWorkspaceFeatures {
   readonly prettier?: boolean
   readonly typescript?: boolean
   readonly vitest?: boolean
+
+  /**
+   * The project's `minNodeVersion`. The modules run on the preset's major, or
+   * on the lowest one it allows when that is newer.
+   *
+   * @default NODE_VERSION
+   */
+  readonly nodeVersion?: string
 }
 
 /**
@@ -46,11 +54,6 @@ export type DaggerWorkspaceOverrides = Omit<
   modules?: Record<string, DaggerWorkspaceModule | null>
 }
 
-const node = () => ({
-  packageManager: 'pnpm',
-  baseImageAddress: `node:${major(NODE_VERSION)}-slim`,
-})
-
 /**
  * `dagger.toml` for the modules a project's features call for.
  */
@@ -62,24 +65,38 @@ export const deriveDaggerWorkspace = ({
   prettier,
   typescript,
   vitest,
-}: DaggerWorkspaceFeatures): DaggerWorkspaceConfig => ({
-  ignore: ['**/node_modules', '**/dist', '**/*.tsbuildinfo'],
-  modules: {
-    ...(eslint && {
-      eslint: { source: 'dagger.io/js/eslint', settings: node() },
-    }),
-    ...(prettier && {
-      prettier: { source: 'dagger.io/js/prettier', settings: node() },
-    }),
-    ci: { source: DAGGER_MODULES.ci, generate: { skip: ['projen'] } },
-    projen: { source: DAGGER_MODULES.projen },
-    ...(typescript && { typescript: { source: DAGGER_MODULES.typescript } }),
-    ...(vitest && { vitest: { source: DAGGER_MODULES.vitest } }),
-    ...(beachball && { beachball: { source: DAGGER_MODULES.beachball } }),
-    ...(changesets && { changesets: { source: DAGGER_MODULES.changesets } }),
-    ...(actionlint && { actionlint: { source: DAGGER_MODULES.actionlint } }),
-  },
-})
+  nodeVersion,
+}: DaggerWorkspaceFeatures): DaggerWorkspaceConfig => {
+  const image = `node:${major(getToolingNodeVersion(nodeVersion))}`
+  // The variants the langri-sha modules default to: the full image where they
+  // need git, the slim one elsewhere.
+  const full = () => ({ baseImageAddress: image })
+  const slim = () => ({ baseImageAddress: `${image}-slim` })
+  const pnpm = () => ({ packageManager: 'pnpm', ...slim() })
+  const langriSha = (
+    name: keyof typeof DAGGER_MODULES,
+    settings: () => Record<string, string>,
+  ) => ({ source: DAGGER_MODULES[name], settings: settings() })
+
+  return {
+    ignore: ['**/node_modules', '**/dist', '**/*.tsbuildinfo'],
+    modules: {
+      ...(eslint && {
+        eslint: { source: 'dagger.io/js/eslint', settings: pnpm() },
+      }),
+      ...(prettier && {
+        prettier: { source: 'dagger.io/js/prettier', settings: pnpm() },
+      }),
+      ci: { ...langriSha('ci', full), generate: { skip: ['projen'] } },
+      projen: langriSha('projen', slim),
+      ...(typescript && { typescript: langriSha('typescript', slim) }),
+      ...(vitest && { vitest: langriSha('vitest', slim) }),
+      ...(beachball && { beachball: langriSha('beachball', full) }),
+      ...(changesets && { changesets: langriSha('changesets', full) }),
+      ...(actionlint && { actionlint: { source: DAGGER_MODULES.actionlint } }),
+    },
+  }
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

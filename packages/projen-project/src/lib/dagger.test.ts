@@ -19,8 +19,15 @@ test('derives the modules every project gets', () => {
   expect(deriveDaggerWorkspace({})).toEqual({
     ignore: ['**/node_modules', '**/dist', '**/*.tsbuildinfo'],
     modules: {
-      ci: { source: DAGGER_MODULES.ci, generate: { skip: ['projen'] } },
-      projen: { source: DAGGER_MODULES.projen },
+      ci: {
+        source: DAGGER_MODULES.ci,
+        settings: { baseImageAddress: 'node:30' },
+        generate: { skip: ['projen'] },
+      },
+      projen: {
+        source: DAGGER_MODULES.projen,
+        settings: { baseImageAddress: 'node:30-slim' },
+      },
     },
   })
 })
@@ -65,6 +72,45 @@ test('runs eslint and prettier with pnpm on a slim Node.js image', () => {
     settings: { packageManager: 'pnpm', baseImageAddress: 'node:30-slim' },
   })
   expect(modules?.prettier?.settings).toEqual(modules?.eslint?.settings)
+})
+
+test.each([
+  { nodeVersion: undefined, image: 'node:30' },
+  { nodeVersion: '24', image: 'node:30' },
+  { nodeVersion: '24.22.1', image: 'node:30' },
+  { nodeVersion: '32', image: 'node:32' },
+  { nodeVersion: '32.4.0', image: 'node:32' },
+  { nodeVersion: 'lts/*', image: 'node:30' },
+])('runs every Node.js module on $image', ({ nodeVersion, image }) => {
+  const { modules = {} } = deriveDaggerWorkspace({
+    nodeVersion,
+    actionlint: true,
+    beachball: true,
+    changesets: true,
+    eslint: true,
+    prettier: true,
+    typescript: true,
+    vitest: true,
+  })
+
+  expect(
+    Object.fromEntries(
+      Object.entries(modules).map(([name, module]) => [
+        name,
+        module.settings?.baseImageAddress,
+      ]),
+    ),
+  ).toEqual({
+    eslint: `${image}-slim`,
+    prettier: `${image}-slim`,
+    ci: image,
+    projen: `${image}-slim`,
+    typescript: `${image}-slim`,
+    vitest: `${image}-slim`,
+    beachball: image,
+    changesets: image,
+    actionlint: undefined,
+  })
 })
 
 test('pins every langri-sha module to a release tag', () => {

@@ -49,7 +49,9 @@ declare `tsx` yourself if your tasks run it.
 
 The preset chooses the Node.js release a root project develops and tests on: its
 own, or the lowest one `package.minNodeVersion` allows when that is newer.
-`devEngines.runtime` follows it, and one you declare replaces the preset's.
+`devEngines.runtime` and the derived Dagger images follow it. To run on an older
+major, set your own `devEngines.runtime` and override the images in
+`dagger.workspace`.
 
 projen writes `devEngines` from 0.99.30, and an older one leaves it out. pnpm's
 global `node` follows the range whatever `onFail` says, and downloads a matching

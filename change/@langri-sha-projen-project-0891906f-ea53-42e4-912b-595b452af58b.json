@@ -1,0 +1,7 @@
+{
+  "type": "minor",
+  "comment": "Run every derived Dagger module on the major of the preset's Node.js release, or of a newer minNodeVersion: baseImageAddress is now written for ci, projen, typescript, vitest, beachball and changesets as well as eslint and prettier. Override it in dagger.workspace to stay on an older major. A module whose source you replaced must accept it.",
+  "packageName": "@langri-sha/projen-project",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
