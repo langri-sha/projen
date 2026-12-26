@@ -52,7 +52,7 @@
     },
     {
       "name": "minimatch",
-      "version": "10.2.6",
+      "version": "11.0.22",
       "type": "runtime"
     }
   ],
