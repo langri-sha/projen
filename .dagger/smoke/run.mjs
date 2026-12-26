@@ -205,7 +205,10 @@ const readAssembly = (file) => {
   )
 }
 
-// Every class and enum the assembly lists has to be an export of the package.
+const protocolSpecifier = /^[a-z][a-z0-9+.-]*:/i
+
+// Every class and enum the assembly lists has to be an export of the package,
+// and every assembly dependency range must match the packed package.json.
 const exportsOf = ({ name, path: directory }) => {
   const probe = `
     const namespace = await import(process.argv[1])
@@ -217,7 +220,8 @@ const exportsOf = ({ name, path: directory }) => {
       env: plain,
     }),
   )
-  const assembly = path.join(consumer, 'node_modules', name, '.jsii')
+  const installedDirectory = path.join(consumer, 'node_modules', name)
+  const assembly = path.join(installedDirectory, '.jsii')
 
   if (!fs.existsSync(assembly)) {
     // A package that declares jsii has to ship what jsii writes.
@@ -232,7 +236,42 @@ const exportsOf = ({ name, path: directory }) => {
     return
   }
 
-  const { name: prefix, types } = readAssembly(assembly)
+  const installedManifest = manifestOf(installedDirectory)
+  const {
+    bundled = {},
+    dependencies = {},
+    name: prefix,
+    types = {},
+  } = readAssembly(assembly)
+  const mismatchedDependencies = [
+    ...Object.entries(dependencies).flatMap(([dependency, range]) => {
+      const expected =
+        installedManifest.dependencies?.[dependency] ??
+        installedManifest.peerDependencies?.[dependency]
+
+      return typeof range !== 'string' ||
+        protocolSpecifier.test(range) ||
+        range !== expected
+        ? [`${dependency}@${range} (package.json has ${expected ?? 'none'})`]
+        : []
+    }),
+    ...Object.entries(bundled).flatMap(([dependency, range]) => {
+      const expected = installedManifest.dependencies?.[dependency]
+
+      return typeof range !== 'string' ||
+        protocolSpecifier.test(range) ||
+        range !== expected
+        ? [`${dependency}@${range} (package.json has ${expected ?? 'none'})`]
+        : []
+    }),
+  ]
+
+  if (mismatchedDependencies.length) {
+    throw new Error(
+      `ships mismatched dependency ranges in .jsii: ${mismatchedDependencies.join(', ')}`,
+    )
+  }
+
   const missing = [
     ...new Set(
       Object.entries(types)

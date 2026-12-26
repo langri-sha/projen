@@ -98,6 +98,18 @@ passes compressed
 compressed compressed-unexported Missing
 fails compressed-unexported 'good: does not export Missing$'
 
+fixture workspace-range
+mkdir -p "$scratch/workspace-range/packages/sibling"
+edit workspace-range packages/sibling/package.json '{"name": "sibling", "version": "1.0.0", "type": "module", "main": "index.js"}'
+edit workspace-range packages/sibling/index.js 'export const sibling = true'
+edit workspace-range packages/good/package.json '{"name": "good", "version": "1.0.0", "type": "module", "main": "dist/index.js", "dependencies": {"sibling": "workspace:*"}, "scripts": {"prepublishOnly": "node build.js"}}'
+edit workspace-range packages/good/build.js "import { cpSync, rmSync, writeFileSync } from 'node:fs'
+rmSync('dist', { recursive: true, force: true })
+cpSync('src', 'dist', { recursive: true })
+writeFileSync('.jsii', JSON.stringify({ name: 'good', dependencies: { sibling: 'workspace:*' }, types: {} }))"
+(cd "$scratch/workspace-range" && pnpm install --lockfile-only --silent)
+fails workspace-range 'good: ships mismatched dependency ranges in \.jsii: sibling@workspace:\* (package\.json has 1\.0\.0)$'
+
 fixture unshipped
 edit unshipped packages/good/package.json '{"name": "good", "version": "1.0.0", "type": "module", "main": "dist/index.js", "jsii": {}, "scripts": {"prepublishOnly": "node build.js"}}'
 edit unshipped packages/good/.npmignore '.jsii'
