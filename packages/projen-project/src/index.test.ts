@@ -4059,6 +4059,24 @@ describe('with Renovate options, the custom managers', () => {
     ).not.toMatch(new RegExp(matchString))
   })
 
+  test('read the minimum Node.js version out of a projenrc and nowhere else', () => {
+    const manager = customManagers().find(
+      ({ datasourceTemplate }) => datasourceTemplate === 'node-version',
+    )!
+    const [matchString] = manager.matchStrings
+
+    expect(covers(manager, '.projenrc.ts')).toBe(true)
+    expect(covers(manager, 'packages/some/.projenrc.mjs')).toBe(true)
+    expect(covers(manager, 'packages/projen-project/src/index.test.ts')).toBe(
+      false,
+    )
+
+    expect(
+      new RegExp(matchString).exec("    minNodeVersion: '26.15.0',")?.groups
+        ?.currentValue,
+    ).toBe('26.15.0')
+  })
+
   test('read the Dagger engine out of a projenrc and nowhere else', () => {
     const manager = customManagers().find(
       ({ depNameTemplate }) => depNameTemplate === 'dagger/dagger',

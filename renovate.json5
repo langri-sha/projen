@@ -72,11 +72,10 @@
   customManagers: [
     {
       customType: 'regex',
-      datasourceTemplate: 'node',
+      datasourceTemplate: 'node-version',
       depNameTemplate: 'node',
       versioningTemplate: 'node',
-      currentValueTemplate: '>= {{currentValue}}',
-      managerFilePatterns: ['/\\.?projen.*.(js|cjs|mjs|ts|mts|cts)$/'],
+      managerFilePatterns: ['/(^|/)\\.?projenrc\\.(js|cjs|mjs|ts|mts|cts)$/'],
       matchStrings: ["minNodeVersion:\\s*'(?<currentValue>[^']+)'"],
     },
     {
