@@ -70,6 +70,7 @@ type Smoke {
     built
       .withMountedCache("/root/.npm", cacheVolume("npm-cache"))
       .withFile("/run/api-diff.mjs", currentModule.source.file("api-diff.mjs"))
+      .withFile("/run/dts-diff.mjs", currentModule.source.file("dts-diff.mjs"))
       .withExec(["node", "/run/api-diff.mjs"])
       .sync
 

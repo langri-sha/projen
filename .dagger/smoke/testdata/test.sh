@@ -12,7 +12,7 @@ fixture() {
   mkdir -p "$dir/modules/smoke"
   cp -r "$here/workspace/." "$dir/"
   git -C "$dir" init --quiet
-  cp "$module/main.dang" "$module/run.mjs" "$module/api-diff.mjs" "$module/dagger-module.toml" "$dir/modules/smoke/"
+  cp "$module/main.dang" "$module/run.mjs" "$module/api-diff.mjs" "$module/dts-diff.mjs" "$module/dagger-module.toml" "$dir/modules/smoke/"
   printf '[modules.smoke]\nsource = "modules/smoke"\n' >"$dir/dagger.toml"
 }
 
@@ -267,8 +267,7 @@ api_workspace() {
     fs.writeFileSync('$dir/packages/readme/package.json', JSON.stringify({ ...manifest, name: '$package', version: '$version' }))
   "
   sed "s|projen-readme|$package|g" "$release/package/.jsii" >"$dir/packages/readme/.jsii"
-  mkdir "$dir/packages/readme/dist"
-  : >"$dir/packages/readme/dist/index.js"
+  cp -r "$release/package/dist" "$dir/packages/readme/dist"
   cp "$repo/scripts/inline-manifest.mjs" "$dir/scripts/"
   ln -s "$repo/node_modules" "$dir/node_modules"
   for dependency in projen constructs; do
@@ -356,6 +355,28 @@ api_workspace minor-break
 removes_property minor-break
 changes minor-break minor
 api_passes minor-break
+
+dts_breaks_type() {
+  node -e "
+    const fs = require('node:fs')
+    const file = '$scratch/$1/packages/readme/dist/index.d.ts'
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('readonly filename?: string;', 'readonly filename: string;'))
+  "
+}
+
+api_workspace dts-unmarked-break
+dts_breaks_type dts-unmarked-break
+api_fails dts-unmarked-break "projen-readme: ReadmeFileOptions:.*'filename'.*Add a minor change file: pnpm change"
+
+api_workspace dts-patched-break
+dts_breaks_type dts-patched-break
+changes dts-patched-break patch
+api_fails dts-patched-break 'Add a minor change file: pnpm change'
+
+api_workspace dts-minor-break
+dts_breaks_type dts-minor-break
+changes dts-minor-break minor
+api_passes dts-minor-break
 
 api_workspace grouped-minor-break
 removes_property grouped-minor-break
@@ -542,14 +563,14 @@ api_fails undistributed 'projen-readme: has a jsii configuration but no dist/ind
 
 api_workspace sibling-dependency
 sibling=$scratch/sibling-dependency/packages/constructs
-mkdir -p "$sibling/dist"
-: >"$sibling/dist/index.js"
+mkdir -p "$sibling"
 constructs=$(readlink -f "$repo/packages/projen-readme/node_modules/constructs")
+cp -r "$constructs/lib" "$sibling/dist"
 cp "$constructs/.jsii" "$sibling/.jsii"
 node -e "
   const fs = require('node:fs')
   const manifest = JSON.parse(fs.readFileSync('$constructs/package.json', 'utf8'))
-  fs.writeFileSync('$sibling/package.json', JSON.stringify({ ...manifest, main: 'src/index.ts', publishConfig: { main: 'dist/index.js' } }))
+  fs.writeFileSync('$sibling/package.json', JSON.stringify({ ...manifest, main: 'src/index.ts', types: 'src/index.ts', publishConfig: { main: 'dist/index.js', types: 'dist/index.d.ts' } }))
 "
 ln -sfn "$sibling" "$scratch/sibling-dependency/packages/readme/node_modules/constructs"
 api_passes sibling-dependency
@@ -663,8 +684,10 @@ broken_release() {
     const fs = require('node:fs')
     const dir = '$scratch/$name'
     const root = JSON.parse(fs.readFileSync(dir + '/package.json', 'utf8'))
-    const pinned = JSON.parse(fs.readFileSync('$repo/package.json', 'utf8')).devDependencies['jsii-diff']
-    fs.writeFileSync(dir + '/package.json', JSON.stringify({ ...root, devDependencies: { 'jsii-diff': pinned } }))
+    const pkg = JSON.parse(fs.readFileSync('$repo/package.json', 'utf8'))
+    const pinned = pkg.devDependencies['jsii-diff']
+    const tsPinned = pkg.devDependencies['typescript']
+    fs.writeFileSync(dir + '/package.json', JSON.stringify({ ...root, devDependencies: { 'jsii-diff': pinned, typescript: tsPinned } }))
     const assembly = JSON.parse(fs.readFileSync('$release/package/.jsii', 'utf8'))
     const { dependencies, dependencyClosure, ...bare } = assembly
     fs.writeFileSync(dir + '/packages/readme/assembly.json', JSON.stringify({ ...bare, types: {} }))
