@@ -850,7 +850,7 @@ project.addSubproject(
       description:
         'A projen component for configuring linters for synthesized files.',
       type: 'module',
-      deps: ['debug@4.4.3', 'execa@10.2.1', 'minimatch@10.2.6'],
+      deps: ['debug@4.4.3', 'execa@10.2.1', 'minimatch@11.0.22'],
       devDeps: ['@types/debug@4.1.13', 'jsii@6.0.29', 'prettier@3.9.9'],
       peerDeps: [...projenPeer.peerDeps],
     },
