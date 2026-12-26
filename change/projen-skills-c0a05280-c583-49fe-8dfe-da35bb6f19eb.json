@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Keep the skills CLI out of .gitignore",
+  "packageName": "projen-skills",
+  "email": "email not defined",
+  "dependentChangeType": "patch"
+}

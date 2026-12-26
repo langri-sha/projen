@@ -88,6 +88,7 @@ test('runs sync non-interactively for the named agents', () => {
       'claude-code',
       'cursor',
       '-y',
+      '--no-gitignore',
       '--include',
       '.',
       '--no-frozen-lockfile',
