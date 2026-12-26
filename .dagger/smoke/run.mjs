@@ -44,6 +44,9 @@ const packages = setup('listing the workspace packages', () =>
 const projen = JSON.parse(
   fs.readFileSync(path.join(workspace, 'package.json'), 'utf8'),
 ).devDependencies?.projen
+const presetPackage = packages.find(
+  ({ name }) => name === '@langri-sha/projen-project',
+)
 
 const hasSmoke = ({ path: directory }) =>
   fs.existsSync(path.join(directory, 'smoke.mjs'))
@@ -361,9 +364,164 @@ if (canaryFailure) {
   process.exit(1)
 }
 
+const compileDownstream = () => {
+  if (!presetPackage) {
+    return []
+  }
+
+  const presetManifest = manifestOf(presetPackage.path)
+  const jsii = presetManifest.devDependencies?.jsii
+
+  if (!jsii) {
+    return [`${presetPackage.name}: has no jsii devDependency for downstream compile`]
+  }
+
+  const downstream = path.join(scratch, 'downstream')
+
+  fs.mkdirSync(path.join(downstream, 'src'), { recursive: true })
+
+  setup('installing downstream jsii compiler', () => {
+    fs.writeFileSync(
+      path.join(downstream, 'package.json'),
+      JSON.stringify({
+        name: 'smoke-downstream',
+        version: '0.0.0',
+        private: true,
+        type: 'module',
+        dependencies: {
+          [presetPackage.name]: files[presetPackage.name],
+          ...(projen && { projen }),
+        },
+        devDependencies: { jsii },
+        overrides: files,
+      }),
+    )
+
+    run('npm', ['install', '--no-audit', '--no-fund', '--ignore-scripts'], {
+      cwd: downstream,
+    })
+  })
+
+  fs.writeFileSync(path.join(downstream, 'README.md'), '# smoke-downstream\n')
+  fs.writeFileSync(
+    path.join(downstream, 'package.json'),
+    JSON.stringify({
+      name: 'smoke-downstream',
+      version: '0.0.0',
+      description: 'Downstream jsii smoke test',
+      license: 'MIT',
+      author: {
+        name: 'Smoke Test',
+        url: 'https://example.com',
+      },
+      repository: {
+        type: 'git',
+        url: 'https://example.com/smoke-downstream.git',
+      },
+      type: 'module',
+      main: 'dist/index.js',
+      types: 'dist/index.d.ts',
+      dependencies: {
+        [presetPackage.name]: presetPackage.version,
+      },
+      peerDependencies: {
+        ...(presetManifest.peerDependencies?.constructs && {
+          constructs: presetManifest.peerDependencies.constructs,
+        }),
+        ...(presetManifest.peerDependencies?.projen && {
+          projen: presetManifest.peerDependencies.projen,
+        }),
+      },
+      jsii: {
+        tsconfig: 'tsconfig.json',
+        validateTsconfig: 'minimal',
+      },
+    }),
+  )
+  fs.writeFileSync(
+    path.join(downstream, 'tsconfig.json'),
+    JSON.stringify({
+      compilerOptions: {
+        declaration: true,
+        lib: ['ES2023'],
+        module: 'NodeNext',
+        moduleResolution: 'NodeNext',
+        outDir: 'dist',
+        rootDir: 'src',
+        skipLibCheck: true,
+        strict: true,
+        target: 'ES2023',
+        types: [],
+      },
+      include: ['src/**/*.ts'],
+    }),
+  )
+  fs.writeFileSync(
+    path.join(downstream, 'src', 'index.ts'),
+    [
+      "import { Project, type ProjectOptions } from '@langri-sha/projen-project'",
+      '',
+      'export interface DownstreamProjectOptions extends ProjectOptions {}',
+      '',
+      'export class DownstreamProject extends Project {',
+      '  constructor(options: DownstreamProjectOptions) {',
+      '    super(options)',
+      '  }',
+      '}',
+      '',
+    ].join('\n'),
+  )
+
+  const jsiiBin = path.join(downstream, 'node_modules', '.bin', 'jsii')
+
+  try {
+    run(
+      jsiiBin,
+      [
+        '--silence-warnings',
+        'JSII5',
+        '--silence-warnings',
+        'JSII6',
+        '--fail-on-warnings',
+      ],
+      {
+        cwd: downstream,
+        env: {
+          ...plain,
+          JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION: '1',
+        },
+      },
+    )
+
+    const downstreamAssembly = readAssembly(path.join(downstream, '.jsii'))
+    const subclass =
+      downstreamAssembly.types?.['smoke-downstream.DownstreamProject']
+
+    if (subclass?.base !== '@langri-sha/projen-project.Project') {
+      throw new Error('downstream assembly did not record Project inheritance')
+    }
+
+    return []
+  } catch (error) {
+    const details = [error.stdout, error.stderr]
+      .map((chunk) =>
+        String(chunk ?? '')
+          .replace(/\n(?:Usage|Options):[\s\S]*$/, '')
+          .trim(),
+      )
+      .filter(Boolean)
+      .join('\n')
+
+    return [
+      `${presetPackage.name}: downstream jsii compile failed: ${details || reason(error)}`,
+    ]
+  }
+}
+
 const failures = [
   ...unscripted.map((name) => `${name}: has no smoke.mjs`),
   ...subjects.slice(1).flatMap(verdict),
+  ...compileDownstream(),
 ]
 
 if (failures.length) {
