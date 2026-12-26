@@ -136,3 +136,24 @@ test('synthesizing again keeps the declared ref when a dependency declares an ol
 
   expect(synthesize()).toBe(synthesize())
 })
+
+test('synthesizing leaves .gitignore alone, on install and with committed skills', () => {
+  const source = createSource('v1.2.0')
+  const entries = declareSkills('package.json', source, 'v1.2.0')
+  const gitignore = path.join(cwd, '.gitignore')
+  const declared = '.*\n!/.gitignore\n!/.agents\n!/.claude\n'
+  writeFileSync(gitignore, declared)
+  symlinkSync(
+    path.dirname(require.resolve('skills/package.json')),
+    path.join(cwd, 'node_modules/skills'),
+  )
+
+  const synthesize = () => {
+    syncSkills({ cwd, agents: ['claude-code'], entries })
+
+    return readFileSync(gitignore, 'utf8')
+  }
+
+  expect(synthesize()).toBe(declared)
+  expect(synthesize()).toBe(declared)
+})
