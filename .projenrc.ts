@@ -36,7 +36,7 @@ const project = new Project({
     ...pkg,
     copyrightYear: '2016',
     homepage: 'https://github.com/langri-sha/projen',
-    minNodeVersion: '24.22.1',
+    minNodeVersion: '26.15.0',
     repository: 'langri-sha/projen',
     type: 'module',
 
