@@ -1446,7 +1446,7 @@ project.addSubproject(
       description:
         'A projen component for managing TSConfig files for TypeScript projects.',
       type: 'module',
-      deps: ['@schemastore/tsconfig@1.0.14'],
+      deps: ['@schemastore/tsconfig@1.0.15'],
       bundledDeps: ['@schemastore/tsconfig'],
       devDeps: ['@types/node@26.6.12', 'jsii@6.0.29'],
       peerDeps: [...projenPeer.peerDeps],
