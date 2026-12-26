@@ -207,19 +207,10 @@ const readAssembly = (file) => {
 
 const protocolSpecifier = /^[a-z][a-z0-9+.-]*:/i
 
-// Every class and enum the assembly lists has to be an export of the package,
-// and every assembly dependency range must match the packed package.json.
+// Every class and enum the assembly lists has to be an export of the package
+// with its own jsii RTTI on classes, and every assembly dependency range must
+// match the packed package.json.
 const exportsOf = ({ name, path: directory }) => {
-  const probe = `
-    const namespace = await import(process.argv[1])
-    console.log(JSON.stringify(Object.keys(namespace)))
-  `
-  const exported = JSON.parse(
-    run('node', ['--input-type=module', '-e', probe, name], {
-      cwd: consumer,
-      env: plain,
-    }),
-  )
   const installedDirectory = path.join(consumer, 'node_modules', name)
   const assembly = path.join(installedDirectory, '.jsii')
 
@@ -228,6 +219,17 @@ const exportsOf = ({ name, path: directory }) => {
     if ('jsii' in manifestOf(directory)) {
       throw new Error('ships no assembly')
     }
+
+    const probe = `
+      const namespace = await import(process.argv[1])
+      console.log(JSON.stringify(Object.keys(namespace)))
+    `
+    const exported = JSON.parse(
+      run('node', ['--input-type=module', '-e', probe, name], {
+        cwd: consumer,
+        env: plain,
+      }),
+    )
 
     if (!exported.length) {
       throw new Error('exports nothing')
@@ -272,17 +274,70 @@ const exportsOf = ({ name, path: directory }) => {
     )
   }
 
-  const missing = [
-    ...new Set(
-      Object.entries(types)
-        .filter(([, { kind }]) => kind === 'class' || kind === 'enum')
-        .map(([fqn]) => fqn.slice(prefix.length + 1).split('.')[0])
-        .filter((exportName) => !exported.includes(exportName)),
+  const runtimeTypes = Object.entries(types)
+    .filter(([, { kind }]) => kind === 'class' || kind === 'enum')
+    .map(([fqn, { kind }]) => ({
+      fqn,
+      kind,
+      path: fqn.slice(prefix.length + 1).split('.'),
+    }))
+
+  const probe = `
+    const namespace = await import(process.argv[1])
+    const expected = JSON.parse(process.argv[2])
+    const rttiSymbol = Symbol.for('jsii.rtti')
+    const missing = []
+    const missingRtti = []
+
+    for (const { fqn, kind, path } of expected) {
+      let value = namespace
+
+      for (const segment of path) {
+        value = value?.[segment]
+      }
+
+      if (value === undefined) {
+        missing.push(path[0])
+        continue
+      }
+
+      if (kind === 'class') {
+        const rtti =
+          value != null && Object.hasOwn(value, rttiSymbol)
+            ? value[rttiSymbol]
+            : undefined
+
+        if (
+          !rtti ||
+          typeof rtti.fqn !== 'string' ||
+          !rtti.fqn ||
+          typeof rtti.version !== 'string' ||
+          !rtti.version
+        ) {
+          missingRtti.push(fqn)
+        }
+      }
+    }
+
+    console.log(JSON.stringify({
+      missing: [...new Set(missing)],
+      missingRtti: [...new Set(missingRtti)],
+    }))
+  `
+  const { missing, missingRtti } = JSON.parse(
+    run(
+      'node',
+      ['--input-type=module', '-e', probe, name, JSON.stringify(runtimeTypes)],
+      { cwd: consumer, env: plain },
     ),
-  ]
+  )
 
   if (missing.length) {
     throw new Error(`does not export ${missing.join(', ')}`)
+  }
+
+  if (missingRtti.length) {
+    throw new Error(`missing jsii RTTI for ${missingRtti.join(', ')}`)
   }
 }
 
