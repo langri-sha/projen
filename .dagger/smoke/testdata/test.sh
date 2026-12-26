@@ -81,7 +81,9 @@ fails unexported 'good: does not export Greeter$'
 compressed() {
   local name=$1 listed=$2
   fixture "$name"
-  edit "$name" packages/good/src/greeter.js 'export class Greeter {}'
+  edit "$name" packages/good/src/greeter.js "export class Greeter {
+  static [Symbol.for('jsii.rtti')] = { fqn: 'good.Greeter', version: '1.0.0' }
+}"
   edit "$name" packages/good/src/index.js "export * from './greeter.js'
 export * from './greeting.js'"
   edit "$name" packages/good/build.js "import { cpSync, rmSync, writeFileSync } from 'node:fs'
@@ -97,6 +99,19 @@ passes compressed
 
 compressed compressed-unexported Missing
 fails compressed-unexported 'good: does not export Missing$'
+
+fixture missing-rtti
+edit missing-rtti packages/good/src/greeter.js "class Base {
+  static [Symbol.for('jsii.rtti')] = { fqn: 'good.Base', version: '1.0.0' }
+}
+export class Greeter extends Base {}"
+edit missing-rtti packages/good/src/index.js "export * from './greeter.js'
+export * from './greeting.js'"
+edit missing-rtti packages/good/build.js "import { cpSync, rmSync, writeFileSync } from 'node:fs'
+rmSync('dist', { recursive: true, force: true })
+cpSync('src', 'dist', { recursive: true })
+writeFileSync('.jsii', JSON.stringify({ name: 'good', types: { 'good.Greeter': { kind: 'class' } } }))"
+fails missing-rtti 'good: missing jsii RTTI for good\.Greeter$'
 
 fixture workspace-range
 mkdir -p "$scratch/workspace-range/packages/sibling"
