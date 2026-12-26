@@ -3,6 +3,7 @@ set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 module=$(dirname "$here")
+repo=$(cd "$module/../.." && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 
@@ -134,6 +135,53 @@ cpSync('src', 'dist', { recursive: true })
 writeFileSync('.jsii', JSON.stringify({ name: 'good', types: {} }))"
 fails unshipped 'good: ships no assembly'
 
+downstream_fixture() {
+  local name=$1
+  local jsii_version
+  jsii_version=$(node -p "require('$repo/packages/projen-project/package.json').devDependencies.jsii")
+  fixture "$name"
+  mkdir -p "$scratch/$name/packages/project/src"
+  edit "$name" packages/project/package.json "{\"name\": \"@langri-sha/projen-project\", \"version\": \"1.0.0\", \"type\": \"module\", \"main\": \"dist/index.js\", \"types\": \"dist/index.d.ts\", \"devDependencies\": {\"jsii\": \"$jsii_version\"}, \"jsii\": {}, \"scripts\": {\"prepublishOnly\": \"node build.js\"}}"
+  edit "$name" packages/project/src/index.js "export class Project {
+  static [Symbol.for('jsii.rtti')] = { fqn: '@langri-sha/projen-project.Project', version: '1.0.0' }
+}"
+  edit "$name" packages/project/smoke.mjs "import { Project } from '@langri-sha/projen-project'
+if (typeof Project !== 'function') throw new Error('missing Project')"
+  edit "$name" packages/project/build.js "import { cpSync, rmSync, writeFileSync } from 'node:fs'
+rmSync('dist', { recursive: true, force: true })
+cpSync('src', 'dist', { recursive: true })
+writeFileSync('.jsii', JSON.stringify({
+  schema: 'jsii/0.10.0',
+  name: '@langri-sha/projen-project',
+  version: '1.0.0',
+  description: 'Fixture',
+  license: 'MIT',
+  homepage: 'https://example.com',
+  author: { name: 'Test', roles: ['author'] },
+  repository: { type: 'git', url: 'https://example.com/test.git' },
+  jsiiVersion: '$jsii_version',
+  fingerprint: 'fixture',
+  targets: { js: { npm: '@langri-sha/projen-project' } },
+  types: {
+    '@langri-sha/projen-project.Project': {
+      assembly: '@langri-sha/projen-project',
+      fqn: '@langri-sha/projen-project.Project',
+      kind: 'class',
+      name: 'Project',
+    },
+  },
+}))"
+  (cd "$scratch/$name" && pnpm install --lockfile-only --silent)
+}
+
+downstream_fixture downstream-broken
+fails downstream-broken '@langri-sha/projen-project: downstream jsii compile failed:'
+
+downstream_fixture downstream-isolated
+edit downstream-isolated packages/good/src/greeting.js "import 'typescript'
+export const greeting = 'hello'"
+fails downstream-isolated "Cannot find package 'typescript'"
+
 writes_docs() {
   local name=$1 committed=$2
   fixture "$name"
@@ -203,7 +251,6 @@ generated created-docs
 }
 documented created-docs
 
-repo=$(cd "$module/../.." && pwd)
 release=$scratch/release
 mkdir -p "$release"
 (cd "$release" && npm pack projen-readme@0.1.17 --silent >/dev/null && tar -xzf ./*.tgz)
