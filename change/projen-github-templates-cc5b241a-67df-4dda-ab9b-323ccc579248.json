@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Update dependencies",
-  "packageName": "projen-github-templates",
-  "email": "email not defined",
-  "dependentChangeType": "patch"
-}

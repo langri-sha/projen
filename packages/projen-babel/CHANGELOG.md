@@ -1,8 +1,20 @@
 # Change Log - projen-babel-config
 
-<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:09 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.5.26
+
+Sat, 26 Dec 2026 08:01:09 GMT
+
+### Patches
+
+- Update dependency @babel/core to v8.1.7
+- Update dependency serialize-javascript to v7.1.6
+- Update dependency @babel/core to v8.1.8
+- Update dependency @babel/core to v8.1.9
+- Update dependencies
 
 ## 0.5.25
 

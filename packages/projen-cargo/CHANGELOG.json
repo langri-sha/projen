@@ -2,6 +2,35 @@
   "name": "projen-cargo",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 08:01:09 GMT",
+      "version": "0.3.4",
+      "tag": "projen-cargo_v0.3.4",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-cargo",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependencies"
+          },
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-cargo",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Add the doc_comment_code_block_small_heuristics option to the rustfmt types"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-cargo",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Align jsii with upstream 6.0.29"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 28 Nov 2026 04:33:32 GMT",
       "version": "0.3.3",
       "tag": "projen-cargo_v0.3.3",

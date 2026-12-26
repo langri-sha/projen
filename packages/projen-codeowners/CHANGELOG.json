@@ -2,6 +2,29 @@
   "name": "projen-codeowners",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 08:01:09 GMT",
+      "version": "0.5.19",
+      "tag": "projen-codeowners_v0.5.19",
+      "comments": {
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-codeowners",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Align jsii with upstream 6.0.29"
+          }
+        ],
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-codeowners",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependencies"
+          }
+        ]
+      }
+    },
+    {
       "date": "Mon, 09 Nov 2026 08:29:08 GMT",
       "version": "0.5.18",
       "tag": "projen-codeowners_v0.5.18",

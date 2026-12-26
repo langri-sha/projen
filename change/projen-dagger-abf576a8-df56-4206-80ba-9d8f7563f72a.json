@@ -1,7 +1,0 @@
-{
-  "type": "none",
-  "comment": "Align jsii with upstream 6.0.29",
-  "packageName": "projen-dagger",
-  "email": "filip.dupanovic@gmail.com",
-  "dependentChangeType": "none"
-}

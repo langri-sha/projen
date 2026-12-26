@@ -2,6 +2,41 @@
   "name": "projen-dagger",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 08:01:09 GMT",
+      "version": "0.5.5",
+      "tag": "projen-dagger_v0.5.5",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-dagger",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency dagger/dagger to v1.0.0-beta.32"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-dagger",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependencies"
+          },
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-dagger",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Describe a workspace module's main setting"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-dagger",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Align jsii with upstream 6.0.29"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 08 Dec 2026 03:32:17 GMT",
       "version": "0.5.4",
       "tag": "projen-dagger_v0.5.4",

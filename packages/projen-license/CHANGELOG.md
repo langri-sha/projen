@@ -1,8 +1,16 @@
 # Change Log - projen-license
 
-<!-- This log was last generated on Mon, 09 Nov 2026 08:29:08 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.22
+
+Sat, 26 Dec 2026 08:01:08 GMT
+
+### Patches
+
+- Update dependencies
 
 ## 0.3.21
 

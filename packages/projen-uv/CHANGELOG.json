@@ -2,6 +2,35 @@
   "name": "projen-uv",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 08:01:08 GMT",
+      "version": "0.3.3",
+      "tag": "projen-uv_v0.3.3",
+      "comments": {
+        "patch": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-uv",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Add the attestations, proxy-index and tls-ca-store settings, and artifact-base-url and exclude-newer-package for an index"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-uv",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependencies"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-uv",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Align jsii with upstream 6.0.29"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 10 Nov 2026 18:53:45 GMT",
       "version": "0.3.2",
       "tag": "projen-uv_v0.3.2",

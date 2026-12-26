@@ -2,6 +2,283 @@
   "name": "@langri-sha/projen-project",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 08:01:09 GMT",
+      "version": "0.58.0",
+      "tag": "@langri-sha/projen-project_v0.58.0",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update langri-sha Dagger modules to v2.6.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency @changesets/cli to v3.2.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency skills to v1.11.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency skills to v1.12.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency skills to v1.12.2"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency eslint to v10.17.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency tsx to v4.23.16"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependencies"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency @babel/core to v8.1.7"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency @babel/core to v8.1.8"
+          },
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Fix the Renovate manager for minNodeVersion, which never proposed an update: it read the version as a >= range, which every newer release already satisfied. It now proposes each new LTS major, reading projenrc files only."
+          },
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Hold Renovate's minor and patch updates of minNodeVersion for approval on the Dependency Dashboard, on a branch of their own, so a point release opens no pull request. A new major still arrives on one branch with Docker images and annotated version pins."
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency lint-staged to v17.7.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update langri-sha Dagger modules to v2.8.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency ramda to v0.33.0"
+          },
+          {
+            "author": "email not defined",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency @babel/core to v8.1.9"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Align jsii with upstream 6.0.29"
+          }
+        ],
+        "minor": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "@langri-sha/projen-project",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Run the derived ESLint and Prettier Dagger modules on node:26-slim. The next synth rewrites their baseImageAddress; overrides are kept. Node 26 ships no corepack, so dagger.lock needs the eslint module at v0.3.0 and prettier at v0.2.0 or later. Run `dagger lock update` if your lock pins older ones."
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-babel-config to v0.5.26",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-beachball to v0.5.19",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-cargo to v0.3.4",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-changesets to v0.1.6",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-claude to v0.2.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-codeowners to v0.5.19",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-dagger to v0.5.5",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-editorconfig to v0.6.19",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-eslint to v0.3.27",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-github-templates to v0.2.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-husky to v0.3.31",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-jest-config to v0.4.27",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-license to v0.3.22",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-lint-staged to v0.3.28",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-lint-synthesized to v0.5.27",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-pnpm-workspace to v0.6.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-prettier to v0.4.26",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-readme to v0.1.20",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-renovate to v0.7.0",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-ruff to v0.4.0",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-skills to v0.3.9",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-swcrc to v0.2.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-ty to v0.2.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-typescript-config to v0.5.29",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-uv to v0.3.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@langri-sha/projen-project",
+            "comment": "Bump projen-worktrunk to v0.1.11",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 09 Dec 2026 19:27:40 GMT",
       "version": "0.57.1",
       "tag": "@langri-sha/projen-project_v0.57.1",

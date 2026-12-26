@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Add the attestations, proxy-index and tls-ca-store settings, and artifact-base-url and exclude-newer-package for an index",
-  "packageName": "projen-uv",
-  "email": "filip.dupanovic@gmail.com",
-  "dependentChangeType": "patch"
-}

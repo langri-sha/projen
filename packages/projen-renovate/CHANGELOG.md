@@ -1,8 +1,20 @@
 # Change Log - projen-renovate
 
-<!-- This log was last generated on Sat, 28 Nov 2026 04:33:32 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:09 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.7.0
+
+Sat, 26 Dec 2026 08:01:09 GMT
+
+### Minor changes
+
+- Remove dnsCache from hostRules, as Renovate did. It had no effect, so delete it if you set it. Add the elm and rebar managers, and the groupByBaseBranch, minimumReleaseAgeExcludeSecurityUpdates and pnpmMinimumReleaseAgeExcludePrune options (filip.dupanovic@gmail.com)
+
+### Patches
+
+- Update dependencies
 
 ## 0.6.0
 

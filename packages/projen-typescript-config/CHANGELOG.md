@@ -1,8 +1,19 @@
 # Change Log - projen-typescript-config
 
-<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.5.29
+
+Sat, 26 Dec 2026 08:01:08 GMT
+
+### Patches
+
+- Build against the Node.js 26 typings. (filip.dupanovic@gmail.com)
+- Update dependencies
+- Update dependency @types/node to v24.19.5
+- Update dependency @schemastore/tsconfig to v1.0.14
 
 ## 0.5.28
 

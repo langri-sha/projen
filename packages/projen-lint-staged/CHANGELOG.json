@@ -2,6 +2,41 @@
   "name": "projen-lint-staged",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 08:01:08 GMT",
+      "version": "0.3.28",
+      "tag": "projen-lint-staged_v0.3.28",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-lint-staged",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency lint-staged to v17.7.1"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-lint-staged",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependency serialize-javascript to v7.1.6"
+          },
+          {
+            "author": "email not defined",
+            "package": "projen-lint-staged",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Update dependencies"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-lint-staged",
+            "commit": "2bfe2d26c9afc2c1866b9c3f7f05e33c4c417dca",
+            "comment": "Align jsii with upstream 6.0.29"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 09 Dec 2026 19:27:40 GMT",
       "version": "0.3.27",
       "tag": "projen-lint-staged_v0.3.27",

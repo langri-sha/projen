@@ -1,8 +1,17 @@
 # Change Log - projen-changesets
 
-<!-- This log was last generated on Tue, 10 Nov 2026 18:53:45 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:09 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.1.6
+
+Sat, 26 Dec 2026 08:01:09 GMT
+
+### Patches
+
+- Add the stagedPublishing option and the biome formatter (filip.dupanovic@gmail.com)
+- Update dependencies
 
 ## 0.1.5
 

@@ -1,8 +1,16 @@
 # Change Log - projen-lint-synthesized
 
-<!-- This log was last generated on Mon, 09 Nov 2026 08:29:08 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.5.27
+
+Sat, 26 Dec 2026 08:01:08 GMT
+
+### Patches
+
+- Update dependencies
 
 ## 0.5.26
 

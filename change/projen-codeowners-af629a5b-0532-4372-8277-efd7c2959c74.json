@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Update dependencies",
-  "packageName": "projen-codeowners",
-  "email": "email not defined",
-  "dependentChangeType": "patch"
-}

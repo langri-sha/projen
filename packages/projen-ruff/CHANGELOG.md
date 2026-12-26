@@ -1,8 +1,20 @@
 # Change Log - projen-ruff
 
-<!-- This log was last generated on Sat, 28 Nov 2026 04:33:32 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.4.0
+
+Sat, 26 Dec 2026 08:01:08 GMT
+
+### Minor changes
+
+- Follow Ruff 0.17.8, which has renamed 198 rules since the last release and dropped the security category. If you select rules by name, use the new names or the rule codes, which have not changed. Ruff still accepts the old names, but the types do not. Replace security with S, plus any DJ and RUF rules you want from it, since Ruff now ignores it with only a warning. The new names need Ruff 0.17.8 or later: https://github.com/astral-sh/ruff/blob/0.17.8/CHANGELOG.md (filip.dupanovic@gmail.com)
+
+### Patches
+
+- Update dependencies
 
 ## 0.3.0
 

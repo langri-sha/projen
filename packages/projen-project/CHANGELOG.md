@@ -1,8 +1,61 @@
 # Change Log - @langri-sha/projen-project
 
-<!-- This log was last generated on Wed, 09 Dec 2026 19:27:40 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:09 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.58.0
+
+Sat, 26 Dec 2026 08:01:09 GMT
+
+### Minor changes
+
+- Run the derived ESLint and Prettier Dagger modules on node:26-slim. The next synth rewrites their baseImageAddress; overrides are kept. Node 26 ships no corepack, so dagger.lock needs the eslint module at v0.3.0 and prettier at v0.2.0 or later. Run `dagger lock update` if your lock pins older ones. (filip.dupanovic@gmail.com)
+- Bump projen-babel-config to v0.5.26
+- Bump projen-beachball to v0.5.19
+- Bump projen-cargo to v0.3.4
+- Bump projen-changesets to v0.1.6
+- Bump projen-claude to v0.2.3
+- Bump projen-codeowners to v0.5.19
+- Bump projen-dagger to v0.5.5
+- Bump projen-editorconfig to v0.6.19
+- Bump projen-eslint to v0.3.27
+- Bump projen-github-templates to v0.2.3
+- Bump projen-husky to v0.3.31
+- Bump projen-jest-config to v0.4.27
+- Bump projen-license to v0.3.22
+- Bump projen-lint-staged to v0.3.28
+- Bump projen-lint-synthesized to v0.5.27
+- Bump projen-pnpm-workspace to v0.6.3
+- Bump projen-prettier to v0.4.26
+- Bump projen-readme to v0.1.20
+- Bump projen-renovate to v0.7.0
+- Bump projen-ruff to v0.4.0
+- Bump projen-skills to v0.3.9
+- Bump projen-swcrc to v0.2.3
+- Bump projen-ty to v0.2.3
+- Bump projen-typescript-config to v0.5.29
+- Bump projen-uv to v0.3.3
+- Bump projen-worktrunk to v0.1.11
+
+### Patches
+
+- Update langri-sha Dagger modules to v2.6.0
+- Update dependency @changesets/cli to v3.2.0
+- Update dependency skills to v1.11.0
+- Update dependency skills to v1.12.1
+- Update dependency skills to v1.12.2
+- Update dependency eslint to v10.17.0
+- Update dependency tsx to v4.23.16
+- Update dependencies
+- Update dependency @babel/core to v8.1.7
+- Update dependency @babel/core to v8.1.8
+- Fix the Renovate manager for minNodeVersion, which never proposed an update: it read the version as a >= range, which every newer release already satisfied. It now proposes each new LTS major, reading projenrc files only. (filip.dupanovic@gmail.com)
+- Hold Renovate's minor and patch updates of minNodeVersion for approval on the Dependency Dashboard, on a branch of their own, so a point release opens no pull request. A new major still arrives on one branch with Docker images and annotated version pins. (filip.dupanovic@gmail.com)
+- Update dependency lint-staged to v17.7.1
+- Update langri-sha Dagger modules to v2.8.1
+- Update dependency ramda to v0.33.0
+- Update dependency @babel/core to v8.1.9
 
 ## 0.57.1
 

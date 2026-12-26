@@ -1,8 +1,17 @@
 # Change Log - projen-prettier
 
-<!-- This log was last generated on Tue, 08 Dec 2026 03:32:17 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.4.26
+
+Sat, 26 Dec 2026 08:01:08 GMT
+
+### Patches
+
+- Update dependency serialize-javascript to v7.1.6
+- Update dependencies
 
 ## 0.4.25
 

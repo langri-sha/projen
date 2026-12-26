@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Update dependencies",
-  "packageName": "projen-license",
-  "email": "email not defined",
-  "dependentChangeType": "patch"
-}

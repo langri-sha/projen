@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Build against the Node.js 26 typings.",
-  "packageName": "projen-husky",
-  "email": "filip.dupanovic@gmail.com",
-  "dependentChangeType": "patch"
-}

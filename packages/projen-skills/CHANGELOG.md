@@ -1,8 +1,24 @@
 # Change Log - projen-skills
 
-<!-- This log was last generated on Wed, 09 Dec 2026 19:27:40 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.9
+
+Sat, 26 Dec 2026 08:01:08 GMT
+
+### Patches
+
+- Update dependency skills to v1.12.1
+- Update dependencies
+- Update dependency vercel-labs/skills to v1.11.0
+- Update dependency skills to v1.11.0
+- Update dependency @types/node to v24.19.5
+- Build against the Node.js 26 typings. (filip.dupanovic@gmail.com)
+- Update dependency vercel-labs/skills to v1.12.2
+- Update dependency skills to v1.12.2
+- Update dependency vercel-labs/skills to v1.12.1
 
 ## 0.3.8
 

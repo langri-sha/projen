@@ -1,8 +1,17 @@
 # Change Log - projen-cargo
 
-<!-- This log was last generated on Sat, 28 Nov 2026 04:33:32 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 08:01:09 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.4
+
+Sat, 26 Dec 2026 08:01:09 GMT
+
+### Patches
+
+- Update dependencies
+- Add the doc_comment_code_block_small_heuristics option to the rustfmt types (filip.dupanovic@gmail.com)
 
 ## 0.3.3
 

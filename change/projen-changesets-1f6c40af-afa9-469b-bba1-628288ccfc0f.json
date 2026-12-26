@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Add the stagedPublishing option and the biome formatter",
-  "packageName": "projen-changesets",
-  "email": "filip.dupanovic@gmail.com",
-  "dependentChangeType": "patch"
-}
