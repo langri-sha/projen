@@ -5,6 +5,8 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 
+import { diffDts } from './dts-diff.mjs'
+
 const exec = promisify(execFile)
 
 const workspace = process.cwd()
@@ -366,6 +368,25 @@ const attempt = async (subject, index) => {
       },
     )
 
+    try {
+      const breaks = diffDts(release.directory, stagedDirs[index], {
+        workspace,
+      })
+
+      if (breaks.length) {
+        return {
+          code: 1,
+          output: breaks.map((line) => `err - ${line}`).join('\n'),
+        }
+      }
+    } catch (error) {
+      return {
+        code: 2,
+        tool: 'dts-diff',
+        cause: error.message,
+      }
+    }
+
     return { code: 0, output: `${stdout}${stderr}` }
   } catch (error) {
     return {
@@ -467,7 +488,7 @@ const verdict = async (subject, index) => {
       : `${reason}. Add a ${needed[0]} change file that releases ${dependents} as ${level}: ${command}`
   }
 
-  return `${name}: jsii-diff failed: ${result.cause}`
+  return `${name}: ${result.tool ?? 'jsii-diff'} failed: ${result.cause}`
 }
 
 const started = Date.now()

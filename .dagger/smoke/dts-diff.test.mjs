@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -593,4 +594,167 @@ export declare class Construct implements IConstruct {
     })
   })
 
+  describe('change file coverage through api-diff', () => {
+    test(
+      'fails without a breaking change file and passes when covered by a minor change file',
+      { timeout: 60_000 },
+      () => {
+        const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'api-diff-dts-'))
+
+        try {
+          const pkgName = 'smoke-fixture-dts'
+          const releaseStage = path.join(scratch, 'release-stage', 'package')
+          const releaseTarball = path.join(scratch, `${pkgName}-0.1.0.tgz`)
+          const fakeBin = path.join(scratch, 'bin')
+          const fixtureDir = path.join(scratch, 'workspace')
+          const pkgDir = path.join(fixtureDir, 'packages', pkgName)
+
+          const assembly = {
+            schema: 'jsii/0.10.0',
+            name: pkgName,
+            version: '0.1.0',
+            description: 'Fixture',
+            homepage: 'https://example.com',
+            repository: { type: 'git', url: 'https://example.com/repo.git' },
+            author: { name: 'Author', roles: ['author'] },
+            license: 'MIT',
+            fingerprint: 'fixture',
+            jsiiVersion: '5.0.0',
+            targets: {},
+            types: {},
+          }
+
+          const manifest = {
+            name: pkgName,
+            version: '0.1.0',
+            type: 'module',
+            main: 'dist/index.js',
+            types: 'dist/index.d.ts',
+            jsii: {},
+          }
+
+          fs.mkdirSync(path.join(releaseStage, 'dist'), { recursive: true })
+          fs.writeFileSync(
+            path.join(releaseStage, 'package.json'),
+            JSON.stringify(manifest),
+          )
+          fs.writeFileSync(
+            path.join(releaseStage, '.jsii'),
+            JSON.stringify(assembly),
+          )
+          fs.writeFileSync(path.join(releaseStage, 'dist', 'index.js'), '')
+          fs.writeFileSync(
+            path.join(releaseStage, 'dist', 'index.d.ts'),
+            'export interface Options { readonly filename?: string; }\n',
+          )
+          execFileSync('tar', [
+            '-czf',
+            releaseTarball,
+            '-C',
+            path.join(scratch, 'release-stage'),
+            'package',
+          ])
+
+          fs.mkdirSync(fakeBin, { recursive: true })
+          const fakeNpm = path.join(fakeBin, 'npm')
+          fs.writeFileSync(
+            fakeNpm,
+            `#!/bin/sh
+if [ "$1" = "pack" ]; then
+  dest=""
+  while [ "$#" -gt 0 ]; do
+    if [ "$1" = "--pack-destination" ]; then
+      dest="$2"
+      shift 2
+      continue
+    fi
+    shift
+  done
+  cp "${releaseTarball}" "$dest/"
+  exit 0
+fi
+exit 1
+`,
+          )
+          fs.chmodSync(fakeNpm, 0o755)
+
+          fs.mkdirSync(path.join(pkgDir, 'dist'), { recursive: true })
+          fs.mkdirSync(path.join(fixtureDir, 'scripts'), { recursive: true })
+          fs.mkdirSync(path.join(fixtureDir, 'change'), { recursive: true })
+          const { packageManager } = JSON.parse(
+            fs.readFileSync(path.join(workspace, 'package.json'), 'utf8'),
+          )
+          fs.writeFileSync(
+            path.join(fixtureDir, 'package.json'),
+            JSON.stringify({
+              name: 'fixture',
+              private: true,
+              ...(packageManager ? { packageManager } : {}),
+            }),
+          )
+          fs.writeFileSync(
+            path.join(fixtureDir, 'pnpm-workspace.yaml'),
+            'packages:\n  - packages/*\n',
+          )
+          fs.writeFileSync(
+            path.join(pkgDir, 'package.json'),
+            JSON.stringify(manifest),
+          )
+          fs.writeFileSync(path.join(pkgDir, '.jsii'), JSON.stringify(assembly))
+          fs.writeFileSync(path.join(pkgDir, 'dist', 'index.js'), '')
+          fs.writeFileSync(
+            path.join(pkgDir, 'dist', 'index.d.ts'),
+            'export interface Options { readonly filename: string; }\n',
+          )
+          fs.copyFileSync(
+            path.join(workspace, 'scripts', 'inline-manifest.mjs'),
+            path.join(fixtureDir, 'scripts', 'inline-manifest.mjs'),
+          )
+          fs.symlinkSync(
+            path.join(workspace, 'node_modules'),
+            path.join(fixtureDir, 'node_modules'),
+          )
+
+          const env = {
+            ...process.env,
+            PATH: `${fakeBin}:${process.env.PATH}`,
+            API_DIFF_RETRY_DELAY: '0',
+            JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION: '1',
+          }
+
+          assert.throws(
+            () =>
+              execFileSync('node', [path.join(here, 'api-diff.mjs')], {
+                cwd: fixtureDir,
+                env,
+                stdio: 'pipe',
+              }),
+            (error) => {
+              const output = `${error.stdout ?? ''}${error.stderr ?? ''}`
+              assert.match(output, /Options:.*'filename'/)
+              assert.match(output, /Add a minor change file: pnpm change/)
+              return true
+            },
+          )
+
+          fs.writeFileSync(
+            path.join(fixtureDir, 'change', `${pkgName}-minor.json`),
+            JSON.stringify({
+              type: 'minor',
+              comment: 'Require filename',
+              packageName: pkgName,
+            }),
+          )
+
+          execFileSync('node', [path.join(here, 'api-diff.mjs')], {
+            cwd: fixtureDir,
+            env,
+            stdio: 'pipe',
+          })
+        } finally {
+          fs.rmSync(scratch, { recursive: true, force: true })
+        }
+      },
+    )
+  })
 })
