@@ -3163,6 +3163,36 @@ test('with Renovate options and a minimum Node.js version', () => {
   })
 })
 
+test('with Renovate options, holding minor Node.js updates of the minimum version', () => {
+  const project = new Project({
+    name: 'test-project',
+    renovate: {},
+  })
+
+  expect(
+    synthSnapshot(project)['renovate.json5'].packageRules.filter(
+      ({ matchDepTypes }: { matchDepTypes?: string[] }) =>
+        matchDepTypes?.includes('minNodeVersion'),
+    ),
+  ).toMatchInlineSnapshot(`
+    [
+      {
+        "dependencyDashboardApproval": true,
+        "description": "A newer Node.js release within a major raises the minimum of the project, so wait to be asked",
+        "groupName": "Minimum Node.js version",
+        "groupSlug": "min-node-version",
+        "matchDepTypes": [
+          "minNodeVersion",
+        ],
+        "matchUpdateTypes": [
+          "minor",
+          "patch",
+        ],
+      },
+    ]
+  `)
+})
+
 test('with Renovate options and no crates to read', () => {
   const project = new Project({
     name: 'test-project',

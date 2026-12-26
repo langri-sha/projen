@@ -1704,6 +1704,18 @@ export class Project extends BaseProject {
               },
             ]
           : []),
+        // On a branch of its own: by default the line shares one with Docker
+        // images, and one update awaiting approval holds its whole branch.
+        // Majors stay on the shared one on purpose.
+        {
+          description:
+            'A newer Node.js release within a major raises the minimum of the project, so wait to be asked',
+          groupName: 'Minimum Node.js version',
+          groupSlug: 'min-node-version',
+          matchDepTypes: ['minNodeVersion'],
+          matchUpdateTypes: ['minor', 'patch'],
+          dependencyDashboardApproval: true,
+        },
         // The manifest carries these versions only because this preset put
         // them there. Left enabled, every upgrade Renovate proposed against it
         // would be undone by the next synthesis and reopened on the run after
@@ -1814,6 +1826,7 @@ export class Project extends BaseProject {
           datasourceTemplate: 'node-version',
           depNameTemplate: 'node',
           versioningTemplate: 'node',
+          depTypeTemplate: 'minNodeVersion',
           managerFilePatterns: [
             '/(^|/)\\.?projenrc\\.(js|cjs|mjs|ts|mts|cts)$/',
           ],
