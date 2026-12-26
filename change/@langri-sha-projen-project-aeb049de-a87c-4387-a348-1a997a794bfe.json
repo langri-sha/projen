@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Hold Renovate's minor and patch updates of minNodeVersion for approval on the Dependency Dashboard, on a branch of their own, so a point release opens no pull request. A new major still arrives on one branch with Docker images and annotated version pins.",
+  "packageName": "@langri-sha/projen-project",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}

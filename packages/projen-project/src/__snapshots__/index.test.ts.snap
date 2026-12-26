@@ -3139,6 +3139,7 @@ project.synth()
         "customType": "regex",
         "datasourceTemplate": "node-version",
         "depNameTemplate": "node",
+        "depTypeTemplate": "minNodeVersion",
         "managerFilePatterns": [
           "/(^|/)\\.?projenrc\\.(js|cjs|mjs|ts|mts|cts)$/",
         ],
@@ -3214,6 +3215,19 @@ project.synth()
         "enabled": true,
         "matchFileNames": [
           "/\\.?projen.*\\.(js|cjs|mjs|ts|mts|cts)$/",
+        ],
+      },
+      {
+        "dependencyDashboardApproval": true,
+        "description": "A newer Node.js release within a major raises the minimum of the project, so wait to be asked",
+        "groupName": "Minimum Node.js version",
+        "groupSlug": "min-node-version",
+        "matchDepTypes": [
+          "minNodeVersion",
+        ],
+        "matchUpdateTypes": [
+          "minor",
+          "patch",
         ],
       },
     ],
