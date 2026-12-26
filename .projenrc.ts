@@ -290,8 +290,11 @@ const memberNameConflict = 'JSII5019'
 // package. Peers would have each of them install every component themselves.
 const siblingPeer = 'JSII5'
 
+// jsii downloads its support policy on every run, and any response but a 200
+// keeps it running until the server closes the connection.
 const jsiiSilencing = (...codes: string[]) =>
   [
+    'JSII_SILENCE_SUPPORT_WARNING=1',
     jsiiCommand,
     '--fail-on-warnings',
     ...codes.map((code) => `--silence-warnings ${code}`),
