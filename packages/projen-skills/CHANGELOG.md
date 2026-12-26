@@ -1,8 +1,16 @@
 # Change Log - projen-skills
 
-<!-- This log was last generated on Sat, 26 Dec 2026 08:01:08 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 20:05:56 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.3.10
+
+Sat, 26 Dec 2026 20:05:56 GMT
+
+### Patches
+
+- Keep the skills CLI out of .gitignore
 
 ## 0.3.9
 

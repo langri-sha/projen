@@ -2,6 +2,21 @@
   "name": "projen-changesets",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 20:05:56 GMT",
+      "version": "0.1.6",
+      "tag": "projen-changesets_v0.1.6",
+      "comments": {
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-changesets",
+            "commit": "ec79be9be07a7594802e19a5ac6b6d88799e53a6",
+            "comment": "Resolve workspace dependency ranges in local jsii assemblies"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 26 Dec 2026 08:01:09 GMT",
       "version": "0.1.6",
       "tag": "projen-changesets_v0.1.6",

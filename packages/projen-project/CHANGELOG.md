@@ -1,8 +1,18 @@
 # Change Log - @langri-sha/projen-project
 
-<!-- This log was last generated on Sat, 26 Dec 2026 08:01:09 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 26 Dec 2026 20:05:56 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.58.1
+
+Sat, 26 Dec 2026 20:05:56 GMT
+
+### Patches
+
+- Update langri-sha Dagger modules to v2.9.1
+- Bump projen-dagger to v0.5.6
+- Bump projen-skills to v0.3.10
 
 ## 0.58.0
 

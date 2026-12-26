@@ -2,6 +2,29 @@
   "name": "projen-skills",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 20:05:56 GMT",
+      "version": "0.3.10",
+      "tag": "projen-skills_v0.3.10",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-skills",
+            "commit": "ec79be9be07a7594802e19a5ac6b6d88799e53a6",
+            "comment": "Keep the skills CLI out of .gitignore"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-skills",
+            "commit": "ec79be9be07a7594802e19a5ac6b6d88799e53a6",
+            "comment": "Resolve workspace dependency ranges in local jsii assemblies"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 26 Dec 2026 08:01:08 GMT",
       "version": "0.3.9",
       "tag": "projen-skills_v0.3.9",

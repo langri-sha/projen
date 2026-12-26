@@ -2,6 +2,29 @@
   "name": "projen-dagger",
   "entries": [
     {
+      "date": "Sat, 26 Dec 2026 20:05:56 GMT",
+      "version": "0.5.6",
+      "tag": "projen-dagger_v0.5.6",
+      "comments": {
+        "patch": [
+          {
+            "author": "email not defined",
+            "package": "projen-dagger",
+            "commit": "ec79be9be07a7594802e19a5ac6b6d88799e53a6",
+            "comment": "Update dependency dagger/dagger to v1.0.0"
+          }
+        ],
+        "none": [
+          {
+            "author": "filip.dupanovic@gmail.com",
+            "package": "projen-dagger",
+            "commit": "ec79be9be07a7594802e19a5ac6b6d88799e53a6",
+            "comment": "Resolve workspace dependency ranges in local jsii assemblies"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 26 Dec 2026 08:01:09 GMT",
       "version": "0.5.5",
       "tag": "projen-dagger_v0.5.5",
