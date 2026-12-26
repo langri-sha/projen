@@ -45,9 +45,9 @@ project.synth()
 ```
 
 This writes the `skills` field of `package.json` and, after synthesis, runs
-`skills experimental_sync -a claude-code -y --include .`. That clones each entry
-at its `ref` into `.agents/skills/<name>/`, links it into each agent's folder
-(`.claude/skills/<name>`), and writes `skills-lock.json`.
+`skills experimental_sync -a claude-code -y --no-gitignore --include .`. That
+clones each entry at its `ref` into `.agents/skills/<name>/`, links it into each
+agent's folder (`.claude/skills/<name>`), and writes `skills-lock.json`.
 
 The sync is limited to the project's own entries. A dependency that publishes
 its own `skills` field, as projects using this component do, would otherwise
@@ -91,6 +91,10 @@ none of them and re-includes `.agents/`, so the files in
 differs from the locked one, so a bump changes the files with the lock. It does
 not compare the files with the lock otherwise: an edit to a committed skill at
 the same `ref` goes unnoticed.
+
+Either way `.gitignore` is projen's to write, so the CLI runs with
+`--no-gitignore`. From 1.11.0 it would otherwise add a block that ignores the
+skills `ignore: false` commits.
 
 A deny-by-default `.gitignore` (`.*`) excludes `.agents/` and `.claude/`
 entirely, and git does not descend into an excluded directory. Re-include them

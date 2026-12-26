@@ -208,7 +208,7 @@ describe('skills task', () => {
       env: { DISABLE_TELEMETRY: '1', LC_ALL: 'C' },
       steps: [
         {
-          exec: 'skills experimental_sync -a claude-code cursor -y --include .',
+          exec: 'skills experimental_sync -a claude-code cursor -y --no-gitignore --include .',
         },
       ],
     })

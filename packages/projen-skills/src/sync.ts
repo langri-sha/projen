@@ -37,12 +37,16 @@ export type SyncRunner = (invocation: SyncInvocation) => SyncResult
  * component publishes. Two declarations of one skill at different refs then
  * compete, and the lock decides which wins, so a ref cannot move ahead of the
  * packages the project depends on.
+ *
+ * `--no-gitignore` leaves `.gitignore` to projen. From 1.11.0 the CLI otherwise
+ * adds a block of its own, ignoring skills that `ignore: false` commits.
  */
 export const syncArgs = (agents: string[]): string[] => [
   'experimental_sync',
   '-a',
   ...agents,
   '-y',
+  '--no-gitignore',
   '--include',
   '.',
 ]
