@@ -45,7 +45,7 @@ const project = new Project({
       '@langri-sha/tsconfig@3.0.0',
       '@langri-sha/webpack@0.8.2',
       '@types/node@26.6.12',
-      'jsii-diff@1.500.0',
+      'jsii-diff@1.501.0',
       'jsii-docgen@10.14.0',
       'jsii-rosetta@6.0.31',
       'schemastore-to-typescript@1.5.0',
