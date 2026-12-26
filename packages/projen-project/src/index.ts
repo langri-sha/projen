@@ -1670,9 +1670,9 @@ export class Project extends BaseProject {
       return
     }
 
-    // The `node` datasource below is LTS-gated, but the npm datasource that
-    // manages `@types/node` is not, so the typings otherwise jump to each new
-    // Node major the day DefinitelyTyped publishes it. Constrain them to the
+    // The `minNodeVersion` manager below is LTS-gated, but the npm datasource
+    // that manages `@types/node` is not, so the typings otherwise jump to each
+    // new Node major the day DefinitelyTyped publishes it. Constrain them to the
     // major `minNodeVersion` targets so both pins move together.
     const nodeTypesMajor = pkg?.minNodeVersion?.match(/^(\d+)\./)?.[1]
 
@@ -1811,11 +1811,12 @@ export class Project extends BaseProject {
       customManagers: [
         {
           customType: 'regex',
-          datasourceTemplate: 'node',
+          datasourceTemplate: 'node-version',
           depNameTemplate: 'node',
           versioningTemplate: 'node',
-          currentValueTemplate: '>= {{currentValue}}',
-          managerFilePatterns: ['/\\.?projen.*.(js|cjs|mjs|ts|mts|cts)$/'],
+          managerFilePatterns: [
+            '/(^|/)\\.?projenrc\\.(js|cjs|mjs|ts|mts|cts)$/',
+          ],
           matchStrings: ["minNodeVersion:\\s*'(?<currentValue>[^']+)'"],
         },
         {

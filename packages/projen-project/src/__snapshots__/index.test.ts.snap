@@ -3136,12 +3136,11 @@ project.synth()
     "configMigration": true,
     "customManagers": [
       {
-        "currentValueTemplate": ">= {{currentValue}}",
         "customType": "regex",
-        "datasourceTemplate": "node",
+        "datasourceTemplate": "node-version",
         "depNameTemplate": "node",
         "managerFilePatterns": [
-          "/\\.?projen.*.(js|cjs|mjs|ts|mts|cts)$/",
+          "/(^|/)\\.?projenrc\\.(js|cjs|mjs|ts|mts|cts)$/",
         ],
         "matchStrings": [
           "minNodeVersion:\\s*'(?<currentValue>[^']+)'",

@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Fix the Renovate manager for minNodeVersion, which never proposed an update: it read the version as a >= range, which every newer release already satisfied. It now proposes each new LTS major, reading projenrc files only.",
+  "packageName": "@langri-sha/projen-project",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "patch"
+}
