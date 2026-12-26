@@ -1,0 +1,7 @@
+{
+  "type": "none",
+  "comment": "Skip the support policy request in jsii builds",
+  "packageName": "projen-github-templates",
+  "email": "filip.dupanovic@gmail.com",
+  "dependentChangeType": "none"
+}
