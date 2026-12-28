@@ -1,0 +1,7 @@
+{
+  "type": "minor",
+  "comment": "Regenerate the types from their schemas, which changed or removed some",
+  "packageName": "projen-pnpm-workspace",
+  "email": "288869059+mal-the-kron[bot]@users.noreply.github.com",
+  "dependentChangeType": "minor"
+}
