@@ -480,7 +480,7 @@ project.addSubproject(
       copyrightYear: '2024',
       description: 'A projen component for configuring Babel.',
       type: 'module',
-      deps: ['serialize-javascript@7.1.6'],
+      deps: ['serialize-javascript@7.1.7'],
       devDeps: [
         '@babel/core@8.1.9',
         '@types/serialize-javascript@5.0.4',
@@ -713,7 +713,7 @@ project.addSubproject(
       copyrightYear: '2024',
       description: 'A projen component for configuring ESLint.',
       type: 'module',
-      deps: ['serialize-javascript@7.1.6'],
+      deps: ['serialize-javascript@7.1.7'],
       devDeps: [
         '@types/serialize-javascript@5.0.4',
         'eslint@10.17.0',
@@ -816,7 +816,7 @@ project.addSubproject(
       copyrightYear: '2024',
       description: 'A projen component for authoring Jest configurations.',
       type: 'module',
-      deps: ['serialize-javascript@7.1.6'],
+      deps: ['serialize-javascript@7.1.7'],
       devDeps: [
         '@types/serialize-javascript@5.0.4',
         'jest@30.5.2',
@@ -885,7 +885,7 @@ project.addSubproject(
       copyrightYear: '2024',
       description: 'A projen component for configuring lint-staged.',
       type: 'module',
-      deps: ['serialize-javascript@7.1.6'],
+      deps: ['serialize-javascript@7.1.7'],
       devDeps: [
         '@types/serialize-javascript@5.0.4',
         'jsii@6.0.29',
@@ -1009,7 +1009,7 @@ project.addSubproject(
       copyrightYear: '2024',
       description: 'A projen component for configuring Prettier.',
       type: 'module',
-      deps: ['serialize-javascript@7.1.6'],
+      deps: ['serialize-javascript@7.1.7'],
       devDeps: [
         '@types/serialize-javascript@5.0.4',
         'jsii@6.0.29',
