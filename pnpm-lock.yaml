@@ -229,10 +229,10 @@ importers:
         version: 1.501.0(supports-color@8.1.1)
       jsii-docgen:
         specifier: 10.14.0
-        version: 10.14.0(jsii-rosetta@6.0.31(supports-color@8.1.1))
+        version: 10.14.0(jsii-rosetta@6.0.32(supports-color@8.1.1))
       jsii-rosetta:
-        specifier: 6.0.31
-        version: 6.0.31(supports-color@8.1.1)
+        specifier: 6.0.32
+        version: 6.0.32(supports-color@8.1.1)
       lint-staged:
         specifier: 17.7.1
         version: 17.7.1
@@ -5241,8 +5241,8 @@ packages:
     resolution: {integrity: sha512-l0ZW/PRKqiLfIvGvkIUj2MCF3Z2yBH8iTN8KihuZ3yY5JD3dyrWyPzNdt9n85tigavJLibFHZjLw7WVb/kTbIw==}
     hasBin: true
 
-  jsii-rosetta@6.0.31:
-    resolution: {integrity: sha512-BUnRr8S7CBxQjjO/hB4493+4eG6BGKrsAmZDhrY717HJCP3GrFWsxWMoAdAnp1E8TsYdVcaJOuSA4eMIpkl/4g==}
+  jsii-rosetta@6.0.32:
+    resolution: {integrity: sha512-HKkKUzoBglRBjKcJPcqR6J40G5/M+OOXtWw4kcU2ST8JMauG6lq4+yypfXm5zvo+XzsxTmtX6k6DpYIgyDPLmQ==}
     engines: {node: '>= 22.13.0'}
     hasBin: true
 
@@ -11855,14 +11855,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  jsii-docgen@10.14.0(jsii-rosetta@6.0.31(supports-color@8.1.1)):
+  jsii-docgen@10.14.0(jsii-rosetta@6.0.32(supports-color@8.1.1)):
     dependencies:
       '@jsii/spec': 1.501.0
       case: 1.6.3
       fast-glob: 3.3.3
       fs-extra: 10.1.0
       jsii-reflect: 1.501.0
-      jsii-rosetta: 6.0.31(supports-color@8.1.1)
+      jsii-rosetta: 6.0.32(supports-color@8.1.1)
       json-stream-stringify: 3.1.7
       semver: 7.8.6
       yargs: 16.2.2
@@ -11876,7 +11876,7 @@ snapshots:
       oo-ascii-tree: 1.501.0
       yargs: 17.7.3
 
-  jsii-rosetta@6.0.31(supports-color@8.1.1):
+  jsii-rosetta@6.0.32(supports-color@8.1.1):
     dependencies:
       '@jsii/check-node': 1.501.0
       '@jsii/spec': 1.501.0
