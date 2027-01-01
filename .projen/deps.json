@@ -117,7 +117,7 @@
     },
     {
       "name": "webpack",
-      "version": "5.114.4",
+      "version": "5.114.5",
       "type": "build"
     }
   ],
