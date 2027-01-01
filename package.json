@@ -51,7 +51,7 @@
     "projen": "0.104.1",
     "schemastore-to-typescript": "1.5.0",
     "skills": "1.12.2",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "webpack": "5.114.5"
