@@ -29,7 +29,7 @@
     "@types/node": "26.6.12",
     "jsii": "6.0.29",
     "projen": "0.104.1",
-    "skills": "1.12.2"
+    "skills": "1.13.1"
   },
   "peerDependencies": {
     "constructs": "^10.5.0",
