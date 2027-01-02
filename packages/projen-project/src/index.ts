@@ -2163,7 +2163,7 @@ export class Project extends BaseProject {
     }
 
     this.skills = new Skills(this, skills)
-    this.#addDefaultDevDeps('skills@1.12.2')
+    this.#addDefaultDevDeps('skills@1.13.1')
   }
 
   #configureSWC({ swcrc, typeScriptConfig }: ProjectOptions) {
