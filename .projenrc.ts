@@ -67,7 +67,7 @@ const project = new Project({
     engineVersion: 'v1.0.0',
     modules: {
       '.dagger/smoke': {
-        dependencies: ['github.com/langri-sha/dagger/typescript@v2.9.1'],
+        dependencies: ['github.com/langri-sha/dagger/typescript@v2.9.3'],
       },
     },
     workspace: {
